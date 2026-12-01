@@ -15,7 +15,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
       "font-src 'self' data: https://fonts.gstatic.com",
       "img-src 'self' data: blob: https: http:",
-      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://ssl.google-analytics.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://www.clarity.ms https://c.bing.com https://*.hotjar.com https://vc.hotjar.io https://api.brevo.com https://*.supabase.co https://api.indexnow.org https://www.google.com https://api.trustpilot.com https://*.trustpilot.com",
+      "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://ssl.google-analytics.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://www.googletagmanager.com https://*.clarity.ms https://www.clarity.ms https://c.bing.com https://*.hotjar.com https://vc.hotjar.io https://api.brevo.com https://*.supabase.co https://api.indexnow.org https://www.google.com https://api.trustpilot.com https://*.trustpilot.com https://va.vercel-scripts.com https://vitals.vercel-insights.com",
       "frame-src 'self' https://www.google.com https://*.hotjar.com https://widget.trustpilot.com https://*.trustpilot.com",
       "worker-src 'self' blob:",
       "media-src 'self' blob: https:",

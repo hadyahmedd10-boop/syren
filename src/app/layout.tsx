@@ -11,7 +11,9 @@ import ViewportBadge from "@/components/dev/ViewportBadge";
 import PerfSafe from "@/components/dev/PerfSafe";
 import ThemeScript from "@/components/theme/ThemeScript";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
 import FloatingWhatsAppFab from "@/components/ui/FloatingWhatsAppFab";
+import SiteEvents from "@/components/analytics/SiteEvents";
 import { ConsentProvider } from "@/providers/ConsentProvider";
 
 // Run data validation in development
@@ -168,6 +170,7 @@ export default function RootLayout({
               <FooterGate />
               <ViewportBadge />
               <FloatingWhatsAppFab />
+              <SiteEvents />
             </PHProvider>
           </ConsentProvider>
         </ThemeProvider>
@@ -188,6 +191,8 @@ export default function RootLayout({
           src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
           strategy="lazyOnload"
         />
+        {/* Cookieless, first-party page views. Loads without consent; stores no cookies. */}
+        <Analytics />
       </body>
     </html>
   );

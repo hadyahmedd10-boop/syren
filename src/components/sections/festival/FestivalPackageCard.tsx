@@ -222,6 +222,7 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
         ref={drawerRef}
         experienceTitle={pkg.name}
         experienceSlug={pkg.id}
+        variant="waitlist"
         showFloatingTrigger={false}
         onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
       />

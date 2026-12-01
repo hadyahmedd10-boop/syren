@@ -43,6 +43,13 @@ export function trackWaitlistSubmit(props: FestivalEventProps) {
   trackFestivalEvent("waitlist_submit", props);
 }
 
+/**
+ * WhatsApp click from a bespoke festival page.
+ *
+ * The GA4 `whatsapp_click` event is fired centrally by the global SiteEvents
+ * listener (it covers every wa.me link on the site), so here we only mirror the
+ * click into PostHog with the festival/page attribution.
+ */
 export function trackWhatsappClick(props: FestivalEventProps) {
-  trackFestivalEvent("whatsapp_click", props);
+  trackCta("whatsapp_click", props);
 }

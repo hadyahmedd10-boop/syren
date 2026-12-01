@@ -1009,7 +1009,7 @@ export const events: Event[] = [
     galleryImages: [EVENT_IMAGES["anyma-pyramids"] ?? "/images/placeholder.jpg"],
     isFeatured: true,
     isPopular: true,
-    seoTitle: "ANYMA Egypt 2027 | Pyramids of Giza Events | ÆDEN MILLENNIUM | Jean-Michel Jarre",
+    seoTitle: "ANYMA Pyramids 2027: ÆDEN MILLENNIUM at Giza",
     seoDescription:
       "ANYMA returns to Egypt for two legendary nights at the Great Pyramids of Giza, March 19 & 26, 2027. Join Jean-Michel Jarre for ÆDEN MILLENNIUM - the ultimate Pyramids event. Book luxury travel packages, VIP tickets, and exclusive experiences with Syren Egypt. ANYMA by the Pyramids, Egypt electronic music events, Giza concerts 2027.",
     curatedPackage: {

@@ -185,6 +185,7 @@ export default function AnymaEgypt2027Page() {
           "Hi Syren — I'd like to join the early-access list for Anyma at the Pyramids, 19 & 26 March 2027.",
       }}
       related={[
+        { href: "/events/anyma-pyramids", label: "Anyma Pyramids event details" },
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
         { href: "/zamna-egypt-travel", label: "Zamna Egypt travel" },
         { href: "/starlight-festival-egypt", label: "Starlight Festival Egypt" },

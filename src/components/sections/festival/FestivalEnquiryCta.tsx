@@ -73,6 +73,7 @@ export default function FestivalEnquiryCta({
         ref={drawerRef}
         experienceTitle={bookingTitle}
         experienceSlug={bookingSlug}
+        variant="waitlist"
         showFloatingTrigger={false}
         onSubmitted={() => trackWaitlistSubmit({ page, packageId })}
       />

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState, forwardRef, useImperativeHandle } from "react";
 import Link from "next/link";
 import { X, Minus, Plus } from "lucide-react";
+import { track } from "@/lib/analytics";
+import { trackSiteEvent } from "@/lib/site-events";
 
 type BookingDrawerProps = {
   experienceTitle: string;
@@ -13,6 +15,11 @@ type BookingDrawerProps = {
   showFloatingTrigger?: boolean;
   /** Pre-tick the "Add private airport transfers" add-on. */
   defaultTransfer?: boolean;
+  /**
+   * How a successful submit is classified. "waitlist" is the festival
+   * early-access form; "booking" is the standard booking request form.
+   */
+  variant?: "booking" | "waitlist";
   /** Optional analytics hook fired once the booking request is accepted. */
   onSubmitted?: () => void;
 };
@@ -39,6 +46,7 @@ const BookingDrawer = forwardRef<BookingDrawerHandle, BookingDrawerProps>(functi
     perPerson = true,
     showFloatingTrigger = false,
     defaultTransfer = false,
+    variant = "booking",
     onSubmitted,
   },
   ref
@@ -349,6 +357,17 @@ const BookingDrawer = forwardRef<BookingDrawerHandle, BookingDrawerProps>(functi
                     throw new Error(json.error || "Failed to send");
                   }
                   setSubmitted(true);
+                  if (variant === "waitlist") {
+                    // GA4 waitlist_submit is fired by the caller's onSubmitted hook.
+                    trackSiteEvent("waitlist_submit");
+                  } else {
+                    track("generate_lead", {
+                      experience_slug: experienceSlug,
+                      value: typeof totalPrice === "number" ? totalPrice : undefined,
+                      currency: basePriceCurrency,
+                    });
+                    trackSiteEvent("booking_form_submit");
+                  }
                   onSubmitted?.();
                   setTimeout(() => setOpen(false), 3000);
                 } catch (err) {

@@ -66,11 +66,38 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="font-serif text-2xl md:text-3xl text-text-primary mb-3">3) Analytics &amp; Cookies</h2>
           <p className="mb-4">
-            We use a small number of third-party analytics services. None of them load, and none of them set a
-            cookie, until you accept analytics cookies in our cookie banner. You can accept or reject analytics
-            cookies, and change your choice at any time.
+            We use two kinds of measurement, both kept to the minimum needed to improve the site. One kind is
+            cookieless and anonymous and runs without consent. The other uses cookies and only runs after you accept
+            analytics cookies in our cookie banner. You can accept or reject analytics cookies, and change your choice
+            at any time.
           </p>
-          <p className="mb-4">The services we use are:</p>
+          <p className="mb-2">
+            <strong>Cookieless, consent-free measurement</strong> (no cookies, no IP address, no user identifier):
+          </p>
+          <ul className="list-disc ml-6 mb-4">
+            <li>
+              <strong>Vercel Web Analytics</strong> — our hosting provider, Vercel, records aggregate page views and
+              visitor counts for this website. It is cookieless: it sets no cookies in your browser and does not build
+              a cross-site profile of you.
+            </li>
+            <li>
+              <strong>Syren first-party event counters</strong> — we count a few key actions ourselves and store them
+              in our own Supabase database (table <code>site_events</code>). Each count records only:
+              <ul className="list-disc ml-6 mt-2">
+                <li>
+                  the event name — one of <code>whatsapp_click</code>, <code>waitlist_submit</code> or{" "}
+                  <code>booking_form_submit</code>;
+                </li>
+                <li>the page path where the action happened (for example <code>/anyma-egypt-2027</code>);</li>
+                <li>a coarse country code (for example <code>GB</code>) derived from the request by Vercel; and</li>
+                <li>the date and time of the event.</li>
+              </ul>
+              These counters store no IP address, no user identifier and no cookie, and cannot be used to identify you.
+            </li>
+          </ul>
+          <p className="mb-2">
+            <strong>Consent-based analytics</strong> (loaded only after you accept analytics cookies):
+          </p>
           <ul className="list-disc ml-6 mb-4">
             <li>
               <strong>Google Analytics 4 (GA4)</strong> — measures how visitors use the site, such as pages viewed
