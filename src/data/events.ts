@@ -1,5 +1,6 @@
 import { StaticImageData } from "next/image";
 import { EVENT_IMAGES } from "@/lib/images";
+import type { PackageRegion } from "./packageTemplates";
 
 export type EventCategory =
   | "Popular Events in Egypt"
@@ -45,6 +46,11 @@ export interface Event {
   isPopular: boolean;
   /** Set true to keep an event out of the auto-generated travel packages. */
   excludeFromPackages?: boolean;
+  /**
+   * Overrides the region used for package itineraries. Defaults to "giza" when
+   * the city is Giza or Cairo, otherwise "other" (see `getEventRegion`).
+   */
+  region?: PackageRegion;
   seoTitle: string;
   seoDescription: string;
   curatedPackage: {

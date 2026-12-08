@@ -39,38 +39,68 @@ const PAGE_EVENT_SLUG = {
   "/events/zamna-giza-10th-anniversary": "zamna-giza-10th-anniversary",
 };
 
+/**
+ * Pages that render a festival packages block (bespoke landings, event pages,
+ * the hub and its generated package pages). The generated packages apply to
+ * these surfaces only, so unrelated pages that happen to use id="packages"
+ * (e.g. /egypt-holiday-packages) are not asserted against them.
+ */
+function isPackageSurface(path) {
+  return Boolean(PAGE_EVENT_SLUG[path]) ||
+    path === "/festival-travel-egypt" ||
+    path.startsWith("/festival-travel-egypt/");
+}
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // ----------------------------------------------------------------------------
 // Read the single data source so the audit checks what the data actually says.
+// The packages are generated in packageTemplates.ts (ids/eventSlugs are built at
+// runtime), so the confirmed flags and exclusions are read straight from source
+// and applied to every page that renders a packages block.
 // ----------------------------------------------------------------------------
 function readPackages() {
-  const raw = readFileSync(join(__dirname, "..", "src", "data", "festivalPackages.ts"), "utf8");
-  const chunks = raw.split(/\n\s*id:\s*"/).slice(1);
-  return chunks.map((chunk) => {
-    const id = chunk.slice(0, chunk.indexOf('"'));
-    const grab = (re) => (chunk.match(re) || [])[1];
-    const falseIncludes = [];
-    const includesBlock = chunk.slice(chunk.indexOf("includes:"), chunk.indexOf("excludes:"));
-    const incRe = /\{\s*text:\s*"([^"]+)"\s*,\s*confirmed:\s*(true|false)\s*\}/g;
+  const dir = join(__dirname, "..", "src", "data");
+  const sources = ["packageTemplates.ts", "festivalPackages.ts"].map((file) =>
+    readFileSync(join(dir, file), "utf8")
+  );
+
+  const falseIncludes = new Set();
+  const incRe = /\{\s*text:\s*(?:"([^"]+)"|`([^`]+)`)\s*,\s*confirmed:\s*(true|false)\s*\}/g;
+  for (const src of sources) {
     let m;
-    while ((m = incRe.exec(includesBlock))) {
-      if (m[2] === "false") falseIncludes.push(m[1]);
+    while ((m = incRe.exec(src))) {
+      if (m[3] === "false") falseIncludes.add(m[1] ?? m[2]);
     }
-    const excludesBlock = chunk.slice(chunk.indexOf("excludes:"), chunk.indexOf("hotelOptions:"));
-    const excludes = [];
-    const exRe = /"([^"]+)"/g;
-    while ((m = exRe.exec(excludesBlock))) excludes.push(m[1]);
-    return {
-      id,
-      eventSlug: grab(/eventSlug:\s*"([^"]+)"/),
-      name: grab(/name:\s*"([^"]+)"/),
-      priceNull: /priceFrom:\s*null/.test(chunk),
-      status: grab(/status:\s*"([^"]+)"/),
-      falseIncludes,
-      excludes,
-    };
-  });
+  }
+
+  // PACKAGE_EXCLUDES lives in packageTemplates.ts as an array of plain strings.
+  const tpl = sources[0];
+  const exStart = tpl.indexOf("PACKAGE_EXCLUDES");
+  const exBlock = exStart === -1 ? "" : tpl.slice(exStart, tpl.indexOf("];", exStart));
+  const excludes = new Set();
+  let m;
+  const exRe = /"([^"]+)"/g;
+  while ((m = exRe.exec(exBlock))) excludes.add(m[1]);
+
+  // A false item that also appears as an exclusion is allowed (it is disclosed).
+  const forbidden = [...falseIncludes].filter(
+    (text) => ![...excludes].some((ex) => ex.includes(text))
+  );
+
+  // One synthetic package that applies to every packages block. All generated
+  // packages currently have a null price (no override sets one).
+  return [
+    {
+      id: "*",
+      eventSlug: "*",
+      name: "*",
+      priceNull: true,
+      status: "enquire",
+      falseIncludes: forbidden,
+      excludes: [...excludes],
+    },
+  ];
 }
 
 // ----------------------------------------------------------------------------
@@ -190,7 +220,9 @@ function checkPage(path, html, packages) {
     const sectionText = stripTags(sectionHtml);
 
     const slug = PAGE_EVENT_SLUG[path];
-    const pagePkgs = slug ? packages.filter((p) => p.eventSlug === slug) : [];
+    const pagePkgs = isPackageSurface(path)
+      ? packages.filter((p) => p.eventSlug === "*" || p.eventSlug === slug)
+      : packages.filter((p) => p.eventSlug === slug);
     const allNullPriced = pagePkgs.length > 0 && pagePkgs.every((p) => p.priceNull);
 
     if (/From\s+Price on request/i.test(sectionText))

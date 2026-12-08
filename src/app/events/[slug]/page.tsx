@@ -10,7 +10,9 @@ import EventMobileBar from "@/components/ui/EventMobileBar";
 import EventCard from "@/components/sections/events/EventCard";
 import GettingThere from "@/components/sections/events/GettingThere";
 import FestivalPackagesSection from "@/components/sections/festival/FestivalPackagesSection";
-import { getLandingPathForEventSlug, shortEventName } from "@/data/festivalPackages";
+import JsonLd from "@/components/seo/JsonLd";
+import { getEventRegion, getLandingPathForEventSlug, packageFaqs, shortEventName } from "@/data/festivalPackages";
+import { faqJsonLd } from "@/lib/festivalSeo";
 import { safeTicketUrl } from "@/lib/festivalMeta";
 import { waLink } from "@/lib/whatsapp";
 import { isEventUpcoming } from "@/lib/eventUtils";
@@ -169,6 +171,7 @@ export default async function EventDetailPage({ params }: Props) {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.syrentravel.com";
   // Never render placeholder ticket links (e.g. example.com) as an official source.
   const officialTicketUrl = safeTicketUrl(event.ticketUrl);
+  const pkgFaqs = packageFaqs(getEventRegion(event));
   const isIso = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
   const startDateIso = parseStartDate(event.date);
   const endDateParsed = parseEndDate(event.date);
@@ -355,6 +358,34 @@ export default async function EventDetailPage({ params }: Props) {
         guideHref={getLandingPathForEventSlug(event.slug)}
         guideLabel={`Read the full ${shortEventName(event.title)} travel guide →`}
       />
+
+      {/* Package FAQs — mirrors the FAQPage JSON-LD below */}
+      <section className="section border-t border-border bg-background">
+        <div className="container-x mx-auto max-w-4xl">
+          <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
+            Travel package FAQs
+          </h2>
+          <div className="mt-4 border-t border-border">
+            {pkgFaqs.map((faq) => (
+              <details key={faq.question} className="group border-b border-border">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
+                  <span className="font-serif text-lg text-text-primary transition-colors group-hover:text-accent-gold-ink">
+                    {faq.question}
+                  </span>
+                  <span
+                    className="shrink-0 text-xl leading-none text-text-secondary transition-transform duration-300 group-open:rotate-45 group-hover:text-accent-gold-ink"
+                    aria-hidden
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="pb-5 leading-relaxed text-text-secondary">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <JsonLd data={faqJsonLd(pkgFaqs)} />
+      </section>
 
       {/* Getting there — upcoming events only */}
       {isEventUpcoming(event) && <GettingThere event={event} />}

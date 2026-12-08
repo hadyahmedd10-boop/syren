@@ -21,8 +21,11 @@ import {
   formatPackagePrice,
   getLandingPathForEventSlug,
   getPackagesByEventSlug,
+  packageComparison,
+  packageFaqs,
   FESTIVAL_TICKETS_COPY,
 } from "@/data/festivalPackages";
+import PackageComparisonTable from "@/components/sections/festival/PackageComparisonTable";
 
 const PATH = "/festival-travel-egypt";
 const TITLE = "Egypt Festival Travel Packages";
@@ -107,12 +110,21 @@ export default function FestivalTravelEgyptPage() {
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
+  // Shared, region-neutral package FAQs, merged with the hub's own questions so
+  // the rendered list and the FAQPage JSON-LD stay in sync.
+  const combinedFaqs: Faq[] = [...faqs];
+  for (const faq of packageFaqs("other")) {
+    if (!combinedFaqs.some((item) => item.question.toLowerCase() === faq.question.toLowerCase())) {
+      combinedFaqs.push(faq);
+    }
+  }
+
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Festival Travel", path: PATH },
     ]),
-    faqJsonLd(faqs),
+    faqJsonLd(combinedFaqs),
     organizationJsonLd(),
   ];
 
@@ -232,6 +244,10 @@ export default function FestivalTravelEgyptPage() {
             Both tiers run on the same trip. Only confirmed inclusions are listed, and anything still
             being agreed with suppliers is confirmed in writing per package.
           </p>
+          <div className="mt-8">
+            <PackageComparisonTable rows={packageComparison("other")} />
+          </div>
+
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
             {(["essentials", "signature"] as const).map((tier) => (
               <div
@@ -242,9 +258,11 @@ export default function FestivalTravelEgyptPage() {
                   {TIER_TEMPLATES[tier].label}
                 </h3>
                 <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-                  {TIER_TEMPLATES[tier].includes.map((item) => (
-                    <li key={item.text}>• {item.text}</li>
-                  ))}
+                  {TIER_TEMPLATES[tier].includes
+                    .filter((item) => item.confirmed)
+                    .map((item) => (
+                      <li key={item.text}>• {item.text}</li>
+                    ))}
                 </ul>
               </div>
             ))}
@@ -317,7 +335,7 @@ export default function FestivalTravelEgyptPage() {
             Festival travel FAQs
           </h2>
           <div className="mt-4 border-t border-border">
-            {faqs.map((faq) => (
+            {combinedFaqs.map((faq) => (
               <details key={faq.question} className="group border-b border-border">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
                   <span className="font-serif text-lg text-text-primary transition-colors group-hover:text-accent-gold-ink">

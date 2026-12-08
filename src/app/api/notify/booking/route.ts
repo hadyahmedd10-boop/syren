@@ -11,8 +11,14 @@ const bookingSchema = z.object({
   experienceSlug: z.string().min(1),
   startDate: z.string().optional().nullable(),
   endDate: z.string().optional().nullable(),
-  travelers: z.number().int().min(1).max(20),
+  travelers: z.number().int().min(1).max(20).optional().default(1),
   contact: z.string().min(3),
+  phone_e164: z.string().optional().nullable(),
+  name: z.string().optional().nullable(),
+  email: z.string().optional().nullable(),
+  preferences: z.record(z.string(), z.any()).optional().nullable(),
+  source_tag: z.string().optional().nullable(),
+  marketing_opt_in: z.boolean().optional().default(false),
   notes: z.string().optional().nullable(),
   totalPrice: z.number().optional().nullable(),
   currency: z.string().optional().default("USD"),
@@ -21,6 +27,15 @@ const bookingSchema = z.object({
   flightNumber: z.string().optional().nullable(),
   honeypot: z.string().optional(),
 });
+
+const isEmail = (v: string) => /\S+@\S+\.\S+/.test(v);
+
+/** Digits-only form of an E.164 number, for wa.me links. */
+function waDigits(e164: string | null): string | null {
+  if (!e164) return null;
+  const digits = e164.replace(/[^\d]/g, "");
+  return digits.length >= 6 ? digits : null;
+}
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -41,6 +56,14 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true }, { status: 200 });
     }
 
+    // Canonical contact fields. The phone is the primary channel.
+    const phoneE164 = data.phone_e164?.trim() || (isEmail(data.contact) ? null : data.contact);
+    const emailRaw = data.email?.trim() || (isEmail(data.contact) ? data.contact : null);
+    const displayName = data.name?.trim() || phoneE164 || data.contact;
+    const prefs = (data.preferences ?? {}) as Record<string, unknown>;
+    const packageLabel = typeof prefs.package === "string" ? prefs.package : "";
+    const showDate = typeof prefs.show_date === "string" ? prefs.show_date : "";
+
     // Escape user-supplied strings before HTML interpolation.
     const expTitle = escapeHtml(data.experienceTitle);
     const expSlug = escapeHtml(data.experienceSlug);
@@ -51,51 +74,95 @@ export async function POST(req: Request) {
     const contact = escapeHtml(data.contact);
     const notes = data.notes ? escapeHtml(data.notes) : null;
     const currency = escapeHtml(data.currency);
-    // Single-line copy for subjects (strip CR/LF to avoid header injection).
-    const titleForHeader = data.experienceTitle.replace(/[\r\n]+/g, " ").trim();
+    const safeName = escapeHtml(displayName);
+    const safePhone = phoneE164 ? escapeHtml(phoneE164) : null;
+    const safeEmail = emailRaw ? escapeHtml(emailRaw) : null;
+    const safeSource = data.source_tag ? escapeHtml(data.source_tag) : null;
+    // Single-line copies for subjects (strip CR/LF to avoid header injection).
+    const eventForHeader = data.experienceTitle.replace(/[\r\n]+/g, " ").trim();
+    const nameOrPhoneForHeader = (displayName || "").replace(/[\r\n]+/g, " ").trim();
 
+    const digits = waDigits(phoneE164);
+    const waHref = digits ? `https://wa.me/${digits}` : null;
+    const telHref = digits ? `tel:+${digits}` : null;
+
+    const subject =
+      packageLabel || showDate
+        ? `New enquiry: ${packageLabel || "package"} for ${eventForHeader}${
+            showDate ? ` (${showDate})` : ""
+          } - ${nameOrPhoneForHeader}`
+        : `New enquiry: ${eventForHeader} - ${nameOrPhoneForHeader}`;
+
+    // Phone first: it is the channel we actually reply on.
     const lines: string[] = [];
-    lines.push(`<p><strong>Experience:</strong> ${expTitle}</p>`);
-    lines.push(`<p><strong>Slug:</strong> ${expSlug}</p>`);
+    if (safePhone) {
+      const links = [
+        waHref ? `<a href="${waHref}" style="color:#C9A84C;">WhatsApp</a>` : "",
+        telHref ? `<a href="${telHref}" style="color:#C9A84C;">Call</a>` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      lines.push(
+        `<p style="font-size:16px;"><strong>Phone / WhatsApp:</strong> ${safePhone}${
+          links ? ` — ${links}` : ""
+        }</p>`
+      );
+    } else {
+      lines.push(`<p><strong>Contact:</strong> ${contact}</p>`);
+    }
+    lines.push(`<p><strong>Name:</strong> ${safeName}</p>`);
+    if (safeEmail) lines.push(`<p><strong>Email:</strong> ${safeEmail}</p>`);
+    lines.push(`<p><strong>Package / event:</strong> ${expTitle}</p>`);
+    if (packageLabel) lines.push(`<p><strong>Package tier:</strong> ${escapeHtml(packageLabel)}</p>`);
+    if (showDate) lines.push(`<p><strong>Show date:</strong> ${escapeHtml(showDate)}</p>`);
+    lines.push(`<p><strong>Travellers:</strong> ${data.travelers}</p>`);
     if (startDate) lines.push(`<p><strong>Start Date:</strong> ${startDate}</p>`);
     if (endDate) lines.push(`<p><strong>End Date:</strong> ${endDate}</p>`);
-    lines.push(`<p><strong>Travelers:</strong> ${data.travelers}</p>`);
+    const hotelLevel = typeof prefs.hotel_level === "string" ? prefs.hotel_level : "";
+    const tickets = typeof prefs.tickets === "string" ? prefs.tickets : "";
+    const extraNights = typeof prefs.extra_nights === "string" ? prefs.extra_nights : "";
+    if (hotelLevel) lines.push(`<p><strong>Hotel level:</strong> ${escapeHtml(hotelLevel)}</p>`);
+    if (tickets) lines.push(`<p><strong>Tickets:</strong> ${escapeHtml(tickets)}</p>`);
+    if (extraNights) lines.push(`<p><strong>Extra nights:</strong> ${escapeHtml(extraNights)}</p>`);
     if (data.addTransfer) {
       lines.push(`<p><strong>Private airport transfers:</strong> Yes</p>`);
       if (arrivalDate) lines.push(`<p><strong>Arrival date:</strong> ${arrivalDate}</p>`);
       if (flightNumber) lines.push(`<p><strong>Flight number:</strong> ${flightNumber}</p>`);
     }
-    lines.push(`<p><strong>Contact:</strong> ${contact}</p>`);
     if (data.totalPrice !== undefined && data.totalPrice !== null) {
-      lines.push(`<p><strong>Estimated Total:</strong> ${data.totalPrice.toLocaleString()} ${currency}</p>`);
+      lines.push(
+        `<p><strong>Estimated Total:</strong> ${data.totalPrice.toLocaleString()} ${currency}</p>`
+      );
     }
+    if (safeSource) lines.push(`<p><strong>Source:</strong> ${safeSource}</p>`);
     if (notes) {
-      lines.push(`<div style="margin-top:12px;"><p><strong>Special Requests:</strong></p><p style="white-space:pre-wrap;">${notes}</p></div>`);
+      lines.push(
+        `<div style="margin-top:12px;"><p><strong>Notes:</strong></p><p style="white-space:pre-wrap;">${notes}</p></div>`
+      );
     }
 
     const bodyHtml = `
-      <h2 style="color:#C9A84C; margin:0 0 12px;">New Booking Request</h2>
+      <h2 style="color:#C9A84C; margin:0 0 12px;">New Enquiry</h2>
       ${lines.join("")}
     `;
     const html = generateSyrenEmail({
-      subject: `New Booking Request — ${titleForHeader}`,
-      preheader: "A new booking has been requested",
+      subject,
+      preheader: "A new enquiry has arrived",
       bodyHtml,
     });
 
     const emailRes = await sendTransactionalEmail({
-      subject: `New Booking Request — ${titleForHeader}`,
+      subject,
       html,
-      // Use contact as reply-to if it's an email, otherwise fallback to EMAIL_FROM
-      replyTo: /\S+@\S+\.\S+/.test(data.contact) ? data.contact : (process.env.EMAIL_FROM || "noreply@syrentravel.com"),
+      replyTo: emailRaw || process.env.EMAIL_FROM || "noreply@syrentravel.com",
     });
 
     if (!emailRes.success) {
       return NextResponse.json({ ok: false, error: emailRes.error || "Email failed" }, { status: 500 });
     }
 
-    const customerEmail = /\S+@\S+\.\S+/.test(data.contact) ? data.contact : null;
-    if (customerEmail) {
+    // Customer confirmation is sent only when the guest gave an email address.
+    if (emailRaw) {
       const travelDates =
         startDate || endDate ? `${startDate || "—"} → ${endDate || "—"}` : "—";
       const estimatedTotal =
@@ -107,42 +174,31 @@ export async function POST(req: Request) {
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://syrentravel.com";
 
       const body = `
-        <p>Dear Traveler,</p>
-        <p>Thank you for choosing Syren. We've received your booking request and our concierge team will be in touch within 24 hours.</p>
-        <h3 style="color:#C9A84C;">Your Request Summary</h3>
+        <p>Dear ${safeName},</p>
+        <p>Thank you for choosing Syren. We've received your enquiry and our concierge team will message you on WhatsApp shortly.</p>
+        <h3 style="color:#C9A84C;">Your Enquiry Summary</h3>
         <ul style="margin:0; padding-left:18px;">
-          <li><strong>Experience:</strong> ${expTitle}</li>
+          <li><strong>Event:</strong> ${expTitle}</li>
+          ${packageLabel ? `<li><strong>Package:</strong> ${escapeHtml(packageLabel)}</li>` : ""}
+          ${showDate ? `<li><strong>Show date:</strong> ${escapeHtml(showDate)}</li>` : ""}
           <li><strong>Travel Dates:</strong> ${travelDates}</li>
           <li><strong>Travelers:</strong> ${data.travelers}</li>
-          ${
-            data.addTransfer
-              ? `<li><strong>Private airport transfers:</strong> Yes${
-                  arrivalDate ? ` — arrival ${arrivalDate}` : ""
-                }${flightNumber ? ` (flight ${flightNumber})` : ""}</li>`
-              : ""
-          }
           <li><strong>Estimated Total:</strong> ${estimatedTotal}</li>
         </ul>
-        <h3 style="color:#C9A84C; margin-top:16px;">What Happens Next</h3>
-        <ol style="margin:0; padding-left:18px;">
-          <li>Our concierge team reviews your request</li>
-          <li>We contact you within 24 hours to confirm availability</li>
-          <li>We send your detailed itinerary and payment instructions</li>
-        </ol>
         <p>No payment has been taken. Your journey begins when you're ready.</p>
-        <p>For urgent inquiries, reach us on <a href="${whatsappLink}" style="color:#C9A84C; text-decoration:none;">WhatsApp</a>.</p>
+        <p>For anything urgent, reach us on <a href="${whatsappLink}" style="color:#C9A84C; text-decoration:none;">WhatsApp</a>.</p>
       `;
       const customerHtml = generateSyrenEmail({
-        subject: "Your Syren Booking Request — We'll Be In Touch Shortly",
-        preheader: "We received your booking request",
+        subject: "Your Syren Enquiry — We'll Message You Shortly",
+        preheader: "We received your enquiry",
         bodyHtml: body,
         ctaLabel: "Visit syrentravel.com",
         ctaUrl: siteUrl,
       });
 
       await sendTransactionalEmailTo({
-        to: customerEmail,
-        subject: "Your Syren Booking Request — We'll Be In Touch Shortly",
+        to: emailRaw,
+        subject: "Your Syren Enquiry — We'll Message You Shortly",
         html: customerHtml,
         replyTo: getReplyToAddress(),
       });
@@ -150,30 +206,37 @@ export async function POST(req: Request) {
 
     try {
       if (supabaseAdmin) {
-        const isEmail = /\S+@\S+\.\S+/.test(data.contact);
-        const emailVal = isEmail ? data.contact : `phone.${Date.now()}@booking.syren`;
-        const phoneVal = isEmail ? null : data.contact;
-        const tripDates = data.startDate || data.endDate
-          ? `${data.startDate || ""}${data.endDate ? ` → ${data.endDate}` : ""}`.trim()
-          : null;
+        const emailVal = emailRaw || `phone.${Date.now()}@booking.syren`;
+        const tripDates =
+          startDate || endDate
+            ? `${startDate || ""}${endDate ? ` → ${endDate}` : ""}`.trim()
+            : null;
         const messageParts = [
-          `Experience: ${data.experienceTitle}`,
-          `Travelers: ${data.travelers}`,
-          data.addTransfer
-            ? `Private airport transfers: Yes${data.arrivalDate ? `, arrival ${data.arrivalDate}` : ""}${data.flightNumber ? `, flight ${data.flightNumber}` : ""}`
-            : null,
-          data.totalPrice ? `Est. Total: ${data.totalPrice.toLocaleString()} ${data.currency}` : null,
+          `Package / event: ${data.experienceTitle}`,
+          packageLabel ? `Package tier: ${packageLabel}` : null,
+          showDate ? `Show date: ${showDate}` : null,
+          `Travellers: ${data.travelers}`,
+          hotelLevel ? `Hotel level: ${hotelLevel}` : null,
+          tickets ? `Tickets: ${tickets}` : null,
+          extraNights ? `Extra nights: ${extraNights}` : null,
           data.notes ? `Notes: ${data.notes}` : null,
-        ].filter(Boolean).join(" | ");
-        await supabaseAdmin.from("quote_requests").insert([{
-          name: data.contact,
-          email: emailVal,
-          phone: phoneVal,
-          trip_dates: tripDates,
-          message: messageParts,
-          source: "booking_drawer",
-          status: "pending",
-        }]);
+        ]
+          .filter(Boolean)
+          .join(" | ");
+        await supabaseAdmin.from("quote_requests").insert([
+          {
+            name: displayName,
+            email: emailVal,
+            phone: phoneE164,
+            phone_e164: phoneE164,
+            trip_dates: tripDates,
+            message: messageParts,
+            source: data.source_tag || "booking_drawer",
+            source_tag: data.source_tag || null,
+            preferences: data.preferences ?? null,
+            status: "pending",
+          },
+        ]);
       }
     } catch (e) {
       console.error("supabase insert error (booking):", e);
@@ -182,6 +245,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (err) {
     console.error("Booking notify error:", err);
-    return NextResponse.json({ ok: false, error: "Failed to send booking request" }, { status: 500 });
+    return NextResponse.json({ ok: false, error: "Failed to send enquiry" }, { status: 500 });
   }
 }

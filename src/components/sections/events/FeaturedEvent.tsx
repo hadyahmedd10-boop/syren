@@ -18,7 +18,7 @@ import BookingTrigger from "@/components/ui/BookingTrigger";
                 className="object-cover h-full w-full"
               />
                <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/60" />
-               <div className="absolute bottom-4 left-4 flex items-center gap-2">
+               <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center gap-2">
                  <span className="syren-pill bg-black/60 border border-white/10 text-white/90">{event.displayDate ?? event.date}</span>
                  <span className="syren-pill bg-black/60 border border-white/10 text-white/90">{event.city}</span>
                </div>

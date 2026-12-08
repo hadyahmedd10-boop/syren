@@ -13,6 +13,8 @@ import {
   organizationJsonLd,
   type Faq,
 } from "@/lib/festivalSeo";
+import { events } from "@/data/events";
+import { getEventRegion, packageFaqs } from "@/data/festivalPackages";
 
 export type KeyFact = { label: string; value: string; href?: string };
 
@@ -78,6 +80,17 @@ export default function FestivalLanding({
   related,
   eventJsonLd,
 }: FestivalLandingProps) {
+  // Shared package FAQs (region aware) are shown here too, so the FAQPage
+  // JSON-LD always mirrors the questions that are actually rendered.
+  const linkedEvent = events.find((event) => event.slug === packagesEventSlug);
+  const region = linkedEvent ? getEventRegion(linkedEvent) : "other";
+  const combinedFaqs: Faq[] = [...faqs];
+  for (const faq of packageFaqs(region)) {
+    if (!combinedFaqs.some((item) => item.question.toLowerCase() === faq.question.toLowerCase())) {
+      combinedFaqs.push(faq);
+    }
+  }
+
   const jsonLd = [
     ...(eventJsonLd ? [eventJsonLd] : []),
     breadcrumbJsonLd([
@@ -85,7 +98,7 @@ export default function FestivalLanding({
       { name: "Festival Travel", path: "/festival-travel-egypt" },
       { name: h1, path },
     ]),
-    faqJsonLd(faqs),
+    faqJsonLd(combinedFaqs),
     organizationJsonLd(),
   ];
 
@@ -230,7 +243,7 @@ export default function FestivalLanding({
               Frequently asked questions
             </h2>
             <div className="mt-4 border-t border-border">
-              {faqs.map((faq) => (
+              {combinedFaqs.map((faq) => (
                 <details key={faq.question} className="group border-b border-border">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
                     <span className="font-serif text-lg text-text-primary transition-colors group-hover:text-accent-gold-ink">

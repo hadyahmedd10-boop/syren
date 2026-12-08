@@ -18,7 +18,11 @@ import {
 export type {
   FestivalPackage,
   HotelOption,
+  ItineraryDay,
+  PackageComparisonRow,
+  PackageFaq,
   PackageInclusion,
+  PackageRegion,
   PackageStatus,
   PackageTier,
   StayWindow,
@@ -27,26 +31,41 @@ export type {
 } from "./packageTemplates";
 
 export {
+  CUSTOMISE_CTA,
+  CUSTOMISE_NOTE,
   FESTIVAL_TICKETS_COPY,
   FESTIVAL_TICKETS_CTA,
   PACKAGE_EXCLUDES,
+  PACKAGE_NOTES,
+  PACKAGE_OPTIONAL_EXPERIENCES_LINE,
   TIER_ORDER,
   TIER_TEMPLATES,
-  shortEventName,
-  ticketsWhatsappMessage,
+  buildItinerary,
+  customiseWhatsappMessage,
   deriveEventEndIso,
+  getEventRegion,
+  packageComparison,
+  packageFaqs,
+  shortEventName,
   suggestedStayWindow,
+  suggestedTierWindow,
+  tierIncludes,
+  tierIntro,
+  tierLengthLabel,
+  tierNights,
+  ticketsWhatsappMessage,
 } from "./packageTemplates";
 
 /** Confirmed per-event details only. Anything absent keeps the template default. */
 export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
   // ÆDEN MILLENNIUM — Great Pyramids of Giza, 19 & 26 March 2027.
-  // Two dated stay windows are agreed with suppliers.
+  // Two show dates, so the guest chooses one. Essentials is 3 nights
+  // (departs the day after the show); Signature is 4 nights (departs two days after).
   "anyma-pyramids": {
     essentials: {
       stayWindows: [
-        { checkIn: "2027-03-17", checkOut: "2027-03-21", nights: 4, showDate: "2027-03-19" },
-        { checkIn: "2027-03-24", checkOut: "2027-03-28", nights: 4, showDate: "2027-03-26" },
+        { checkIn: "2027-03-17", checkOut: "2027-03-20", nights: 3, showDate: "2027-03-19" },
+        { checkIn: "2027-03-24", checkOut: "2027-03-27", nights: 3, showDate: "2027-03-26" },
       ],
     },
     signature: {

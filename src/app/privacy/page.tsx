@@ -33,13 +33,24 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="font-serif text-2xl md:text-3xl text-text-primary mb-3">1) Information We Collect</h2>
           <h3 className="font-serif text-xl text-text-primary mb-2">Information You Provide to Us</h3>
+          <p className="mb-2 text-sm text-text-secondary">
+            Our enquiry forms ask for your phone / WhatsApp number first so we can reply on WhatsApp.
+          </p>
           <ul className="list-disc ml-6 mb-4">
+            <li>
+              <strong>Phone / WhatsApp number</strong> — saved in international E.164 format (for example{" "}
+              <code>+447911123456</code>) so we can message or call you back
+            </li>
             <li>Full name</li>
-            <li>Email address</li>
-            <li>Phone number</li>
+            <li>Email address (optional — only used if you provide it)</li>
+            <li>
+              Enquiry preferences — package tier, show date, number of travellers, hotel level, festival
+              tickets, extra nights and any notes you add
+            </li>
             <li>Nationality and country of residence</li>
             <li>Travel preferences and special requests</li>
             <li>Travel dates, destinations, and number of travelers</li>
+            <li>Which page or button you enquired from (an internal source tag)</li>
             <li>Information submitted through contact forms, email, phone, or WhatsApp</li>
             <li>Payment and billing information (processed securely via third-party providers)</li>
           </ul>
@@ -168,12 +179,30 @@ export default function PrivacyPolicyPage() {
           </p>
 
           <h2 className="font-serif text-2xl md:text-3xl text-text-primary mb-3">8) Data Retention</h2>
-          <ul className="list-disc ml-6 mb-10">
+          <p className="mb-3">
+            We keep your information only as long as we need it for the purposes below, and then delete it.
+          </p>
+          <ul className="list-disc ml-6 mb-4">
             <li>Provide requested travel services</li>
             <li>Maintain business and financial records</li>
             <li>Comply with tax and legal requirements</li>
             <li>Resolve disputes</li>
             <li>Prevent fraud</li>
+          </ul>
+          <ul className="list-disc ml-6 mb-10">
+            <li>
+              <strong>Enquiries</strong> (your phone / WhatsApp number, name, optional email and stated
+              preferences) are kept for up to 24 months from your last contact, so we can handle follow-ups
+              and any future trips, then deleted.
+            </li>
+            <li>
+              <strong>Booking and financial records</strong> are kept for as long as tax and accounting law
+              requires.
+            </li>
+            <li>
+              <strong>Anonymous event counters</strong> (the <code>site_events</code> table) contain no personal
+              data and are kept only as aggregate counts.
+            </li>
           </ul>
 
           <h2 className="font-serif text-2xl md:text-3xl text-text-primary mb-3">9) Security</h2>
