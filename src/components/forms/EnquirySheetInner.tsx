@@ -107,13 +107,15 @@ export default function EnquirySheetInner({
 }: Props) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
   const phoneWrapRef = useRef<HTMLDivElement | null>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
   const idempotencyRef = useRef<string>("");
 
   const [step, setStep] = useState(1);
   const [isMobile, setIsMobile] = useState(true);
-  const [vvHeight, setVvHeight] = useState<number | null>(null);
+  // Visible viewport rect (top + height) once the on-screen keyboard is open.
+  const [vp, setVp] = useState<{ top: number; height: number } | null>(null);
 
   const [phone, setPhone] = useState("");
   const [phoneValid, setPhoneValid] = useState(false);
@@ -210,6 +212,11 @@ export default function EnquirySheetInner({
     setIsMobile(window.innerWidth < 768);
   }, []);
 
+  /* ---- each step starts at the top of the scroll area ---- */
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: 0 });
+  }, [step]);
+
   /* ---- default country from IP (privacy-safe, country only) ---- */
   useEffect(() => {
     if (!open) return;
@@ -242,12 +249,16 @@ export default function EnquirySheetInner({
     };
   }, [open]);
 
-  /* ---- keep the sticky footer above the on-screen keyboard ---- */
+  /* ---- pin the sheet to the visible area (above the on-screen keyboard) ---- */
   useEffect(() => {
     if (!open || typeof window === "undefined") return;
     const vv = window.visualViewport;
     if (!vv) return;
-    const sync = () => setVvHeight(vv.height);
+    // visualViewport is the region actually visible once the keyboard opens.
+    // Tracking it keeps the header and the sticky footer on screen instead of
+    // letting the sheet slide under the keyboard.
+    const sync = () =>
+      setVp({ top: Math.round(vv.offsetTop), height: Math.round(vv.height) });
     sync();
     vv.addEventListener("resize", sync);
     vv.addEventListener("scroll", sync);
@@ -511,10 +522,24 @@ export default function EnquirySheetInner({
   };
 
   /* ---- render ---- */
-  const panelHeight = vvHeight ? `${vvHeight}px` : "100dvh";
+  // On mobile the sheet is pinned to the visual viewport so the header and the
+  // sticky footer stay inside the area the on-screen keyboard leaves visible.
+  const mobilePanelStyle: React.CSSProperties = isMobile
+    ? {
+        position: "fixed",
+        left: 0,
+        right: 0,
+        top: vp ? vp.top : 0,
+        height: vp ? vp.height : "100dvh",
+      }
+    : {};
 
   return (
-    <div className="fixed inset-0 z-[120]" role="presentation">
+    <div
+      className={`fixed inset-0 z-[120] ${open ? "pointer-events-auto" : "pointer-events-none"}`}
+      role="presentation"
+      inert={!open}
+    >
       {/* Backdrop */}
       <div
         onClick={handleClose}
@@ -531,14 +556,16 @@ export default function EnquirySheetInner({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        style={{ height: isMobile ? panelHeight : undefined }}
-        className={`on-dark absolute flex flex-col overflow-hidden border-accent-gold bg-[#0b0b0b] shadow-2xl outline-none transition-transform duration-300 ease-out ${
+        style={mobilePanelStyle}
+        className={`on-dark flex flex-col overflow-hidden border-accent-gold bg-[#0b0b0b] shadow-2xl outline-none transition-[transform,opacity] duration-300 ease-out ${
           isMobile
-            ? "inset-x-0 bottom-0 w-full max-w-full rounded-t-2xl border-t-2 pb-[env(safe-area-inset-bottom)]"
-            : "left-1/2 top-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border-2"
-        } ${open ? "translate-y-0 scale-100 opacity-100" : isMobile ? "translate-y-full opacity-0" : "translate-y-[-50%] scale-95 opacity-0"} ${
-          open ? "pointer-events-auto" : "pointer-events-none"
-        }`}
+            ? "w-full max-w-full rounded-t-2xl border-t-2"
+            : "absolute left-1/2 top-1/2 max-h-[90dvh] w-full max-w-md -translate-x-1/2 rounded-2xl border-2"
+        } ${
+          open
+            ? `opacity-100 ${isMobile ? "translate-y-0" : "-translate-y-1/2 scale-100"}`
+            : `opacity-0 ${isMobile ? "translate-y-full" : "-translate-y-1/2 scale-95"}`
+        } ${open ? "pointer-events-auto" : "pointer-events-none"}`}
       >
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-accent-gold/20 p-4">
@@ -627,7 +654,10 @@ export default function EnquirySheetInner({
             </div>
 
             {/* Scrollable body */}
-            <div className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4">
+            <div
+              ref={bodyRef}
+              className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain p-4"
+            >
               {/* Honeypot */}
               <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden>
                 <label htmlFor="enquiry-company-2">Company</label>

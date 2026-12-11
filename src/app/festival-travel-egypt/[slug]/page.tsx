@@ -224,12 +224,12 @@ export default async function GeneratedFestivalPage({ params }: Props) {
       ]}
       faqs={faqs}
       cta={{
-        heading: `Join the early-access list for ${name}`,
-        body: "Hotel names and package pricing are confirmed on request. Join the list and we will send confirmed inclusions and a written quote for your dates.",
-        buttonLabel: "Join the early-access list",
-        bookingTitle: `${event.title} — early access`,
+        heading: `Let's plan your ${name} trip`,
+        body: "Hotel names and package pricing are confirmed on request. Send us your details and we will send confirmed inclusions and a written quote for your dates.",
+        buttonLabel: "Start planning my trip",
+        bookingTitle: event.title,
         bookingSlug: event.slug,
-        whatsappMessage: `Hi Syren — I'd like to join the early-access list for ${event.title} (${when}).`,
+        whatsappMessage: `Hi Syren — I'd like to plan a trip to ${event.title} (${when}).`,
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },

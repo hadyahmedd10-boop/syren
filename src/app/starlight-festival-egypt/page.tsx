@@ -115,7 +115,7 @@ export default function StarlightFestivalEgyptPage() {
       ]}
       packagesEventSlug="starlight-festival-2027"
       packagesHeading="Starlight Festival travel packages"
-      packagesIntro="Stay windows and inclusions are being confirmed for the November 2027 edition. Join the early-access list and we will send the confirmed options and a written quote for your dates."
+      packagesIntro="Stay windows and inclusions are being confirmed for the November 2027 edition. Send us your details and we will send the confirmed options and a written quote for your dates."
       whereToStay={
         <>
           <p>
@@ -165,13 +165,13 @@ export default function StarlightFestivalEgyptPage() {
       ]}
       faqs={faqs}
       cta={{
-        heading: "Join the Starlight Festival early-access list",
-        body: "Stay windows and package pricing for November 2027 are confirmed on request. Join the list and we will send confirmed inclusions and a written quote for your dates.",
-        buttonLabel: "Join the early-access list",
-        bookingTitle: "Starlight Festival Egypt — early access",
+        heading: "Let's plan your Starlight Festival trip",
+        body: "Tell us which nights you want and how many people are travelling, and we will send confirmed inclusions and a written quote for your dates.",
+        buttonLabel: "Start planning my trip",
+        bookingTitle: "Starlight Festival Egypt 2027",
         bookingSlug: "starlight-festival-2027",
         whatsappMessage:
-          "Hi Syren — I'd like to join the early-access list for Starlight Festival at the Pyramids, 5–6 November 2027.",
+          "Hi Syren — I'd like to plan a trip to Starlight Festival at the Pyramids, 5–6 November 2027.",
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },

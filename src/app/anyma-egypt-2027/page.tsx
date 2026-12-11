@@ -176,13 +176,13 @@ export default function AnymaEgypt2027Page() {
       ]}
       faqs={faqs}
       cta={{
-        heading: "Join the Anyma early-access list",
-        body: "Package pricing for the March 2027 shows is confirmed on request. Join the list and we will send confirmed inclusions and a written quote for your dates.",
-        buttonLabel: "Join the early-access list",
-        bookingTitle: "Anyma Egypt 2027 — early access",
+        heading: "Let's plan your Anyma Egypt trip",
+        body: "Tell us your show date and group size and we will send confirmed inclusions and a written quote for your dates.",
+        buttonLabel: "Start planning my trip",
+        bookingTitle: "Anyma Egypt 2027",
         bookingSlug: "anyma-pyramids",
         whatsappMessage:
-          "Hi Syren — I'd like to join the early-access list for Anyma at the Pyramids, 19 & 26 March 2027.",
+          "Hi Syren — I'd like to plan a trip to Anyma at the Pyramids, 19 & 26 March 2027.",
       }}
       related={[
         { href: "/events/anyma-pyramids", label: "Anyma Pyramids event details" },

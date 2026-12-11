@@ -22,9 +22,8 @@ type Props = {
 };
 
 /**
- * Prominent early-access / enquiry call to action. The primary button opens the
- * enquiry sheet; the secondary link offers WhatsApp so travellers can choose
- * their channel.
+ * Prominent enquiry call to action. The primary button opens the enquiry sheet;
+ * the secondary link offers WhatsApp so travellers can choose their channel.
  */
 export default function FestivalEnquiryCta({
   page,

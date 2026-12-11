@@ -9,7 +9,7 @@ import { events } from "@/data/events";
 const PATH = "/zamna-egypt-travel";
 const TITLE = "Zamna Egypt 2027 Travel Packages";
 const DESCRIPTION =
-  "Zamna Egypt travel: Giza Plateau edition history, the Sharm El-Sheikh 20–22 November 2026 edition and early access for the next Pyramids dates.";
+  "Zamna Egypt travel: book packages for Zamna at the Pyramids of Giza, 21–23 May 2027, and explore the South Sinai edition, 20–22 November 2026.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -41,9 +41,9 @@ const notIncluded = Array.from(new Set(packages.flatMap((p) => p.excludes)));
 
 const faqs = [
   {
-    question: "Where is the next Zamna Giza edition?",
+    question: "When is the next Zamna Giza edition?",
     answer:
-      "Dates for the next Zamna edition at the Pyramids of Giza have not been confirmed. Zamna's 10th Anniversary World Tour is expected to return to Giza, and we publish dates here only once the organisers confirm them. Join the early-access list and we will tell you first.",
+      "Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 23 May 2027. Syren arranges hotels, private transfers and concierge support around the three festival nights.",
   },
   {
     question: "Where is Zamna playing in Egypt in November 2026?",
@@ -94,11 +94,11 @@ export default function ZamnaEgyptTravelPage() {
       heroImage={getFestivalImage("zamna-giza-10th-anniversary")}
       heroEyebrow="Festival Travel"
       h1="Zamna Egypt Travel"
-      heroSubtitle="Giza Plateau edition history, the upcoming South Sinai edition and early access for the next Giza dates"
+      heroSubtitle="Zamna returns to the Pyramids of Giza, 21–23 May 2027, plus the South Sinai edition, 20–22 November 2026"
       heroActions={
         <>
           <Link href="#packages" className="syren-btn">
-            Early-access packages
+            Start planning my trip
           </Link>
           {southSinai && (
             <Link href={`/events/${southSinai.slug}`} className="syren-btn-secondary">
@@ -107,9 +107,9 @@ export default function ZamnaEgyptTravelPage() {
           )}
         </>
       }
-      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The next Giza edition's dates are not yet confirmed, while Zamna's South Sinai edition runs 20–22 November 2026 in Khoroum Valley. Syren arranges hotels, private transfers and concierge support around each edition."
+      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 23 May 2027, while Zamna's South Sinai edition runs 20–22 November 2026 in Khoroum Valley. Syren arranges hotels, private transfers and concierge support around each edition."
       keyFacts={[
-        { label: "Next Giza edition", value: "Dates to be announced" },
+        { label: "Next Giza edition", value: "21–23 May 2027, Pyramids of Giza" },
         { label: "South Sinai edition", value: "20–22 November 2026, Khoroum Valley" },
         { label: "Edition history", value: "Giza Plateau debut April 2025, second Giza edition April 2026" },
         ...(southSinaiTickets
@@ -124,20 +124,20 @@ export default function ZamnaEgyptTravelPage() {
       ]}
       packagesEventSlug="zamna-giza-10th-anniversary"
       packagesHeading="Zamna travel packages"
-      packagesIntro="There are no confirmed dates for the next Giza edition yet, so no dated package is on sale. Join the early-access list and we will open bookings the moment the organisers confirm dates."
+      packagesIntro="Zamna returns to the Pyramids of Giza, 21–23 May 2027. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
       extraSections={
         <div className="space-y-6">
           <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
             <h2 className="font-serif text-2xl text-text-primary">
-              Next Giza edition: dates to be announced
+              Zamna Giza: 21–23 May 2027
             </h2>
             <p className="mt-3 leading-relaxed text-text-secondary">
-              Zamna's next edition at the Pyramids of Giza has not been confirmed by the organisers.
-              We do not publish dates until they are official. Join the early-access list and we will
-              contact you as soon as the dates and packages are confirmed.
+              Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza for three nights,
+              21–23 May 2027. We arrange hotels and private transfers around the festival, and can
+              add the Pyramids, the Grand Egyptian Museum and Old Cairo alongside.
             </p>
             <Link href="#packages" className="syren-btn mt-5">
-              Join the early-access list
+              Start planning my trip
             </Link>
           </div>
 
@@ -221,20 +221,20 @@ export default function ZamnaEgyptTravelPage() {
       notIncluded={notIncluded}
       bookingSteps={[
         "Tell us which Zamna edition you are interested in and how many people are travelling.",
-        "Once the organisers confirm dates, we send confirmed hotels, inclusions and a written quote on WhatsApp.",
+        "We send confirmed hotels, inclusions and a written quote on WhatsApp.",
         "You approve the written summary and pay only what has been agreed.",
         "We issue your confirmations, airport pickup details and a plan for your stay.",
         "Your concierge stays reachable on WhatsApp for the whole trip.",
       ]}
       faqs={faqs}
       cta={{
-        heading: "Join the Zamna Egypt early-access list",
-        body: "There are no confirmed dates for the next Giza edition yet. Join the list and we will contact you the moment dates and packages are announced.",
-        buttonLabel: "Join the early-access list",
-        bookingTitle: "Zamna Egypt — early access",
+        heading: "Let's plan your Zamna Egypt trip",
+        body: "Zamna returns to the Pyramids of Giza, 21–23 May 2027. Tell us your dates and group size and we will send confirmed inclusions and a written quote.",
+        buttonLabel: "Start planning my trip",
+        bookingTitle: "Zamna Egypt",
         bookingSlug: "zamna-giza-10th-anniversary",
         whatsappMessage:
-          "Hi Syren — I'd like to join the early-access list for the next Zamna Egypt edition.",
+          "Hi Syren — I'd like to plan a trip to Zamna at the Pyramids of Giza, 21–23 May 2027.",
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },

@@ -243,10 +243,35 @@ export function tierIncludes(tier: PackageTier, _region: PackageRegion): Package
   return items;
 }
 
-export const TIER_TEMPLATES: Record<PackageTier, { label: string }> = {
-  essentials: { label: "Essentials" },
-  signature: { label: "Signature" },
-  full: { label: "Egypt, the full experience" },
+export const TIER_TEMPLATES: Record<
+  PackageTier,
+  { label: string; tagline: string; points: string[] }
+> = {
+  essentials: {
+    label: "Essentials",
+    tagline:
+      "Here for the party. We arrange the hotel and every private transfer, so you just show up and dance.",
+    points: [
+      "Hotel stay with breakfast",
+      "Private airport pickups and drop-offs",
+      "Private transfers to and from the show",
+    ],
+  },
+  signature: {
+    label: "Signature",
+    tagline:
+      "The party, plus Cairo. Everything in Essentials, with the Pyramids, the Sphinx and old Cairo alongside.",
+    points: [
+      "Everything in Essentials",
+      "Guided Pyramids and Sphinx day",
+      "Khan el-Khalili night with a private transfer",
+    ],
+  },
+  full: {
+    label: "Egypt, the full experience",
+    tagline: FULL_EXPERIENCE.tagline,
+    points: [],
+  },
 };
 
 export const TIER_ORDER: PackageTier[] = ["essentials", "signature", "full"];
@@ -586,7 +611,7 @@ function buildPackage(event: Event, tier: PackageTier, override?: TierOverride):
     priceNote: "Price on request",
     deposit: override?.deposit ?? null,
     status: isFull ? "enquire" : override?.status ?? "enquire",
-    ctaLabel: "Join the early-access list",
+    ctaLabel: "Start planning my trip",
     intro: isFull ? FULL_EXPERIENCE.tagline : tierIntro(tier, region).replace(/\{event\}/g, eventLabel),
     itinerary: isFull ? [] : buildItinerary(tier, region, { event: eventLabel, venue: event.location }),
     nights: tierNights(tier),

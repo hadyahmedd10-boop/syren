@@ -9,6 +9,7 @@
  */
 
 import dynamic from "next/dynamic";
+import { createPortal } from "react-dom";
 import { forwardRef, useCallback, useImperativeHandle, useState } from "react";
 import type { PackageTier } from "@/data/festivalPackages";
 
@@ -65,9 +66,15 @@ const EnquirySheet = forwardRef<EnquirySheetHandle, EnquirySheetProps>(function 
 
   const handleClose = useCallback(() => setOpen(false), []);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
-  return <Inner {...props} open={open} options={options} onClose={handleClose} />;
+  // Render into <body> so the sheet is never trapped by a transformed ancestor
+  // (package cards lift on hover with a CSS transform, which would otherwise
+  // turn `position: fixed` into a card-relative box and clip the sheet).
+  return createPortal(
+    <Inner {...props} open={open} options={options} onClose={handleClose} />,
+    document.body
+  );
 });
 
 export default EnquirySheet;

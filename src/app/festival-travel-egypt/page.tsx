@@ -196,7 +196,7 @@ export default function FestivalTravelEgyptPage() {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60" />
                     <div className="absolute left-3 top-3">
                       <span className="rounded bg-accent-gold px-2 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-black">
-                        Early access
+                        Now booking
                       </span>
                     </div>
                   </div>

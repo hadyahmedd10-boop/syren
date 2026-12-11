@@ -81,10 +81,20 @@ export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
     },
   },
 
-  // Next Giza edition is not dated by the organisers, so no stay window is published.
+  // Zamna returns to the Pyramids of Giza, 21–23 May 2027. Both tiers share
+  // PACKAGE_NIGHTS (3 nights): arrival on the first show day, departure the day
+  // after the festival ends, which covers all three show nights.
   "zamna-giza-10th-anniversary": {
-    essentials: { stayWindows: [] },
-    signature: { stayWindows: [] },
+    essentials: {
+      stayWindows: [
+        { checkIn: "2027-05-21", checkOut: "2027-05-24", nights: 3, showDate: "2027-05-21" },
+      ],
+    },
+    signature: {
+      stayWindows: [
+        { checkIn: "2027-05-21", checkOut: "2027-05-24", nights: 3, showDate: "2027-05-21" },
+      ],
+    },
   },
 
   // November 2027 dates are announced; stay windows are not contracted yet.

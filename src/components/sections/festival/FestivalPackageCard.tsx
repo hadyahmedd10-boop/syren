@@ -6,8 +6,8 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { FestivalPackage, PackageStatus } from "@/data/festivalPackages";
 import {
-  FESTIVAL_TICKETS_COPY,
   FULL_EXPERIENCE,
+  TIER_TEMPLATES,
   formatPackagePrice,
   getInspirationExperiences,
   getLandingPathForPackage,
@@ -33,9 +33,9 @@ function formatDayMonth(iso: string) {
 }
 
 const CTA_LABEL: Record<PackageStatus, string> = {
-  enquire: "Join the early-access list",
+  enquire: "Start planning my trip",
   available: "Check availability on WhatsApp",
-  "sold-out": "Join the early-access list",
+  "sold-out": "Start planning my trip",
   ended: "This edition has ended",
 };
 
@@ -49,16 +49,15 @@ type Props = {
 export default function FestivalPackageCard({ pkg, page, className = "" }: Props) {
   const image = getFestivalImage(pkg.eventSlug);
   const landingPath = getLandingPathForPackage(pkg);
-  const confirmedIncludes = pkg.includes.filter((inc) => inc.confirmed);
   const priceLabel = formatPackagePrice(pkg);
   const isEnquire = pkg.status === "enquire" || pkg.status === "sold-out";
   const isAvailable = pkg.status === "available";
   const isEnded = pkg.status === "ended";
-  const tierLabel =
-    pkg.tier === "signature" ? "Signature" : pkg.tier === "full" ? "Egypt, the full experience" : "Essentials";
+  const cardCopy = TIER_TEMPLATES[pkg.tier];
+  const tierLabel = cardCopy.label;
   const showDates = Array.from(new Set(pkg.stayWindows.map((w) => w.showDate)));
 
-  const whatsappMessage = `Hi Syren — I'd like to join the early-access list for the ${pkg.name} festival travel package.`;
+  const whatsappMessage = `Hi Syren — I'd like to start planning the ${pkg.name} festival travel package.`;
   const waHref = waLink(whatsappMessage);
   const ticketsHref = waLink(ticketsWhatsappMessage(pkg.name));
   const isFlexibleStay = pkg.stayWindows.some((w) => w.flexible);
@@ -187,9 +186,21 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
 
       <div className="flex flex-1 flex-col p-5 text-left">
         <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-text-secondary">{cardCopy.tagline}</p>
+
+        {cardCopy.points.length > 0 && (
+          <ul className="mt-4 space-y-2 text-sm text-text-secondary">
+            {cardCopy.points.map((point) => (
+              <li key={point} className="flex gap-2">
+                <Check size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {pkg.stayWindows.length > 0 ? (
-          <div className="mt-3">
+          <div className="mt-4">
             {isFlexibleStay && (
               <p className="text-[11px] uppercase tracking-[0.2em] text-text-secondary">
                 Suggested stay (flexible)
@@ -208,118 +219,95 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
             </ul>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-text-secondary">
+          <p className="mt-4 text-sm text-text-secondary">
             Stay dates to be confirmed with the festival announcement.
           </p>
         )}
 
-        {confirmedIncludes.length > 0 && (
-          <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-            {confirmedIncludes.map((inc) => (
-              <li key={inc.text} className="flex gap-2">
-                <Check size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
-                <span>{inc.text}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <div className="mt-4 rounded-lg border border-border bg-surface-2/30 p-4">
-          <h4 className="text-[11px] uppercase tracking-[0.2em] text-text-secondary">
-            Your transfers
-          </h4>
-          <ul className="mt-2 space-y-1 text-sm text-text-secondary">
-            <li>Arrival — private airport pickup</li>
-            <li>Event nights — private festival transfers (hotel to venue and back)</li>
-            <li>Departure — private airport drop-off</li>
-          </ul>
-        </div>
-
-        <div className="mt-4 rounded-lg border border-accent-gold/30 bg-surface-2/40 p-4">
-          <h4 className="font-serif text-sm text-text-primary">Festival tickets</h4>
-          <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-            {FESTIVAL_TICKETS_COPY}
+        <div className="mt-auto">
+          <p className="mt-4 text-xs text-text-secondary">
+            Festival tickets are arranged separately.{" "}
+            <a
+              href={ticketsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
+              className="text-accent-gold-ink underline underline-offset-2 transition-colors hover:text-accent-gold-ink/80"
+            >
+              Ask about tickets →
+            </a>
           </p>
-          <a
-            href={ticketsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
-            className="mt-2 inline-block text-xs text-accent-gold-ink transition-colors hover:text-accent-gold-ink/80"
-          >
-            Ask about tickets →
-          </a>
-        </div>
 
-        <div className="mt-5 flex items-baseline justify-between border-t border-border pt-4">
-          {pkg.priceFrom !== null && (
-            <span className="font-sans text-sm text-text-secondary">From</span>
-          )}
-          <span className={`font-serif text-xl text-accent-gold-ink ${pkg.priceFrom === null ? "ml-auto" : ""}`}>
-            {priceLabel}
-          </span>
-        </div>
+          <div className="mt-5 flex items-baseline justify-between border-t border-border pt-4">
+            {pkg.priceFrom !== null && (
+              <span className="font-sans text-sm text-text-secondary">From</span>
+            )}
+            <span className={`font-serif text-xl text-accent-gold-ink ${pkg.priceFrom === null ? "ml-auto" : ""}`}>
+              {priceLabel}
+            </span>
+          </div>
 
-        <div className="mt-4">
-          {isEnquire && (
-            <>
-              <EnquiryTrigger
-                className="syren-btn w-full justify-center"
-                experienceTitle={pkg.name}
-                experienceSlug={pkg.id}
-                page={page}
-                sourceTag="package_card"
-                defaultPackage={pkg.tier}
-                showDates={showDates.length > 1 ? showDates : undefined}
-                onOpen={() => trackWaitlistOpen({ page, packageId: pkg.id })}
-                onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
-              >
-                {pkg.ctaLabel || CTA_LABEL[pkg.status]}
-              </EnquiryTrigger>
+          <div className="mt-4">
+            {isEnquire && (
+              <>
+                <EnquiryTrigger
+                  className="syren-btn w-full justify-center"
+                  experienceTitle={pkg.name}
+                  experienceSlug={pkg.id}
+                  page={page}
+                  sourceTag="package_card"
+                  defaultPackage={pkg.tier}
+                  showDates={showDates.length > 1 ? showDates : undefined}
+                  onOpen={() => trackWaitlistOpen({ page, packageId: pkg.id })}
+                  onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
+                >
+                  {pkg.ctaLabel || CTA_LABEL[pkg.status]}
+                </EnquiryTrigger>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
+                  className="mt-3 block text-center text-xs text-accent-gold-ink hover:text-accent-gold-ink/80 transition-colors"
+                >
+                  Or ask on WhatsApp →
+                </a>
+              </>
+            )}
+
+            {isAvailable && (
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
-                className="mt-3 block text-center text-xs text-accent-gold-ink hover:text-accent-gold-ink/80 transition-colors"
+                className="syren-btn w-full justify-center"
               >
-                Or ask on WhatsApp →
+                {pkg.ctaLabel || CTA_LABEL[pkg.status]}
               </a>
-            </>
-          )}
+            )}
 
-          {isAvailable && (
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
-              className="syren-btn w-full justify-center"
+            {isEnded && (
+              <div className="space-y-3">
+                <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-text-secondary">
+                  This edition has ended.
+                </p>
+                <Link
+                  href={landingPath}
+                  className="syren-btn-secondary w-full justify-center text-center"
+                >
+                  See the next festival <ArrowRight size={16} className="ml-1 inline" aria-hidden />
+                </Link>
+              </div>
+            )}
+
+            <Link
+              href={landingPath}
+              className="mt-3 block text-center text-xs text-text-secondary hover:text-accent-gold-ink transition-colors"
             >
-              {pkg.ctaLabel || CTA_LABEL[pkg.status]}
-            </a>
-          )}
-
-          {isEnded && (
-            <div className="space-y-3">
-              <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-text-secondary">
-                This edition has ended.
-              </p>
-              <Link
-                href={landingPath}
-                className="syren-btn-secondary w-full justify-center text-center"
-              >
-                See the next festival <ArrowRight size={16} className="ml-1 inline" aria-hidden />
-              </Link>
-            </div>
-          )}
-
-          <Link
-            href={landingPath}
-            className="mt-3 block text-center text-xs text-text-secondary hover:text-accent-gold-ink transition-colors"
-          >
-            Read the full {tierLabel} guide →
-          </Link>
+              Read the full {tierLabel} guide →
+            </Link>
+          </div>
         </div>
       </div>
     </article>
