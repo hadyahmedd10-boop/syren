@@ -139,7 +139,7 @@ export default function PackageSections({
                 ? "Choose a tier to see how the days are arranged. The show night is the same on every package."
                 : "Here is how the days are arranged. The show night is the same on every package."}
             </p>
-            <div className="-mx-4 mt-6 sm:-mx-6 md:mx-0">
+            <div className="mt-6">
               <FestivalItinerary packages={packages} />
             </div>
           </div>

@@ -514,7 +514,7 @@ export default function EnquirySheetInner({
   const panelHeight = vvHeight ? `${vvHeight}px` : "100dvh";
 
   return (
-    <div className="fixed inset-0 z-[70]" role="presentation">
+    <div className="fixed inset-0 z-[120]" role="presentation">
       {/* Backdrop */}
       <div
         onClick={handleClose}

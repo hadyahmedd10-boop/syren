@@ -38,7 +38,7 @@ export default function PackageComparisonTable({
     <div
       className={`w-full overflow-hidden rounded-2xl border border-border bg-surface/30 ${className}`}
     >
-      <table className="w-full border-collapse text-left">
+      <table className="w-full border-collapse text-left [overflow-wrap:anywhere]">
         <caption className="sr-only">
           What is included in the {columns.map((c) => c.label).join(", ")} packages
         </caption>
