@@ -7,6 +7,7 @@
 export const PACKAGE_CHOICES = [
   { value: "essentials", label: "Essentials" },
   { value: "signature", label: "Signature" },
+  { value: "full", label: "Egypt, the full experience" },
 ] as const;
 
 export const HOTEL_CHOICES = [
@@ -41,6 +42,8 @@ export type WhatsAppPreferencesData = {
   hotel?: string;
   tickets?: string;
   extraNights?: string;
+  /** Selected optional add-on labels. */
+  addOns?: string[];
   notes?: string;
   name?: string;
 };
@@ -67,9 +70,10 @@ export function buildWhatsAppMessage(d: WhatsAppPreferencesData): string {
     `Travellers: ${d.travellers ?? 2}`,
     `Hotel: ${d.hotel?.trim() || "no preference"}`,
     `Tickets: ${d.tickets?.trim() || "not sure"}`,
-    `Extra nights: ${d.extraNights?.trim() || "none"}`,
-    `Notes: ${d.notes?.trim() || "—"}`,
   ];
+  if (d.addOns && d.addOns.length > 0) lines.push(`Add-ons: ${d.addOns.join(", ")}`);
+  lines.push(`Extra nights: ${d.extraNights?.trim() || "none"}`);
+  lines.push(`Notes: ${d.notes?.trim() || "—"}`);
   if (d.name?.trim()) lines.push(`Name: ${d.name.trim()}`);
   let message = lines.join("\n");
   if (message.length > WHATSAPP_MESSAGE_MAX) {

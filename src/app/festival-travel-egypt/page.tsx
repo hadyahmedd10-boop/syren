@@ -17,12 +17,15 @@ import {
 import { events } from "@/data/events";
 import { getPastEvents, getUpcomingEvents } from "@/lib/eventUtils";
 import {
+  FULL_EXPERIENCE,
+  TIER_ORDER,
   TIER_TEMPLATES,
   formatPackagePrice,
   getLandingPathForEventSlug,
   getPackagesByEventSlug,
   packageComparison,
   packageFaqs,
+  tierIncludes,
   FESTIVAL_TICKETS_COPY,
 } from "@/data/festivalPackages";
 import PackageComparisonTable from "@/components/sections/festival/PackageComparisonTable";
@@ -55,7 +58,7 @@ const faqs: Faq[] = [
   {
     question: "Which Egypt festivals does Syren cover?",
     answer:
-      "We build travel packages around every upcoming event on our events calendar, from Pyramids concerts and festivals to El Gouna and Red Sea dates. Each event has its own guide with the Essentials and Signature packages.",
+      "We build travel packages around every upcoming event on our events calendar, from Pyramids concerts and festivals to El Gouna and Red Sea dates. Each event has its own guide with the Essentials, Signature and Egypt, the full experience packages.",
   },
   {
     question: "Are tickets included?",
@@ -153,9 +156,11 @@ export default function FestivalTravelEgyptPage() {
         <div className="container-x mx-auto max-w-4xl">
           <p className="text-lg leading-relaxed text-text-secondary">
             Syren builds festival travel packages around every upcoming event on our calendar. Each
-            event has two tiers — Essentials and Signature — covering a hotel arranged by Syren,
-            private airport and venue transfers and a WhatsApp concierge for the whole trip. Festival
-            tickets are arranged separately and priced by availability.
+            event has three tiers — Essentials, Signature and Egypt, the full experience — covering a hotel
+            arranged by Syren, private airport and venue transfers and a WhatsApp concierge for the
+            whole trip. Signature adds a guided Pyramids of Giza day for Giza events, and Egypt, the
+            full experience is built around you. Festival tickets are arranged separately and priced by
+            availability.
           </p>
         </div>
       </section>
@@ -167,7 +172,8 @@ export default function FestivalTravelEgyptPage() {
             Upcoming festivals and events
           </h2>
           <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-            Both tiers are available for every event below. Hotel names, prices and deposits are
+            Essentials and Egypt, the full experience are available for every event below, and Signature
+            adds the Pyramids of Giza day for Giza events. Hotel names, prices and deposits are
             confirmed in writing for your dates rather than published unverified.
           </p>
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -234,38 +240,51 @@ export default function FestivalTravelEgyptPage() {
         </div>
       </section>
 
-      {/* Two tiers */}
+      {/* Three tiers */}
       <section className="section border-t border-border bg-surface/30">
         <div className="container-x mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            Two tiers for every event
+            Three tiers for every event
           </h2>
           <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-            Both tiers run on the same trip. Only confirmed inclusions are listed, and anything still
-            being agreed with suppliers is confirmed in writing per package.
+            Essentials and Signature run on the same trip, and Egypt, the full experience is built around
+            you. Only confirmed inclusions are listed, and anything still being agreed with suppliers
+            is confirmed in writing per package.
           </p>
           <div className="mt-8">
             <PackageComparisonTable rows={packageComparison("other")} />
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {(["essentials", "signature"] as const).map((tier) => (
-              <div
-                key={tier}
-                className="flex flex-col rounded-2xl border border-accent-gold/30 bg-background p-6"
-              >
-                <h3 className="font-serif text-xl text-text-primary">
-                  {TIER_TEMPLATES[tier].label}
-                </h3>
-                <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-                  {TIER_TEMPLATES[tier].includes
-                    .filter((item) => item.confirmed)
-                    .map((item) => (
-                      <li key={item.text}>• {item.text}</li>
-                    ))}
-                </ul>
-              </div>
-            ))}
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {TIER_ORDER.map((tier) => {
+              const includes = tierIncludes(tier, "giza").filter((item) => item.confirmed);
+              return (
+                <div
+                  key={tier}
+                  className="flex flex-col rounded-2xl border border-accent-gold/30 bg-background p-6"
+                >
+                  <h3 className="font-serif text-xl text-text-primary">
+                    {TIER_TEMPLATES[tier].label}
+                  </h3>
+                  {tier === "full" ? (
+                    <>
+                      <p className="mt-2 text-sm italic text-accent-gold-ink">
+                        {FULL_EXPERIENCE.tagline}
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                        {FULL_EXPERIENCE.body}
+                      </p>
+                    </>
+                  ) : (
+                    <ul className="mt-4 space-y-2 text-sm text-text-secondary">
+                      {includes.map((item) => (
+                        <li key={item.text}>• {item.text}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-6 rounded-2xl border border-border bg-background p-6">

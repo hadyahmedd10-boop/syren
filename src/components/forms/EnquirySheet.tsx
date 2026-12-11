@@ -1,0 +1,73 @@
+"use client";
+
+/**
+ * Lazy wrapper around the enquiry sheet.
+ *
+ * The heavy sheet UI (EnquirySheetInner) is loaded on demand — the first time a
+ * trigger is hovered, touched or focused, or the sheet is opened — so it never
+ * weighs down the initial page load.
+ */
+
+import dynamic from "next/dynamic";
+import { forwardRef, useCallback, useImperativeHandle, useState } from "react";
+import type { PackageTier } from "@/data/festivalPackages";
+
+const Inner = dynamic(() => import("./EnquirySheetInner"), { ssr: false });
+
+export type EnquirySheetOptions = {
+  defaultPackage?: PackageTier;
+  withTransfer?: boolean;
+};
+
+export type EnquirySheetHandle = {
+  open: (options?: EnquirySheetOptions) => void;
+  close: () => void;
+};
+
+export type EnquirySheetProps = {
+  experienceTitle: string;
+  experienceSlug: string;
+  /** Page path, used for analytics attribution. */
+  page?: string;
+  /** Stored as `source_tag` on the enquiry. */
+  sourceTag?: string;
+  /** Show-date options when the event has more than one (guest chooses). */
+  showDates?: string[];
+  defaultPackage?: PackageTier;
+  onSubmitted?: () => void;
+};
+
+/** Warm the sheet chunk without opening it (hover / focus / touch). */
+export function preloadEnquirySheet(): void {
+  void import("./EnquirySheetInner").catch(() => {});
+}
+
+const EnquirySheet = forwardRef<EnquirySheetHandle, EnquirySheetProps>(function EnquirySheet(
+  props,
+  ref
+) {
+  const [mounted, setMounted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [options, setOptions] = useState<EnquirySheetOptions>({});
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      open: (opts?: EnquirySheetOptions) => {
+        setOptions(opts ?? {});
+        setMounted(true);
+        setOpen(true);
+      },
+      close: () => setOpen(false),
+    }),
+    []
+  );
+
+  const handleClose = useCallback(() => setOpen(false), []);
+
+  if (!mounted) return null;
+
+  return <Inner {...props} open={open} options={options} onClose={handleClose} />;
+});
+
+export default EnquirySheet;

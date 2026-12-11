@@ -11,7 +11,7 @@ import EventCard from "@/components/sections/events/EventCard";
 import GettingThere from "@/components/sections/events/GettingThere";
 import FestivalPackagesSection from "@/components/sections/festival/FestivalPackagesSection";
 import JsonLd from "@/components/seo/JsonLd";
-import { getEventRegion, getLandingPathForEventSlug, packageFaqs, shortEventName } from "@/data/festivalPackages";
+import { getEventRegion, getLandingPathForEventSlug, packageFaqs } from "@/data/festivalPackages";
 import { faqJsonLd } from "@/lib/festivalSeo";
 import { safeTicketUrl } from "@/lib/festivalMeta";
 import { waLink } from "@/lib/whatsapp";
@@ -356,7 +356,7 @@ export default async function EventDetailPage({ params }: Props) {
         heading="Travel packages"
         intro={`Syren festival travel packages for ${event.title} — private airport transfers, a 24/7 WhatsApp concierge and hotel stays near the venue. Inclusions are confirmed in writing before any payment.`}
         guideHref={getLandingPathForEventSlug(event.slug)}
-        guideLabel={`Read the full ${shortEventName(event.title)} travel guide →`}
+        guideLabel="See itinerary and comparison"
       />
 
       {/* Package FAQs — mirrors the FAQPage JSON-LD below */}

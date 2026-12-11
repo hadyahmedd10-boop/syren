@@ -4,20 +4,35 @@ type Props = {
   rows: PackageComparisonRow[];
   essentialsLabel?: string;
   signatureLabel?: string;
+  fullLabel?: string;
+  /** Signature renders only for "giza" events (or an explicit override). */
+  showSignature?: boolean;
+  /** The Full Experience renders for every event. */
+  showFull?: boolean;
   className?: string;
 };
 
 /**
- * Side-by-side tier comparison, rendered above the tier cards. Uses a plain,
- * wrapping table so it never forces horizontal scroll at narrow widths.
+ * Side-by-side tier comparison, rendered below the itinerary. Uses a plain,
+ * wrapping table so it never forces horizontal scroll at narrow widths. Only the
+ * tiers that actually render for the region get a column.
  */
 export default function PackageComparisonTable({
   rows,
   essentialsLabel = "Essentials",
   signatureLabel = "Signature",
+  fullLabel = "Egypt, the full experience",
+  showSignature = true,
+  showFull = true,
   className = "",
 }: Props) {
   if (rows.length === 0) return null;
+
+  const columns = [
+    { key: "essentials" as const, label: essentialsLabel, show: true },
+    { key: "signature" as const, label: signatureLabel, show: showSignature },
+    { key: "full" as const, label: fullLabel, show: showFull },
+  ].filter((column) => column.show);
 
   return (
     <div
@@ -25,7 +40,7 @@ export default function PackageComparisonTable({
     >
       <table className="w-full border-collapse text-left">
         <caption className="sr-only">
-          What is included in the {essentialsLabel} and {signatureLabel} packages
+          What is included in the {columns.map((c) => c.label).join(", ")} packages
         </caption>
         <thead>
           <tr className="border-b border-border">
@@ -35,18 +50,15 @@ export default function PackageComparisonTable({
             >
               Compare
             </th>
-            <th
-              scope="col"
-              className="px-3 py-3 text-center text-[11px] font-sans font-medium uppercase tracking-[0.15em] text-text-primary sm:px-5"
-            >
-              {essentialsLabel}
-            </th>
-            <th
-              scope="col"
-              className="px-3 py-3 text-center text-[11px] font-sans font-medium uppercase tracking-[0.15em] text-text-primary sm:px-5"
-            >
-              {signatureLabel}
-            </th>
+            {columns.map((column) => (
+              <th
+                key={column.key}
+                scope="col"
+                className="px-3 py-3 text-center text-[11px] font-sans font-medium uppercase tracking-[0.15em] text-text-primary sm:px-5"
+              >
+                {column.label}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -58,12 +70,14 @@ export default function PackageComparisonTable({
               >
                 {row.label}
               </th>
-              <td className="px-3 py-3 text-center text-xs text-text-primary sm:px-5 sm:text-sm">
-                {row.essentials}
-              </td>
-              <td className="px-3 py-3 text-center text-xs text-text-primary sm:px-5 sm:text-sm">
-                {row.signature}
-              </td>
+              {columns.map((column) => (
+                <td
+                  key={column.key}
+                  className="px-3 py-3 text-center text-xs text-text-primary sm:px-5 sm:text-sm"
+                >
+                  {row[column.key]}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>

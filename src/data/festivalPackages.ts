@@ -9,6 +9,7 @@
  */
 
 import { events } from "./events";
+import { experiences } from "./experiences";
 import {
   createPackages,
   type EventPackageOverride,
@@ -31,11 +32,14 @@ export type {
 } from "./packageTemplates";
 
 export {
+  BUDGET_LEVELS,
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
   FESTIVAL_TICKETS_COPY,
   FESTIVAL_TICKETS_CTA,
+  FULL_EXPERIENCE,
   PACKAGE_EXCLUDES,
+  PACKAGE_NIGHTS,
   PACKAGE_NOTES,
   PACKAGE_OPTIONAL_EXPERIENCES_LINE,
   TIER_ORDER,
@@ -53,14 +57,15 @@ export {
   tierIntro,
   tierLengthLabel,
   tierNights,
+  tiersForRegion,
   ticketsWhatsappMessage,
 } from "./packageTemplates";
 
 /** Confirmed per-event details only. Anything absent keeps the template default. */
 export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
   // ÆDEN MILLENNIUM — Great Pyramids of Giza, 19 & 26 March 2027.
-  // Two show dates, so the guest chooses one. Essentials is 3 nights
-  // (departs the day after the show); Signature is 4 nights (departs two days after).
+  // Two show dates, so the guest chooses one. Both tiers share PACKAGE_NIGHTS
+  // (3 nights): arrival two days before the show, departure the day after.
   "anyma-pyramids": {
     essentials: {
       stayWindows: [
@@ -70,8 +75,8 @@ export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
     },
     signature: {
       stayWindows: [
-        { checkIn: "2027-03-17", checkOut: "2027-03-21", nights: 4, showDate: "2027-03-19" },
-        { checkIn: "2027-03-24", checkOut: "2027-03-28", nights: 4, showDate: "2027-03-26" },
+        { checkIn: "2027-03-17", checkOut: "2027-03-20", nights: 3, showDate: "2027-03-19" },
+        { checkIn: "2027-03-24", checkOut: "2027-03-27", nights: 3, showDate: "2027-03-26" },
       ],
     },
   },
@@ -128,4 +133,25 @@ export function getLandingPathForPackage(pkg: FestivalPackage): string {
 export function formatPackagePrice(pkg: FestivalPackage): string {
   if (pkg.priceFrom === null) return "Price on request";
   return `From ${pkg.currency} ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(pkg.priceFrom)}`;
+}
+
+export { ADDON_LABELS, PACKAGE_ADDONS, type PackageAddOn } from "./packageAddOns";
+
+/**
+ * Up to `limit` existing multi-destination / Nile-cruise experiences, for the
+ * Full Experience "Journeys for inspiration" block. No prices.
+ */
+export function getInspirationExperiences(limit = 3): { href: string; label: string }[] {
+  const nile = experiences.filter((e) => e.category === "nile-cruises");
+  const multi = experiences.filter((e) => (e.destinations?.length ?? 0) > 1);
+  const picks = [...nile, ...multi];
+  const seen = new Set<string>();
+  const out: { href: string; label: string }[] = [];
+  for (const experience of picks) {
+    if (seen.has(experience.slug)) continue;
+    seen.add(experience.slug);
+    out.push({ href: `/experiences/${experience.slug}`, label: experience.title });
+    if (out.length >= limit) break;
+  }
+  return out;
 }

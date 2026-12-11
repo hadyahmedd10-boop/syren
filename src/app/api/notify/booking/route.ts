@@ -18,6 +18,7 @@ const bookingSchema = z.object({
   email: z.string().optional().nullable(),
   preferences: z.record(z.string(), z.any()).optional().nullable(),
   source_tag: z.string().optional().nullable(),
+  idempotency_key: z.string().max(120).optional().nullable(),
   marketing_opt_in: z.boolean().optional().default(false),
   notes: z.string().optional().nullable(),
   totalPrice: z.number().optional().nullable(),
@@ -54,6 +55,19 @@ export async function POST(req: Request) {
     // Honeypot: silently accept bots without downstream processing.
     if (data.honeypot && data.honeypot.trim() !== "") {
       return NextResponse.json({ ok: true }, { status: 200 });
+    }
+
+    // Idempotency: a retry after a timeout must not send a second email.
+    const idempotencyKey = data.idempotency_key?.trim() || null;
+    if (idempotencyKey && supabaseAdmin) {
+      const { data: existing } = await supabaseAdmin
+        .from("quote_requests")
+        .select("id")
+        .eq("idempotency_key", idempotencyKey)
+        .maybeSingle();
+      if (existing) {
+        return NextResponse.json({ ok: true, duplicate: true }, { status: 200 });
+      }
     }
 
     // Canonical contact fields. The phone is the primary channel.
@@ -121,9 +135,17 @@ export async function POST(req: Request) {
     const hotelLevel = typeof prefs.hotel_level === "string" ? prefs.hotel_level : "";
     const tickets = typeof prefs.tickets === "string" ? prefs.tickets : "";
     const extraNights = typeof prefs.extra_nights === "string" ? prefs.extra_nights : "";
+    const addOns = Array.isArray(prefs.add_ons)
+      ? (prefs.add_ons as unknown[]).filter((v): v is string => typeof v === "string")
+      : [];
     if (hotelLevel) lines.push(`<p><strong>Hotel level:</strong> ${escapeHtml(hotelLevel)}</p>`);
     if (tickets) lines.push(`<p><strong>Tickets:</strong> ${escapeHtml(tickets)}</p>`);
     if (extraNights) lines.push(`<p><strong>Extra nights:</strong> ${escapeHtml(extraNights)}</p>`);
+    if (addOns.length > 0) {
+      lines.push(
+        `<p><strong>Add-ons:</strong> ${escapeHtml(addOns.join(", "))}</p>`
+      );
+    }
     if (data.addTransfer) {
       lines.push(`<p><strong>Private airport transfers:</strong> Yes</p>`);
       if (arrivalDate) lines.push(`<p><strong>Arrival date:</strong> ${arrivalDate}</p>`);
@@ -219,6 +241,7 @@ export async function POST(req: Request) {
           hotelLevel ? `Hotel level: ${hotelLevel}` : null,
           tickets ? `Tickets: ${tickets}` : null,
           extraNights ? `Extra nights: ${extraNights}` : null,
+          addOns.length ? `Add-ons: ${addOns.join(", ")}` : null,
           data.notes ? `Notes: ${data.notes}` : null,
         ]
           .filter(Boolean)
@@ -231,8 +254,9 @@ export async function POST(req: Request) {
             phone_e164: phoneE164,
             trip_dates: tripDates,
             message: messageParts,
-            source: data.source_tag || "booking_drawer",
+            source: data.source_tag || "enquiry_sheet",
             source_tag: data.source_tag || null,
+            idempotency_key: idempotencyKey,
             preferences: data.preferences ?? null,
             status: "pending",
           },

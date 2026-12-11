@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import BookingDrawer, { type BookingDrawerHandle } from "@/components/ui/BookingDrawer";
+import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 
 type Props = {
   title: string;
@@ -12,11 +11,9 @@ type Props = {
 
 /**
  * Optional "Add private transfer" line for experience and excursion pages. Opens
- * the booking drawer with the airport-transfer add-on already checked.
+ * the enquiry sheet with the airport-transfer add-on already noted.
  */
 export default function AddTransferLine({ title, slug, className = "" }: Props) {
-  const drawerRef = useRef<BookingDrawerHandle>(null);
-
   return (
     <div
       className={`flex flex-col gap-4 rounded-2xl border border-accent-gold/20 bg-surface/30 p-5 sm:flex-row sm:items-center sm:justify-between ${className}`}
@@ -27,20 +24,16 @@ export default function AddTransferLine({ title, slug, className = "" }: Props) 
           Airport pickups and door-to-door private transfers, quoted before you confirm.
         </p>
       </div>
-      <button
-        type="button"
-        onClick={() => drawerRef.current?.open({ withTransfer: true })}
+      <EnquiryTrigger
         className="syren-btn shrink-0"
+        experienceTitle={title}
+        experienceSlug={slug}
+        sourceTag="add_transfer"
+        openOptions={{ withTransfer: true }}
       >
         Add private transfer
         <ArrowRight size={16} className="ml-1" aria-hidden />
-      </button>
-      <BookingDrawer
-        ref={drawerRef}
-        experienceTitle={title}
-        experienceSlug={slug}
-        showFloatingTrigger={false}
-      />
+      </EnquiryTrigger>
     </div>
   );
 }

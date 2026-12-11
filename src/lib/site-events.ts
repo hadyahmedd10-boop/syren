@@ -10,7 +10,15 @@
  * never throws or breaks the UI.
  */
 
-export type SiteEventName = "whatsapp_click" | "waitlist_submit" | "booking_form_submit";
+export type SiteEventName =
+  | "whatsapp_click"
+  | "waitlist_submit"
+  | "booking_form_submit"
+  | "form_open"
+  | "form_step_2"
+  | "form_step_3"
+  | "form_submit"
+  | "whatsapp_handoff";
 
 export function trackSiteEvent(eventName: SiteEventName, pagePath?: string): void {
   if (typeof window === "undefined") return;

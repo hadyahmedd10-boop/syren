@@ -1,19 +1,21 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import type { FestivalPackage, PackageStatus } from "@/data/festivalPackages";
 import {
   FESTIVAL_TICKETS_COPY,
+  FULL_EXPERIENCE,
   formatPackagePrice,
+  getInspirationExperiences,
   getLandingPathForPackage,
   ticketsWhatsappMessage,
 } from "@/data/festivalPackages";
 import { getFestivalImage } from "@/lib/festivalMeta";
 import { waLink } from "@/lib/whatsapp";
-import BookingDrawer, { type BookingDrawerHandle } from "@/components/ui/BookingDrawer";
+import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 import {
   trackFestivalPackageView,
   trackWaitlistOpen,
@@ -45,7 +47,6 @@ type Props = {
 };
 
 export default function FestivalPackageCard({ pkg, page, className = "" }: Props) {
-  const drawerRef = useRef<BookingDrawerHandle>(null);
   const image = getFestivalImage(pkg.eventSlug);
   const landingPath = getLandingPathForPackage(pkg);
   const confirmedIncludes = pkg.includes.filter((inc) => inc.confirmed);
@@ -53,6 +54,9 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
   const isEnquire = pkg.status === "enquire" || pkg.status === "sold-out";
   const isAvailable = pkg.status === "available";
   const isEnded = pkg.status === "ended";
+  const tierLabel =
+    pkg.tier === "signature" ? "Signature" : pkg.tier === "full" ? "Egypt, the full experience" : "Essentials";
+  const showDates = Array.from(new Set(pkg.stayWindows.map((w) => w.showDate)));
 
   const whatsappMessage = `Hi Syren — I'd like to join the early-access list for the ${pkg.name} festival travel package.`;
   const waHref = waLink(whatsappMessage);
@@ -62,6 +66,104 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
   useEffect(() => {
     trackFestivalPackageView({ page, packageId: pkg.id, status: pkg.status });
   }, [page, pkg.id, pkg.status]);
+
+  // The Full Experience is a bespoke, multi-destination journey with no fixed
+  // nights. It gets its own layout (tagline, chips, steps, inspiration links).
+  if (pkg.tier === "full") {
+    const journeys = getInspirationExperiences(3);
+    return (
+      <article
+        className={`syren-card syren-card-hover flex h-full flex-col overflow-hidden ${className}`}
+      >
+        <div className="relative w-full overflow-hidden rounded-t-lg aspect-[16/9]">
+          <Image
+            src={image}
+            alt={`${pkg.name} — festival travel package`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
+          <div className="absolute left-3 top-3 z-10">
+            <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
+              {tierLabel}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-1 flex-col p-5 text-left">
+          <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>
+          <p className="mt-2 font-serif text-lg italic text-accent-gold-ink">
+            {FULL_EXPERIENCE.tagline}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+            {FULL_EXPERIENCE.body}
+          </p>
+
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {FULL_EXPERIENCE.chips.map((chip) => (
+              <li
+                key={chip}
+                className="rounded-full border border-accent-gold/40 bg-accent-gold/5 px-3 py-1 text-xs text-accent-gold-ink"
+              >
+                {chip}
+              </li>
+            ))}
+          </ul>
+
+          <ol className="mt-5 space-y-2 text-sm text-text-secondary">
+            {FULL_EXPERIENCE.steps.map((step, index) => (
+              <li key={step} className="flex gap-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent-gold/50 text-xs font-semibold text-accent-gold-ink">
+                  {index + 1}
+                </span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-5">
+            <EnquiryTrigger
+              className="syren-btn w-full justify-center"
+              experienceTitle={pkg.name}
+              experienceSlug={pkg.id}
+              page={page}
+              sourceTag="full_experience"
+              defaultPackage="full"
+              onOpen={() => trackWaitlistOpen({ page, packageId: pkg.id })}
+              onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
+            >
+              {FULL_EXPERIENCE.cta}
+            </EnquiryTrigger>
+          </div>
+
+          {journeys.length > 0 && (
+            <div className="mt-5 border-t border-border pt-4">
+              <h4 className="text-[11px] uppercase tracking-[0.2em] text-text-secondary">
+                {FULL_EXPERIENCE.journeysHeading}
+              </h4>
+              <ul className="mt-2 space-y-1 text-sm">
+                {journeys.map((journey) => (
+                  <li key={journey.href}>
+                    <Link
+                      href={journey.href}
+                      className="text-accent-gold-ink underline underline-offset-2"
+                    >
+                      {journey.label} →
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mt-5 border-t border-border pt-4">
+            <span className="font-serif text-xl text-accent-gold-ink">{priceLabel}</span>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
     <article
@@ -78,7 +180,7 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
         <div className="absolute left-3 top-3 z-10">
           <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
-            {pkg.tier === "signature" ? "Signature" : "Essentials"}
+            {tierLabel}
           </span>
         </div>
       </div>
@@ -161,16 +263,19 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
         <div className="mt-4">
           {isEnquire && (
             <>
-              <button
-                type="button"
-                onClick={() => {
-                  trackWaitlistOpen({ page, packageId: pkg.id });
-                  drawerRef.current?.open();
-                }}
+              <EnquiryTrigger
                 className="syren-btn w-full justify-center"
+                experienceTitle={pkg.name}
+                experienceSlug={pkg.id}
+                page={page}
+                sourceTag="package_card"
+                defaultPackage={pkg.tier}
+                showDates={showDates.length > 1 ? showDates : undefined}
+                onOpen={() => trackWaitlistOpen({ page, packageId: pkg.id })}
+                onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
               >
                 {pkg.ctaLabel || CTA_LABEL[pkg.status]}
-              </button>
+              </EnquiryTrigger>
               <a
                 href={waHref}
                 target="_blank"
@@ -213,19 +318,10 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
             href={landingPath}
             className="mt-3 block text-center text-xs text-text-secondary hover:text-accent-gold-ink transition-colors"
           >
-            Read the full {pkg.tier === "signature" ? "Signature" : "Essentials"} guide →
+            Read the full {tierLabel} guide →
           </Link>
         </div>
       </div>
-
-      <BookingDrawer
-        ref={drawerRef}
-        experienceTitle={pkg.name}
-        experienceSlug={pkg.id}
-        variant="waitlist"
-        showFloatingTrigger={false}
-        onSubmitted={() => trackWaitlistSubmit({ page, packageId: pkg.id })}
-      />
     </article>
   );
 }

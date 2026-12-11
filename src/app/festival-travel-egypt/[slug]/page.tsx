@@ -10,6 +10,7 @@ import {
 import type { Faq } from "@/lib/festivalSeo";
 import { getEventImage, getEventImageUrl, safeTicketUrl } from "@/lib/festivalMeta";
 import {
+  TIER_TEMPLATES,
   deriveEventEndIso,
   getLandingPathForEventSlug,
   getPackagesByEventSlug,
@@ -107,6 +108,7 @@ export default async function GeneratedFestivalPage({ params }: Props) {
     new Set(packages.flatMap((p) => p.includes.filter((i) => i.confirmed).map((i) => i.text)))
   );
   const notIncluded = Array.from(new Set(packages.flatMap((p) => p.excludes)));
+  const packageLabels = packages.map((p) => TIER_TEMPLATES[p.tier].label).join(", ");
 
   const endIso = deriveEventEndIso(event);
   const stay = suggestedStayWindow(event);
@@ -116,11 +118,6 @@ export default async function GeneratedFestivalPage({ params }: Props) {
       question: "Are tickets included?",
       answer:
         "Festival tickets are arranged by Syren but priced separately. The tier and price depend on what is available when you book, so tickets sit outside the package price rather than inside it.",
-    },
-    {
-      question: "What is the difference between Essentials and Signature?",
-      answer:
-        "Essentials covers your hotel arranged by Syren, private airport transfers on arrival and departure, private transfers between your hotel and the venue on event nights, and a 24/7 WhatsApp concierge. Signature adds curated guided tours, with the selection confirmed for each event.",
     },
     {
       question: "How do transfers work?",
@@ -156,7 +153,7 @@ export default async function GeneratedFestivalPage({ params }: Props) {
         { label: "Dates", value: when },
         { label: "Venue", value: event.location },
         { label: "Location", value: event.city },
-        { label: "Packages", value: "Essentials and Signature — price on request" },
+        { label: "Packages", value: `${packageLabels} — price on request` },
         ...(ticketUrl
           ? [
               {
@@ -170,14 +167,14 @@ export default async function GeneratedFestivalPage({ params }: Props) {
           ? [
               {
                 label: "Suggested stay (flexible)",
-                value: `${stay.nights} nights — two nights either side of the event`,
+                value: `${stay.nights} nights — arriving before the event and departing after`,
               },
             ]
           : []),
       ]}
       packagesEventSlug={event.slug}
       packagesHeading={`${name} travel packages`}
-      packagesIntro="Two tiers built around the same trip: everything in Essentials, or Essentials plus curated guided tours. Hotel names, prices and deposits are confirmed in writing for your dates."
+      packagesIntro="A tier for every trip: Essentials covers your hotel, airport and concert transfers and a concierge, Signature adds a guided Pyramids of Giza day for Giza events, and Egypt, the full experience is built around you. Hotel names, prices and deposits are confirmed in writing for your dates."
       whereToStay={
         <>
           <p>

@@ -73,7 +73,7 @@ const faqs = [
   {
     question: "How long should I stay in Egypt for Anyma?",
     answer:
-      "Our packages run either side of your chosen show date: Essentials is a 3-night stay and Signature is a 4-night stay, giving you a full day before the show to settle in and see Giza or the Grand Egyptian Museum. Many guests extend with a Nile cruise or the Red Sea.",
+      "Essentials and Signature are both a 3-night stay, arriving two days before your chosen show date and departing the day after the show. That gives you a full day before the show to settle in and see Giza or the Grand Egyptian Museum. Many guests extend with a Nile cruise or the Red Sea.",
   },
   {
     question: "What should I pack for an outdoor show at the Pyramids?",
@@ -121,11 +121,11 @@ export default function AnymaEgypt2027Page() {
               },
             ]
           : []),
-        { label: "Syren stay windows", value: "17 or 24 March arrivals — 3 nights (Essentials) or 4 nights (Signature)" },
+        { label: "Syren stay windows", value: "17 or 24 March arrivals — 3 nights with Essentials and Signature" },
       ]}
       packagesEventSlug="anyma-pyramids"
       packagesHeading="Anyma travel packages"
-      packagesIntro="Two tiers built around one show date. Essentials is a 3-night stay and Signature adds a fourth night to recover. Choose your show date and we confirm hotel, transfers and inclusions in writing before any payment."
+      packagesIntro="Three tiers built around one show date. Essentials covers your hotel with breakfast, airport and concert transfers and a 24/7 concierge; Signature adds a guided Pyramids of Giza day and a Khan el-Khalili evening; and Egypt, the full experience is built around you. Choose your show date and we confirm hotel, transfers and inclusions in writing before any payment."
       whereToStay={
         <>
           <p>

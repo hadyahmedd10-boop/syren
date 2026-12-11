@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import ItineraryAccordion from "@/components/ui/ItineraryAccordion";
 import type { FestivalPackage } from "@/data/festivalPackages";
 import { PACKAGE_OPTIONAL_EXPERIENCES_LINE } from "@/data/festivalPackages";
@@ -7,36 +10,69 @@ type Props = {
 };
 
 /**
- * Day-by-day itinerary for each tier, rendered with the shared
- * ItineraryAccordion. Optional days are badged "Optional" and confirmed guided
- * days "Included". Region "other" itineraries carry the optional-experiences note.
+ * Day-by-day itinerary with one tab per tier. The Full Experience has no fixed
+ * itinerary, so it is filtered out. Optional days are badged "Optional" and
+ * confirmed guided days "Included". Region "other" itineraries carry the
+ * optional-experiences note.
  */
 export default function FestivalItinerary({ packages }: Props) {
-  if (packages.length === 0) return null;
+  const withItinerary = packages.filter((pkg) => pkg.itinerary.length > 0);
+  const [activeId, setActiveId] = useState(withItinerary[0]?.id ?? "");
 
-  const showOptionalLine = packages.some((pkg) => pkg.region === "other");
+  if (withItinerary.length === 0) return null;
+
+  const active =
+    withItinerary.find((pkg) => pkg.id === activeId) ?? withItinerary[0];
+  const showOptionalLine = withItinerary.some((pkg) => pkg.region === "other");
 
   return (
-    <>
-      {packages.map((pkg) => (
-        <ItineraryAccordion
-          key={pkg.id}
-          title={`${pkg.name} — ${pkg.lengthLabel}`}
-          subtitle="Day by day"
-          items={pkg.itinerary.map((day) => ({
-            id: `${pkg.id}-day-${day.day}`,
-            day: day.day,
-            title: day.title,
-            description: day.description,
-            tag: day.badge,
-          }))}
-        />
-      ))}
+    <div>
+      {withItinerary.length > 1 && (
+        <div
+          role="tablist"
+          aria-label="Choose a package itinerary"
+          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
+        >
+          {withItinerary.map((pkg) => {
+            const isActive = pkg.id === active.id;
+            return (
+              <button
+                key={pkg.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveId(pkg.id)}
+                className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm transition-colors ${
+                  isActive
+                    ? "border-accent-gold bg-accent-gold/15 text-accent-gold-ink"
+                    : "border-border text-text-secondary hover:border-accent-gold/50"
+                }`}
+              >
+                {pkg.name}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <ItineraryAccordion
+        key={active.id}
+        title={`${active.name} — ${active.lengthLabel}`}
+        subtitle="Day by day"
+        items={active.itinerary.map((day) => ({
+          id: `${active.id}-day-${day.day}`,
+          day: day.day,
+          title: day.title,
+          description: day.description,
+          tag: day.badge,
+        }))}
+      />
+
       {showOptionalLine && (
-        <p className="mt-2 text-center text-sm text-text-secondary">
+        <p className="text-center text-sm text-text-secondary">
           {PACKAGE_OPTIONAL_EXPERIENCES_LINE}
         </p>
       )}
-    </>
+    </div>
   );
 }

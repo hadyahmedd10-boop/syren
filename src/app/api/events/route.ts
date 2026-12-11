@@ -1,7 +1,16 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
-const ALLOWED_EVENTS = new Set(["whatsapp_click", "waitlist_submit", "booking_form_submit"]);
+const ALLOWED_EVENTS = new Set([
+  "whatsapp_click",
+  "waitlist_submit",
+  "booking_form_submit",
+  "form_open",
+  "form_step_2",
+  "form_step_3",
+  "form_submit",
+  "whatsapp_handoff",
+]);
 
 /**
  * Anonymous first-party event counter.

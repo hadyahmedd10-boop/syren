@@ -1,9 +1,17 @@
 /**
  * Package templates.
  *
- * Two tiers (Essentials and Signature) are defined once here and generated for
- * every upcoming event in `src/data/events.ts`. A newly added event therefore
- * gets both packages with no extra work.
+ * The travel packages are defined once here and generated for every upcoming
+ * event in `src/data/events.ts`, so a newly added event gets its packages with
+ * no extra work.
+ *
+ * Three tiers exist:
+ *  - Essentials: hotel with breakfast, private airport transfers with meet and
+ *    greet, private concert transfers, late-model cars and a 24/7 concierge.
+ *  - Signature: everything in Essentials plus a guided Pyramids day and a
+ *    Khan el-Khalili evening. Rendered only for "giza" events.
+ *  - The Full Experience: a bespoke, multi-destination journey with no fixed
+ *    nights. Always enquire.
  *
  * Per-event overrides live in `src/data/festivalPackages.ts` and are merged over
  * these defaults. Nothing is invented: hotel names, prices and deposits stay
@@ -33,10 +41,10 @@ export interface HotelOption {
 }
 
 export type PackageStatus = "enquire" | "available" | "sold-out" | "ended";
-export type PackageTier = "essentials" | "signature";
+export type PackageTier = "essentials" | "signature" | "full";
 
 /**
- * Region of the event, used to decide which itinerary days apply.
+ * Region of the event, used to decide which tier and itinerary apply.
  * "giza" covers Giza and Cairo (the Pyramids day holds); everything else is "other".
  */
 export type PackageRegion = "giza" | "other";
@@ -91,7 +99,10 @@ export interface TierOverride {
   extraIncludes?: PackageInclusion[];
 }
 
-export type EventPackageOverride = Partial<Record<PackageTier, TierOverride>>;
+export type EventPackageOverride = Partial<Record<PackageTier, TierOverride>> & {
+  /** Force-render the Signature tier for a non-giza event (explicit owner choice). */
+  signatureTour?: boolean;
+};
 
 /**
  * Festival tickets are sold by the organisers, not by Syren, and are never part
@@ -136,69 +147,109 @@ export function customiseWhatsappMessage(): string {
 /** Line shown on "other" region packages in place of the Pyramids/Khan days. */
 export const PACKAGE_OPTIONAL_EXPERIENCES_LINE = "Optional experiences available on request.";
 
-const TIER_NIGHTS: Record<PackageTier, number> = { essentials: 3, signature: 4 };
+/* ------------------------------------------------------------------ */
+/* The Full Experience                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The Full Experience is a bespoke tier with no fixed nights. Its content is
+ * curated copy (no prices, no hotel names) and it always renders as "enquire".
+ */
+export const FULL_EXPERIENCE = {
+  id: "full",
+  name: "Egypt, the full experience",
+  tagline: "The show is the beginning. Egypt is the rest.",
+  body: "A journey curated around you. Tell us your dates, budget and interests and we'll design the trip you want: the show, plus Cairo and Giza, Luxor and Aswan by Nile cruise, the Red Sea and more. Everything handled by our team in Egypt.",
+  chips: ["Cairo and Giza", "Luxor and Aswan by Nile cruise", "Red Sea", "and more"],
+  steps: ["Tell us what you want", "We design your proposal", "We handle everything"],
+  cta: "Design my Full Experience",
+  journeysHeading: "Journeys for inspiration",
+} as const;
+
+/** Budget levels offered on the Full Experience step of the enquiry sheet. */
+export const BUDGET_LEVELS = ["Comfort", "Premium", "Luxury", "Let's talk"] as const;
+
+/* ------------------------------------------------------------------ */
+/* Nights                                                              */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Nights shared by both fixed tiers. Arrival is the first show date minus two
+ * days; departure is the show date plus (PACKAGE_NIGHTS - 2). When set to 4, a
+ * "Rest and recover" day is added after the show and departure is show date + 2.
+ * Typed as `number` so the length rule can move between 3 and 4.
+ */
+export const PACKAGE_NIGHTS: number = 3;
+
+/** Departure offset from the (last) show date. */
+function departureOffset(): number {
+  return PACKAGE_NIGHTS - 2;
+}
 
 export function tierNights(tier: PackageTier): number {
-  return TIER_NIGHTS[tier];
+  return tier === "full" ? 0 : PACKAGE_NIGHTS;
 }
 
 export function tierLengthLabel(tier: PackageTier): string {
-  return tier === "essentials" ? "4 days, 3 nights" : "5 days, 4 nights";
+  if (tier === "full") return "Your dates, your length";
+  return `${PACKAGE_NIGHTS + 1} days, ${PACKAGE_NIGHTS} nights`;
+}
+
+/** Which tiers render for a region (Signature is giza-only unless overridden). */
+export function tiersForRegion(region: PackageRegion, signatureTour = false): PackageTier[] {
+  const tiers: PackageTier[] = ["essentials"];
+  if (region === "giza" || signatureTour) tiers.push("signature");
+  tiers.push("full");
+  return tiers;
 }
 
 /** Tier intro, region aware. */
-export function tierIntro(tier: PackageTier, region: PackageRegion): string {
-  if (region === "giza") {
-    return tier === "essentials"
-      ? "Everything you need for {event}, handled. A comfortable 3-4 star hotel matched to your preference, private transfers in late-model cars, a visit to the Pyramids, and our team a message away."
-      : "Everything in Essentials, plus an extra night to recover and an evening in one of Cairo's most famous bazaars.";
+export function tierIntro(tier: PackageTier, _region: PackageRegion): string {
+  if (tier === "signature") {
+    return "Everything in Essentials, plus a guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist — entrance tickets and a private round-trip transfer included — and a Khan el-Khalili evening with a private transfer.";
   }
-  return tier === "essentials"
-    ? "Everything you need for {event}, handled. A comfortable 3-4 star hotel matched to your preference, private transfers in late-model cars, and our team a message away."
-    : "Everything in Essentials, plus an extra night to recover.";
+  if (tier === "full") return FULL_EXPERIENCE.tagline;
+  return "Everything you need for {event}, handled. A comfortable 3-4 star hotel with breakfast, private airport transfers with meet and greet, private concert transfers, and our team a message away.";
 }
+
+const ESSENTIALS_INCLUDES: PackageInclusion[] = [
+  { text: "Hotel stay with breakfast (3-4 star, matched to your preference)", confirmed: true },
+  { text: "Private airport transfers with meet and greet (arrival and departure)", confirmed: true },
+  { text: "Private concert transfers (hotel to venue and back on show night)", confirmed: true },
+  { text: "Late-model, air-conditioned cars", confirmed: true },
+  { text: "24/7 Syren WhatsApp concierge", confirmed: true },
+];
+
+const SIGNATURE_EXTRA_INCLUDES: PackageInclusion[] = [
+  {
+    text: "A day tour to the Pyramids of Giza and the Sphinx with a licensed Egyptologist, entrance tickets and a private round-trip transfer",
+    confirmed: true,
+  },
+  {
+    // Addendum: private transfer included; coffee stop and guide are not.
+    text: "Khan el-Khalili night with a private transfer (coffee stop and guide not included)",
+    confirmed: true,
+  },
+];
 
 /**
  * Included list for a tier, region aware. Unconfirmed items are kept with
  * `confirmed: false` and hidden everywhere until the owner confirms them.
  */
-export function tierIncludes(tier: PackageTier, region: PackageRegion): PackageInclusion[] {
-  const nights = tierNights(tier);
-  const items: PackageInclusion[] = [
-    { text: "Airport meet and greet", confirmed: true },
-    { text: "Private airport transfers (arrival and departure)", confirmed: true },
-    { text: "Private transfers to and from the venue on show night", confirmed: true },
-    {
-      text: `${nights} nights in a 3-4 star hotel matched to your preference, with breakfast`,
-      confirmed: true,
-    },
-  ];
-  if (region === "giza") {
-    items.push({ text: "A visit to the Pyramids of Giza and the Sphinx", confirmed: true });
-  }
-  items.push({ text: "Late-model, air-conditioned private vehicles", confirmed: true });
-  if (tier === "signature" && region === "giza") {
-    items.push({ text: "The Khan el-Khalili evening tour with a coffee stop", confirmed: true });
-  }
-  items.push({ text: "24/7 Syren WhatsApp concierge", confirmed: true });
-
-  // Hidden until the owner confirms (confirmed: false).
-  if (region === "giza") {
-    items.push({ text: "A guide at the Pyramids", confirmed: false });
-    items.push({ text: "Pyramids entry fees", confirmed: false });
-  }
+export function tierIncludes(tier: PackageTier, _region: PackageRegion): PackageInclusion[] {
+  if (tier === "full") return [];
+  const items = [...ESSENTIALS_INCLUDES];
+  if (tier === "signature") items.push(...SIGNATURE_EXTRA_INCLUDES);
   return items;
 }
 
-const ESSENTIALS_INCLUDES = tierIncludes("essentials", "giza");
-const SIGNATURE_INCLUDES = tierIncludes("signature", "giza");
-
-export const TIER_TEMPLATES: Record<PackageTier, { label: string; includes: PackageInclusion[] }> = {
-  essentials: { label: "Essentials", includes: ESSENTIALS_INCLUDES },
-  signature: { label: "Signature", includes: SIGNATURE_INCLUDES },
+export const TIER_TEMPLATES: Record<PackageTier, { label: string }> = {
+  essentials: { label: "Essentials" },
+  signature: { label: "Signature" },
+  full: { label: "Egypt, the full experience" },
 };
 
-export const TIER_ORDER: PackageTier[] = ["essentials", "signature"];
+export const TIER_ORDER: PackageTier[] = ["essentials", "signature", "full"];
 
 /* ------------------------------------------------------------------ */
 /* Comparison table                                                    */
@@ -208,29 +259,43 @@ export interface PackageComparisonRow {
   label: string;
   essentials: string;
   signature: string;
+  full: string;
 }
 
-const INCLUDED = "Included";
-const NOT_INCLUDED = "—";
+const YES = "Yes";
+const NO = "No";
+const OPTIONAL = "Optional";
 
-/** Comparison rows, region aware (Pyramids/Khan rows only apply to "giza"). */
-export function packageComparison(region: PackageRegion): PackageComparisonRow[] {
-  const rows: PackageComparisonRow[] = [
-    { label: "Nights", essentials: "3 nights", signature: "4 nights" },
-    { label: "Hotel stay with breakfast", essentials: INCLUDED, signature: INCLUDED },
-    { label: "Private airport transfers", essentials: INCLUDED, signature: INCLUDED },
-    { label: "Show-night transfers", essentials: INCLUDED, signature: INCLUDED },
+/**
+ * Comparison rows. Signature and Full Experience columns are always present;
+ * the table decides which columns to render for the region.
+ */
+export function packageComparison(_region: PackageRegion): PackageComparisonRow[] {
+  return [
+    {
+      label: "Nights",
+      essentials: `${PACKAGE_NIGHTS} nights`,
+      signature: `${PACKAGE_NIGHTS} nights`,
+      full: "Your choice",
+    },
+    { label: "Hotel stay with breakfast", essentials: YES, signature: YES, full: YES },
+    { label: "Airport transfers with meet and greet", essentials: YES, signature: YES, full: YES },
+    { label: "Concert transfers", essentials: YES, signature: YES, full: YES },
+    {
+      label: "Pyramids and Sphinx with a licensed Egyptologist, tickets and round-trip transfer",
+      essentials: NO,
+      signature: YES,
+      full: OPTIONAL,
+    },
+    { label: "Optional tour add-ons", essentials: YES, signature: YES, full: YES },
+    {
+      label: "Several destinations such as a Nile cruise and the Red Sea",
+      essentials: NO,
+      signature: NO,
+      full: YES,
+    },
+    { label: "Designed around your budget and preferences", essentials: NO, signature: NO, full: YES },
   ];
-  if (region === "giza") {
-    rows.push({ label: "Pyramids and Sphinx visit", essentials: INCLUDED, signature: INCLUDED });
-    rows.push({
-      label: "Khan el-Khalili evening tour with coffee stop",
-      essentials: NOT_INCLUDED,
-      signature: INCLUDED,
-    });
-  }
-  rows.push({ label: "Rest day after the show", essentials: NOT_INCLUDED, signature: INCLUDED });
-  return rows;
 }
 
 /* ------------------------------------------------------------------ */
@@ -239,51 +304,48 @@ export function packageComparison(region: PackageRegion): PackageComparisonRow[]
 
 const ITINERARY_COPY = {
   arrivalTitle: "Touchdown in Egypt",
-  arrivalBodyGiza:
-    "We meet you at the airport when you land and take you by private transfer straight to your hotel, so you can rest and settle in. Feeling energetic? Cairo, the city that never sleeps, is right outside your door. Ask us for ideas and we'll point you to the best of it. (Optional city exploration, not included.)",
-  arrivalBodyOther:
-    "We meet you at the airport when you land and take you by private transfer straight to your hotel, so you can rest and settle in. Ask us for ideas for your free time and we'll point you to the best of it. (Optional experiences are not included.)",
+  arrivalBody:
+    "We meet you at the airport when you land and take you by private transfer straight to your hotel, so you can rest and settle in. Feeling energetic? Cairo, the city that never sleeps, is right outside your door — ask us for ideas and we'll point you to the best of it. (Optional city exploration, not included.)",
+  cairoDayTitle: "Your day in Cairo",
+  cairoDayBody:
+    "A day at your own pace. Ask us to add any optional experience — the Grand Egyptian Museum, Old Cairo, Khan el-Khalili, Saqqara and more. (Optional experiences are not included.)",
   pyramidsTitle: "The Pyramids of Giza and the Sphinx",
   pyramidsBody:
-    "A visit to the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world. Afterwards, enjoy an optional lunch with the Pyramids in view. (Lunch is optional and not included.)",
+    "A guided day at the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world, with a licensed Egyptologist. Entrance tickets and a private round-trip transfer are included. Optional lunch with a Pyramids view is available and not included. In the evening, Khan el-Khalili by night with a private transfer — coffee stop and guide are not included.",
   showBody:
-    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. Tickets can be added to your package. We secure them for you, subject to the tier available at the time you book.",
-  restKhanTitle: "Rest, then Khan el-Khalili at night",
-  restKhanBody:
-    "Sleep in, take it easy and recover after the show. In the evening we take you on a tour of Khan el-Khalili, one of Cairo's oldest and most famous bazaars, with a coffee stop to taste the local culture.",
-  restTitle: "Rest day after the show",
-  restBody: "Sleep in, take it easy and recover after the show.",
-  departureEssentials:
-    "Breakfast, check-out, then a private transfer to the airport for your flight home. Want more time in Egypt? Extending your stay is available. Ask us for a quote.",
-  departureSignature:
-    "Breakfast, check-out, then a private transfer to the airport. Extending your stay is available. Ask us for a quote.",
+    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. Tickets can be added to your package, subject to the tier available at the time you book.",
+  restTitle: "Rest and recover",
+  restBody: "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",
+  departureBody:
+    "Breakfast, check-out, then a private transfer to the airport for your flight home. Extending your stay is available. Ask us for a quote.",
 };
 
 /**
  * Build the day-by-day itinerary for a tier, filling {event} and {venue}.
- * Region "other" shows only Day 1, the show day and departure (plus the
- * Signature rest day without the Khan el-Khalili tour).
+ * The Full Experience has no fixed itinerary (returns an empty array).
  */
 export function buildItinerary(
   tier: PackageTier,
-  region: PackageRegion,
+  _region: PackageRegion,
   ctx: { event: string; venue: string }
 ): ItineraryDay[] {
+  if (tier === "full") return [];
+
   const fill = (value: string) =>
     value.replace(/\{event\}/g, ctx.event).replace(/\{venue\}/g, ctx.venue);
 
-  const days: Omit<ItineraryDay, "day">[] = [];
-  days.push({
-    title: ITINERARY_COPY.arrivalTitle,
-    description: fill(region === "giza" ? ITINERARY_COPY.arrivalBodyGiza : ITINERARY_COPY.arrivalBodyOther),
-  });
+  const days: Omit<ItineraryDay, "day">[] = [
+    { title: ITINERARY_COPY.arrivalTitle, description: ITINERARY_COPY.arrivalBody },
+  ];
 
-  if (region === "giza") {
+  if (tier === "signature") {
     days.push({
       title: ITINERARY_COPY.pyramidsTitle,
-      description: fill(ITINERARY_COPY.pyramidsBody),
+      description: ITINERARY_COPY.pyramidsBody,
       badge: "Included",
     });
+  } else {
+    days.push({ title: ITINERARY_COPY.cairoDayTitle, description: ITINERARY_COPY.cairoDayBody });
   }
 
   days.push({
@@ -291,22 +353,11 @@ export function buildItinerary(
     description: fill(ITINERARY_COPY.showBody),
   });
 
-  if (tier === "signature") {
-    days.push(
-      region === "giza"
-        ? {
-            title: ITINERARY_COPY.restKhanTitle,
-            description: fill(ITINERARY_COPY.restKhanBody),
-            badge: "Included",
-          }
-        : { title: ITINERARY_COPY.restTitle, description: ITINERARY_COPY.restBody }
-    );
+  if (PACKAGE_NIGHTS === 4) {
+    days.push({ title: ITINERARY_COPY.restTitle, description: ITINERARY_COPY.restBody });
   }
 
-  days.push({
-    title: "Departure",
-    description: tier === "essentials" ? ITINERARY_COPY.departureEssentials : ITINERARY_COPY.departureSignature,
-  });
+  days.push({ title: "Departure", description: ITINERARY_COPY.departureBody });
 
   return days.map((day, index) => ({ day: index + 1, ...day }));
 }
@@ -320,58 +371,59 @@ export interface PackageFaq {
   answer: string;
 }
 
-/** FAQs shown on every package surface. Region aware (Pyramids/Khan only for "giza"). */
+/** FAQs shown on every package surface. Signature/Pyramids items are giza-only. */
 export function packageFaqs(region: PackageRegion): PackageFaq[] {
-  const faqs: PackageFaq[] = [
-    {
-      question: "Are festival tickets included?",
-      answer:
-        "Festival tickets are an add-on. We can secure them with your package, subject to the tier available at the time you book.",
-    },
-    {
+  const faqs: PackageFaq[] = [];
+
+  if (region === "giza") {
+    faqs.push({
       question: "What is the difference between Essentials and Signature?",
       answer:
-        region === "giza"
-          ? "Essentials is a 4-day, 3-night stay with a 3-4 star hotel and breakfast, private airport and show-night transfers and a visit to the Pyramids of Giza and the Sphinx. Signature is a 5-day, 4-night stay that adds a rest day and the Khan el-Khalili evening tour with a coffee stop."
-          : "Essentials is a 4-day, 3-night stay with a 3-4 star hotel and breakfast and private airport and show-night transfers. Signature is a 5-day, 4-night stay that adds an extra night to recover after the show.",
-    },
-    {
-      question: "Can I extend my stay?",
-      answer: "Yes. Extending your stay is available. Ask us for a quote.",
-    },
-    {
-      question: "Is breakfast included?",
-      answer: "Yes. Breakfast is included with your hotel stay.",
-    },
-    {
-      question: "Which hotel will I stay in?",
-      answer:
-        "A 3-4 star hotel matched to your preference. Hotel details and prices are shared when you enquire.",
-    },
-    {
-      question: "Can I customise my trip?",
-      answer: CUSTOMISE_NOTE,
-    },
-    {
-      question: "What cars do you use?",
-      answer: "Private, late-model, air-conditioned vehicles.",
-    },
-    {
-      question: "How do I book?",
-      answer:
-        "Send us your details and we'll message you on WhatsApp to confirm availability, inclusions and a written quote. Nothing is charged until you approve.",
-    },
-  ];
+        "Essentials covers your hotel with breakfast, private airport transfers with meet and greet, private concert transfers and a 24/7 WhatsApp concierge. Signature adds a guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist — entrance tickets and a private round-trip transfer included — and a Khan el-Khalili evening with a private transfer.",
+    });
+  }
+
+  faqs.push({
+    question: "What is Egypt, the full experience?",
+    answer: FULL_EXPERIENCE.body,
+  });
+
   if (region === "giza") {
     faqs.push({
       question: "Is the Pyramids visit included?",
-      answer: "Yes, in both packages. Lunch is optional and not included.",
-    });
-    faqs.push({
-      question: "Is the coffee stop included?",
-      answer: "Yes, in the Signature package, on the Khan el-Khalili tour.",
+      answer:
+        "Yes, in the Signature package, with a licensed Egyptologist, entrance tickets and a private round-trip transfer. It is not part of Essentials. Optional lunch with a Pyramids view is available and not included.",
     });
   }
+
+  faqs.push({
+    question: "Can I add tours?",
+    answer:
+      "Yes. Optional add-ons such as the Grand Egyptian Museum, Old Cairo by night, Saqqara and Dahshur and a Nile dinner cruise can be added and quoted with your package.",
+  });
+
+  faqs.push({
+    question: "Are tickets included?",
+    answer: FESTIVAL_TICKETS_COPY,
+  });
+
+  faqs.push({
+    question: "How do I book?",
+    answer:
+      "Send us your details and we'll message you on WhatsApp to confirm availability, inclusions and a written quote. Nothing is charged until you approve.",
+  });
+
+  faqs.push({
+    question: "Which hotel will I stay in?",
+    answer:
+      "A 3-4 star hotel matched to your preference. Hotel details and prices are shared when you enquire.",
+  });
+
+  faqs.push({
+    question: "Can I extend my stay?",
+    answer: "Yes. Extending your stay is available. Ask us for a quote.",
+  });
+
   return faqs;
 }
 
@@ -470,15 +522,15 @@ export function deriveEventEndIso(event: Event): string | null {
 
 /**
  * Suggested stay (flexible): arrival two days before the first date, departure
- * the day after the last date (Essentials) or two days after (Signature).
- * Returns null when no confident end date can be derived.
+ * per the shared PACKAGE_NIGHTS rule. Returns null when no confident end date
+ * can be derived.
  */
 export function suggestedStayWindow(event: Event): StayWindow | null {
   const endIso = deriveEventEndIso(event);
   if (!endIso) return null;
 
   const checkIn = addDays(event.date, -2);
-  const checkOut = addDays(endIso, 2);
+  const checkOut = addDays(endIso, departureOffset());
   return {
     checkIn,
     checkOut,
@@ -490,14 +542,15 @@ export function suggestedStayWindow(event: Event): StayWindow | null {
 
 /**
  * Per-tier stay window derived from the show date:
- *  - arrival = show date − 2 days
- *  - Essentials departs show date + 1 (3 nights); Signature departs + 2 (4 nights)
+ *  - arrival = first show date − 2 days
+ *  - departure = last show date + (PACKAGE_NIGHTS − 2)
+ * Both fixed tiers share PACKAGE_NIGHTS.
  */
-export function suggestedTierWindow(event: Event, tier: PackageTier): StayWindow {
+export function suggestedTierWindow(event: Event, _tier: PackageTier): StayWindow {
   const start = event.date;
   const end = deriveEventEndIso(event) ?? event.date;
   const checkIn = addDays(start, -2);
-  const checkOut = addDays(end, tier === "essentials" ? 1 : 2);
+  const checkOut = addDays(end, departureOffset());
   return {
     checkIn,
     checkOut,
@@ -508,40 +561,43 @@ export function suggestedTierWindow(event: Event, tier: PackageTier): StayWindow
 }
 
 function buildPackage(event: Event, tier: PackageTier, override?: TierOverride): FestivalPackage {
-  const template = TIER_TEMPLATES[tier];
   const eventLabel = shortEventName(event.title);
   const region = getEventRegion(event);
+  const isFull = tier === "full";
 
-  const stayWindows =
-    override?.stayWindows !== undefined ? override.stayWindows : [suggestedTierWindow(event, tier)];
+  const stayWindows = isFull
+    ? []
+    : override?.stayWindows !== undefined
+      ? override.stayWindows
+      : [suggestedTierWindow(event, tier)];
 
   return {
     id: `${event.slug}-${tier}`,
     eventSlug: event.slug,
-    name: override?.name ?? `${eventLabel} ${template.label}`,
+    name: isFull ? FULL_EXPERIENCE.name : override?.name ?? `${eventLabel} ${TIER_TEMPLATES[tier].label}`,
     tier,
     region,
     stayWindows,
-    includes: [...tierIncludes(tier, region), ...(override?.extraIncludes ?? [])],
+    includes: isFull ? [] : [...tierIncludes(tier, region), ...(override?.extraIncludes ?? [])],
     excludes: PACKAGE_EXCLUDES,
     hotelOptions: override?.hotelOptions ?? [],
     priceFrom: override?.priceFrom ?? null,
     currency: "USD",
     priceNote: "Price on request",
     deposit: override?.deposit ?? null,
-    status: override?.status ?? "enquire",
+    status: isFull ? "enquire" : override?.status ?? "enquire",
     ctaLabel: "Join the early-access list",
-    intro: tierIntro(tier, region).replace(/\{event\}/g, eventLabel),
-    itinerary: buildItinerary(tier, region, { event: eventLabel, venue: event.location }),
+    intro: isFull ? FULL_EXPERIENCE.tagline : tierIntro(tier, region).replace(/\{event\}/g, eventLabel),
+    itinerary: isFull ? [] : buildItinerary(tier, region, { event: eventLabel, venue: event.location }),
     nights: tierNights(tier),
     lengthLabel: tierLengthLabel(tier),
   };
 }
 
 /**
- * Generate both packages for every upcoming event that is not excluded.
- * Past events get no generated package unless an override explicitly says so —
- * overrides are only consulted for events that pass the upcoming filter.
+ * Generate the packages for every upcoming event that is not excluded.
+ * Signature renders for "giza" events (or an explicit signatureTour override);
+ * The Full Experience renders for every event.
  */
 export function createPackages(
   events: Event[],
@@ -553,6 +609,8 @@ export function createPackages(
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
     .flatMap((event) => {
       const override = overrides[event.slug] ?? {};
-      return TIER_ORDER.map((tier) => buildPackage(event, tier, override[tier]));
+      return tiersForRegion(getEventRegion(event), override.signatureTour).map((tier) =>
+        buildPackage(event, tier, override[tier])
+      );
     });
 }

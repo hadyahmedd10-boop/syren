@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
       <section className="section">
         <div className="mx-auto max-w-4xl container-x">
           <SectionHeader title="Privacy Policy" label="Your Privacy Matters to Us" className="mb-8" />
-          <p className="mb-2 text-sm text-text-secondary">Last updated: November 15th, 2026</p>
+          <p className="mb-2 text-sm text-text-secondary">Last updated: December 8th, 2026</p>
           <p className="mb-6">
             Syren Travel (“we,” “us,” or “our”) respects your privacy and is committed to protecting your personal
             information. This Privacy Policy explains what information we collect, how we use it, and your rights when you
@@ -45,12 +45,16 @@ export default function PrivacyPolicyPage() {
             <li>Email address (optional — only used if you provide it)</li>
             <li>
               Enquiry preferences — package tier, show date, number of travellers, hotel level, festival
-              tickets, extra nights and any notes you add
+              tickets, optional add-ons, extra nights and any notes you add
             </li>
             <li>Nationality and country of residence</li>
             <li>Travel preferences and special requests</li>
             <li>Travel dates, destinations, and number of travelers</li>
             <li>Which page or button you enquired from (an internal source tag)</li>
+            <li>
+              An internal idempotency key — a random token that lets us ignore an accidental duplicate
+              submission and is never used to identify you
+            </li>
             <li>Information submitted through contact forms, email, phone, or WhatsApp</li>
             <li>Payment and billing information (processed securely via third-party providers)</li>
           </ul>
@@ -96,8 +100,9 @@ export default function PrivacyPolicyPage() {
               in our own Supabase database (table <code>site_events</code>). Each count records only:
               <ul className="list-disc ml-6 mt-2">
                 <li>
-                  the event name — one of <code>whatsapp_click</code>, <code>waitlist_submit</code> or{" "}
-                  <code>booking_form_submit</code>;
+                  the event name — one of <code>whatsapp_click</code>, <code>waitlist_submit</code>,{" "}
+                  <code>booking_form_submit</code>, <code>form_open</code>, <code>form_step_2</code>,{" "}
+                  <code>form_step_3</code>, <code>form_submit</code> or <code>whatsapp_handoff</code>;
                 </li>
                 <li>the page path where the action happened (for example <code>/anyma-egypt-2027</code>);</li>
                 <li>a coarse country code (for example <code>GB</code>) derived from the request by Vercel; and</li>
