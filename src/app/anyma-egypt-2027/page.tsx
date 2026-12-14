@@ -187,6 +187,8 @@ export default function AnymaEgypt2027Page() {
       related={[
         { href: "/events/anyma-pyramids", label: "Anyma Pyramids event details" },
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
+        { href: "/egypt-festival-travel-guide", label: "Egypt festival travel guide" },
+        { href: "/where-to-stay-cairo-giza-festivals", label: "Where to stay for the festival" },
         { href: "/zamna-egypt-travel", label: "Zamna Egypt travel" },
         { href: "/starlight-festival-egypt", label: "Starlight Festival Egypt" },
         { href: "/is-egypt-safe", label: "Is Egypt safe?" },

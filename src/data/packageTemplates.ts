@@ -174,14 +174,17 @@ export const BUDGET_LEVELS = ["Comfort", "Premium", "Luxury", "Let's talk"] as c
 /* ------------------------------------------------------------------ */
 
 /**
- * Nights shared by both fixed tiers. Arrival is the first show date minus two
- * days; departure is the show date plus (PACKAGE_NIGHTS - 2). When set to 4, a
- * "Rest and recover" day is added after the show and departure is show date + 2.
- * Typed as `number` so the length rule can move between 3 and 4.
+ * Default nights for the fixed tiers. Used for the suggested stay window of any
+ * event that has no confirmed override. Each package's own length is derived
+ * from its stay window (see `buildPackage`), so an event published with six
+ * nights reads "7 days, 6 nights" and one with three reads "4 days, 3 nights".
+ *
+ * On the default rule, arrival is the first show date minus two days and
+ * departure is the show date plus (PACKAGE_NIGHTS - 2).
  */
 export const PACKAGE_NIGHTS: number = 3;
 
-/** Departure offset from the (last) show date. */
+/** Departure offset from the (last) show date, on the default rule. */
 function departureOffset(): number {
   return PACKAGE_NIGHTS - 2;
 }
@@ -295,12 +298,15 @@ const OPTIONAL = "Optional";
  * Comparison rows. Signature and Full Experience columns are always present;
  * the table decides which columns to render for the region.
  */
-export function packageComparison(_region: PackageRegion): PackageComparisonRow[] {
+export function packageComparison(
+  _region: PackageRegion,
+  nightsLabel = `${PACKAGE_NIGHTS} nights`
+): PackageComparisonRow[] {
   return [
     {
       label: "Nights",
-      essentials: `${PACKAGE_NIGHTS} nights`,
-      signature: `${PACKAGE_NIGHTS} nights`,
+      essentials: nightsLabel,
+      signature: nightsLabel,
       full: "Your choice",
     },
     { label: "Hotel stay with breakfast", essentials: YES, signature: YES, full: YES },
@@ -352,34 +358,66 @@ const ITINERARY_COPY = {
 export function buildItinerary(
   tier: PackageTier,
   _region: PackageRegion,
-  ctx: { event: string; venue: string }
+  ctx: { event: string; venue: string; window?: StayWindow; showNights?: number }
 ): ItineraryDay[] {
   if (tier === "full") return [];
 
   const fill = (value: string) =>
     value.replace(/\{event\}/g, ctx.event).replace(/\{venue\}/g, ctx.venue);
 
+  // One itinerary row per night in the tier's own stay window, with one row per
+  // show night in the middle. Signature places its guided Pyramids day on the
+  // first non-show day so the sequence stays sensible at any length.
+  const nights = ctx.window?.nights ?? PACKAGE_NIGHTS;
+  const showNights = Math.max(1, ctx.showNights ?? 1);
+  const gapBefore = ctx.window
+    ? Math.max(1, nightsBetween(ctx.window.checkIn, ctx.window.showDate))
+    : 2;
+  const exploreBefore = Math.max(0, gapBefore - 1);
+  const restAfter = Math.max(0, nights - gapBefore - showNights);
+
   const days: Omit<ItineraryDay, "day">[] = [
     { title: ITINERARY_COPY.arrivalTitle, description: ITINERARY_COPY.arrivalBody },
   ];
 
-  if (tier === "signature") {
+  let pyramidsPending = tier === "signature";
+  const pushOrPyramids = (fallback: Omit<ItineraryDay, "day">) => {
+    if (pyramidsPending) {
+      days.push({
+        title: ITINERARY_COPY.pyramidsTitle,
+        description: ITINERARY_COPY.pyramidsBody,
+        badge: "Included",
+      });
+      pyramidsPending = false;
+    } else {
+      days.push(fallback);
+    }
+  };
+
+  for (let i = 0; i < exploreBefore; i += 1) {
+    pushOrPyramids({ title: ITINERARY_COPY.cairoDayTitle, description: ITINERARY_COPY.cairoDayBody });
+  }
+
+  for (let i = 0; i < showNights; i += 1) {
+    days.push({
+      title:
+        showNights > 1
+          ? `Show night ${i + 1} of ${showNights}: ${ctx.event}`
+          : `Show day: ${ctx.event}`,
+      description: fill(ITINERARY_COPY.showBody),
+    });
+  }
+
+  for (let i = 0; i < restAfter; i += 1) {
+    pushOrPyramids({ title: ITINERARY_COPY.restTitle, description: ITINERARY_COPY.restBody });
+  }
+
+  if (pyramidsPending) {
     days.push({
       title: ITINERARY_COPY.pyramidsTitle,
       description: ITINERARY_COPY.pyramidsBody,
       badge: "Included",
     });
-  } else {
-    days.push({ title: ITINERARY_COPY.cairoDayTitle, description: ITINERARY_COPY.cairoDayBody });
-  }
-
-  days.push({
-    title: `Show day: ${ctx.event}`,
-    description: fill(ITINERARY_COPY.showBody),
-  });
-
-  if (PACKAGE_NIGHTS === 4) {
-    days.push({ title: ITINERARY_COPY.restTitle, description: ITINERARY_COPY.restBody });
   }
 
   days.push({ title: "Departure", description: ITINERARY_COPY.departureBody });
@@ -546,6 +584,18 @@ export function deriveEventEndIso(event: Event): string | null {
 }
 
 /**
+ * Number of show nights for an event. Derived from `displayDate` when it is an
+ * unambiguous range (e.g. "May 21–24, 2027" → 4, "November 5–6, 2027" → 2).
+ * Falls back to 1 for a single date or a multi-night listing such as
+ * "March 19 & 26, 2027", where guests choose one night.
+ */
+export function deriveShowNights(event: Event): number {
+  const endIso = deriveEventEndIso(event);
+  if (!endIso) return 1;
+  return Math.max(1, nightsBetween(event.date, endIso) + 1);
+}
+
+/**
  * Suggested stay (flexible): arrival two days before the first date, departure
  * per the shared PACKAGE_NIGHTS rule. Returns null when no confident end date
  * can be derived.
@@ -596,6 +646,11 @@ function buildPackage(event: Event, tier: PackageTier, override?: TierOverride):
       ? override.stayWindows
       : [suggestedTierWindow(event, tier)];
 
+  // Length is read from the tier's own stay window, so a six-night Zamna trip
+  // and a four-night Starlight trip each carry the correct label.
+  const nights = isFull ? 0 : stayWindows[0]?.nights ?? PACKAGE_NIGHTS;
+  const lengthLabel = isFull ? "Your dates, your length" : `${nights + 1} days, ${nights} nights`;
+
   return {
     id: `${event.slug}-${tier}`,
     eventSlug: event.slug,
@@ -613,9 +668,16 @@ function buildPackage(event: Event, tier: PackageTier, override?: TierOverride):
     status: isFull ? "enquire" : override?.status ?? "enquire",
     ctaLabel: "Start planning my trip",
     intro: isFull ? FULL_EXPERIENCE.tagline : tierIntro(tier, region).replace(/\{event\}/g, eventLabel),
-    itinerary: isFull ? [] : buildItinerary(tier, region, { event: eventLabel, venue: event.location }),
-    nights: tierNights(tier),
-    lengthLabel: tierLengthLabel(tier),
+    itinerary: isFull
+      ? []
+      : buildItinerary(tier, region, {
+          event: eventLabel,
+          venue: event.location,
+          window: stayWindows[0],
+          showNights: deriveShowNights(event),
+        }),
+    nights,
+    lengthLabel,
   };
 }
 

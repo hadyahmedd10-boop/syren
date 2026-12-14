@@ -33,6 +33,30 @@ const GUIDES = [
       "Compare Syren travel packages for the Pyramids festivals — what is included, how booking works, and which edition suits you.",
   },
   {
+    slug: "/egypt-festival-travel-guide",
+    title: "Egypt Festival Travel Guide",
+    description:
+      "How a festival trip to Egypt comes together — confirmed events, where to stay, transfers and the practical notes before you book.",
+  },
+  {
+    slug: "/music-festivals-pyramids-giza",
+    title: "Music Festivals at the Pyramids of Giza",
+    description:
+      "Why the Pyramids host the world's most striking festivals, which editions are confirmed for 2027, and how to plan around one.",
+  },
+  {
+    slug: "/where-to-stay-cairo-giza-festivals",
+    title: "Where to Stay in Cairo & Giza for Festivals",
+    description:
+      "Giza versus central Cairo — what each area suits, transfer times, and how we match your hotel to your festival dates.",
+  },
+  {
+    slug: "/planning-egypt-festival-trip-from-abroad",
+    title: "Plan Your Egypt Festival Trip from Abroad",
+    description:
+      "A practical pre-trip guide for international travellers: flights, arrival, money, connectivity and how booking works.",
+  },
+  {
     slug: "/anyma-egypt-2027",
     title: "Anyma Egypt 2027 — Travel Guide",
     description:

@@ -79,7 +79,13 @@ export default function PackageSections({
   const region = hasPackages ? packages[0].region : "other";
   const showSignature = packages.some((pkg) => pkg.tier === "signature");
   const showFull = packages.some((pkg) => pkg.tier === "full");
-  const comparison = packageComparison(region);
+  const comparisonNights =
+    packages.find((pkg) => pkg.tier === "essentials")?.nights ??
+    packages.find((pkg) => pkg.tier === "signature")?.nights;
+  const comparison = packageComparison(
+    region,
+    comparisonNights ? `${comparisonNights} nights` : undefined
+  );
   const showDates = Array.from(
     new Set(packages.flatMap((pkg) => pkg.stayWindows.map((w) => w.showDate)))
   );
@@ -140,7 +146,7 @@ export default function PackageSections({
                 : "Here is how the days are arranged. The show night is the same on every package."}
             </p>
             <div className="mt-6">
-              <FestivalItinerary packages={packages} />
+              <FestivalItinerary packages={packages} page={page} />
             </div>
           </div>
         </section>
@@ -349,6 +355,7 @@ export default function PackageSections({
         bookingSlug={cta.bookingSlug}
         whatsappMessage={cta.whatsappMessage}
         packageId={cta.packageId}
+        showDates={showDates.length > 1 ? showDates : undefined}
       />
 
       {/* Related links + sources + last updated */}

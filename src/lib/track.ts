@@ -35,6 +35,22 @@ export function trackFestivalPackageView(props: FestivalEventProps) {
   trackFestivalEvent("festival_package_view", props);
 }
 
+/**
+ * A traveller opened a tier's itinerary (switched the itinerary tab). Distinct
+ * from the passive card view: this is active engagement with one package.
+ */
+export function trackFestivalPackageSelect(props: FestivalEventProps) {
+  trackFestivalEvent("festival_package_select", props);
+}
+
+/**
+ * Itinerary accordion engagement — a day was expanded or collapsed. No personal
+ * data is sent, only the page, package, day number and open/closed state.
+ */
+export function trackItineraryToggle(props: FestivalEventProps) {
+  trackFestivalEvent("itinerary_toggle", props);
+}
+
 export function trackWaitlistOpen(props: FestivalEventProps) {
   trackFestivalEvent("waitlist_open", props);
 }

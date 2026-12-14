@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import HeroShell from "@/components/ui/HeroShell";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import FestivalEnquiryCta from "@/components/sections/festival/FestivalEnquiryCta";
 import { HERO_IMAGES } from "@/lib/images";
 import { getEventImage } from "@/lib/festivalMeta";
@@ -95,6 +97,16 @@ const faqs: Faq[] = [
     answer:
       "Yes. Many guests add a Nile cruise between Aswan and Luxor or a few nights on the Red Sea. We sequence those around your event dates so nothing clashes.",
   },
+  {
+    question: "Can I book a festival trip to Egypt from abroad?",
+    answer:
+      "Yes. Everything is arranged over WhatsApp and email before you fly: we confirm your hotel, inclusions and a written quote, you approve it, and we send confirmations and a plan for your stay. Read our planning-from-abroad guide for the practical details.",
+  },
+  {
+    question: "How many nights should I book for a festival at the Pyramids?",
+    answer:
+      "It depends on the event. Our packages are built around each edition's own show nights, with arrival a little before and a day to recover after, so you are never rushing to the airport. Tell us your event and we will confirm the exact window.",
+  },
 ];
 
 const bookingSteps = [
@@ -133,6 +145,7 @@ export default function FestivalTravelEgyptPage() {
 
   return (
     <main className="min-h-screen bg-background">
+      <FestivalViewTracking page={PATH} />
       <HeroShell
         backgroundImage={HERO_IMAGES.home.src}
         eyebrow="Festival Travel"
@@ -150,6 +163,13 @@ export default function FestivalTravelEgyptPage() {
           </Link>
         </div>
       </HeroShell>
+
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Festival Travel Egypt", path: PATH },
+        ]}
+      />
 
       {/* Answer-first summary */}
       <section className="section border-t border-border bg-background">
@@ -252,7 +272,7 @@ export default function FestivalTravelEgyptPage() {
             is confirmed in writing per package.
           </p>
           <div className="mt-8">
-            <PackageComparisonTable rows={packageComparison("other")} />
+            <PackageComparisonTable rows={packageComparison("other", "Per event")} />
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -310,6 +330,137 @@ export default function FestivalTravelEgyptPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Why travel with Syren */}
+      <section className="section border-t border-border bg-surface/30">
+        <div className="container-x mx-auto max-w-6xl">
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Why travel with Syren</h2>
+          <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
+            Syren is an Egypt-based travel operator, not a ticket reseller. We are the local team on
+            the ground, which means one coordinator from your first message to your flight home.
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Local, on the ground",
+                body: "We are based in Egypt and know the roads, the venues and the timing. No third-party call centre.",
+              },
+              {
+                title: "One coordinator",
+                body: "The team that quotes your trip is the team that meets you on arrival and stays reachable on WhatsApp.",
+              },
+              {
+                title: "Confirmed in writing",
+                body: "We only list inclusions we can confirm. Hotel, room types and extras are agreed in writing before anything is charged.",
+              },
+              {
+                title: "Built around the show",
+                body: "Transfers are timed to the organiser's gate schedule, so the day serves the festival rather than fighting it.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="flex flex-col rounded-2xl border border-accent-gold/30 bg-background p-6"
+              >
+                <h3 className="font-serif text-lg text-text-primary">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Where you stay and how you move */}
+      <section className="section border-t border-border bg-background">
+        <div className="container-x mx-auto max-w-6xl">
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
+            Where you stay and how you move
+          </h2>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-surface/30 p-6">
+              <h3 className="font-serif text-xl text-text-primary">Accommodation guidance</h3>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                For a Pyramids festival, Giza puts you closest to the venue and the Plateau, while
+                central Cairo trades proximity for dining and nightlife. We match your hotel to the
+                venue, your dates and your standard, and confirm specific properties in writing.
+              </p>
+              <Link
+                href="/where-to-stay-cairo-giza-festivals"
+                className="mt-4 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+              >
+                Where to stay in Cairo and Giza
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-border bg-surface/30 p-6">
+              <h3 className="font-serif text-xl text-text-primary">Transportation guidance</h3>
+              <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+                Fly into Cairo International Airport (CAI), then a private transfer to Giza takes
+                roughly 45 to 90 minutes depending on traffic. Every package includes a private
+                airport transfer with meet and greet, plus private hotel-to-venue transfers on event
+                nights. Everything is private to your group and confirmed before you travel.
+              </p>
+              <Link
+                href="/transfers"
+                className="mt-4 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+              >
+                Private transfers in Egypt
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Beyond the festival */}
+      <section className="section border-t border-border bg-surface/30">
+        <div className="container-x mx-auto max-w-6xl">
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Beyond the festival</h2>
+          <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
+            Festivals at the Pyramids sit inside one of the world&apos;s great travel destinations. Add
+            days before or after the show and we sequence it for you.
+          </p>
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="rounded-2xl border border-accent-gold/30 bg-background p-6">
+              <h3 className="font-serif text-lg text-text-primary">Cairo &amp; Giza experiences</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                The Grand Egyptian Museum, the Pyramids and the Sphinx with a licensed Egyptologist,
+                Saqqara and Old Cairo — all close to the venue.
+              </p>
+              <Link
+                href="/experiences"
+                className="mt-3 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+              >
+                Explore experiences
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-accent-gold/30 bg-background p-6">
+              <h3 className="font-serif text-lg text-text-primary">Nile cruise extensions</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                Between Aswan and Luxor, a Nile cruise is the classic way to see Upper Egypt — easy to
+                add before or after a festival trip.
+              </p>
+              <Link
+                href="/nile-cruises"
+                className="mt-3 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+              >
+                Nile cruises
+              </Link>
+            </div>
+            <div className="rounded-2xl border border-accent-gold/30 bg-background p-6">
+              <h3 className="font-serif text-lg text-text-primary">Red Sea extensions</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                Finish by the Red Sea at Hurghada or Sharm El-Sheikh — diving, desert and beach days are
+                a short flight or drive from Cairo.
+              </p>
+              <Link
+                href="/experiences"
+                className="mt-3 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+              >
+                Red Sea experiences
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -387,7 +538,23 @@ export default function FestivalTravelEgyptPage() {
       {/* Related links + last updated */}
       <section className="section bg-background">
         <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-2xl text-text-primary">Keep planning</h2>
+          <h2 className="font-serif text-2xl text-text-primary">Festival travel guides</h2>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/egypt-festival-travel-guide" className="syren-btn-secondary">
+              Egypt festival travel guide
+            </Link>
+            <Link href="/music-festivals-pyramids-giza" className="syren-btn-secondary">
+              Festivals at the Pyramids of Giza
+            </Link>
+            <Link href="/where-to-stay-cairo-giza-festivals" className="syren-btn-secondary">
+              Where to stay for a festival
+            </Link>
+            <Link href="/planning-egypt-festival-trip-from-abroad" className="syren-btn-secondary">
+              Planning from abroad
+            </Link>
+          </div>
+
+          <h2 className="mt-10 font-serif text-2xl text-text-primary">Keep planning</h2>
           <div className="mt-5 flex flex-wrap gap-3">
             <Link href="/events" className="syren-btn-secondary">
               All events

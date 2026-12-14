@@ -15,6 +15,7 @@ import { Analytics } from "@vercel/analytics/react";
 import FloatingWhatsAppFab from "@/components/ui/FloatingWhatsAppFab";
 import SiteEvents from "@/components/analytics/SiteEvents";
 import { ConsentProvider } from "@/providers/ConsentProvider";
+import { travelAgencyJsonLd } from "@/lib/festivalSeo";
 
 // Run data validation in development
 if (process.env.NODE_ENV === "development") {
@@ -139,15 +140,7 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "TravelAgency",
-              name: "Syren Travel",
-              url: "https://www.syrentravel.com",
-              logo: "https://www.syrentravel.com/syren-logo.svg.png",
-              description:
-                "Luxury curated Egypt travel experiences for discerning global travelers.",
-            }),
+            __html: JSON.stringify(travelAgencyJsonLd()),
           }}
         />
         <link rel="dns-prefetch" href="//www.google-analytics.com" />

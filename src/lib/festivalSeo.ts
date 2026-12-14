@@ -56,6 +56,76 @@ export function organizationJsonLd() {
   };
 }
 
+/**
+ * TravelAgency schema for the site footer. The agency is the local travel
+ * coordinator for these events — never the festival organiser — so the markup
+ * describes the service and the markets it serves, not the events themselves.
+ */
+export function travelAgencyJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: "Syren Travel",
+    url: SITE_URL,
+    logo: `${SITE_URL}/syren-logo.svg.png`,
+    description:
+      "Syren is an Egypt-based travel operator specialising in festival travel — hotels, private transfers and concierge support around music events at the Pyramids of Giza, Cairo and the Red Sea.",
+    email: "Syrentravel@outlook.com",
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Germany" },
+      { "@type": "Country", name: "Netherlands" },
+      { "@type": "Country", name: "France" },
+      { "@type": "Country", name: "Italy" },
+      { "@type": "Country", name: "Spain" },
+      { "@type": "Country", name: "Switzerland" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Saudi Arabia" },
+    ],
+    serviceType: "Festival travel packages in Egypt",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Cairo",
+      addressCountry: "EG",
+    },
+    sameAs: [
+      "https://www.instagram.com/syrentravel",
+      "https://www.linkedin.com/company/syren-travel",
+    ],
+  };
+}
+
+export type ArticleJsonLdInput = {
+  headline: string;
+  description: string;
+  path: string;
+  image: string;
+  dateModifiedIso?: string;
+};
+
+/**
+ * Article schema for the editorial guide pages. The publisher is Syren Travel;
+ * the headline and description must mirror the visible H1 and intro.
+ */
+export function articleJsonLd(input: ArticleJsonLdInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: input.headline,
+    description: input.description,
+    image: input.image.startsWith("http") ? input.image : `${SITE_URL}${input.image}`,
+    mainEntityOfPage: `${SITE_URL}${input.path}`,
+    author: { "@type": "Organization", name: "Syren Travel", url: SITE_URL },
+    publisher: {
+      "@type": "Organization",
+      name: "Syren Travel",
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.png` },
+    },
+    dateModified: input.dateModifiedIso ?? FESTIVAL_CONTENT_UPDATED_ISO,
+  };
+}
+
 type EventJsonLdInput = {
   name: string;
   description: string;

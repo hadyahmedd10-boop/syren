@@ -72,7 +72,7 @@ const faqs = [
   {
     question: "How many nights should I book for the Starlight Festival?",
     answer:
-      "Three to four nights covers both show nights with a day to recover or sightsee. Many guests add a Nile cruise or Red Sea stay, which is easy to arrange around a November trip.",
+      "Our Starlight packages run four nights, arriving 4 November and departing 8 November 2027 — covering both show nights with a day to recover or sightsee. Many guests add a Nile cruise or Red Sea stay, which is easy to arrange around a November trip.",
   },
   {
     question: "What should I pack for a November festival in Giza?",
@@ -106,16 +106,16 @@ export default function StarlightFestivalEgyptPage() {
           )}
         </>
       }
-      summary="Starlight Festival brings two nights of electronic music to the Great Pyramids of Giza on 5 and 6 November 2027. Syren is building travel packages around the festival, with Giza stays, private airport and venue transfers and a WhatsApp concierge, so you can plan the trip without chasing separate bookings."
+      summary="Starlight Festival brings two nights of electronic music to the Great Pyramids of Giza on 5 and 6 November 2027. Syren arranges travel packages around the festival, with Giza stays, private airport and venue transfers and a WhatsApp concierge, so you can plan the trip without chasing separate bookings."
       keyFacts={[
         { label: "Dates", value: "5–6 November 2027 — two nights" },
         { label: "Venue", value: "Great Pyramids of Giza, Giza" },
         { label: "Lineup", value: "To be announced by the organisers" },
-        { label: "Syren packages", value: "Available on request — dates to be confirmed" },
+        { label: "Syren packages", value: "Four nights — 4 to 8 November 2027" },
       ]}
       packagesEventSlug="starlight-festival-2027"
       packagesHeading="Starlight Festival travel packages"
-      packagesIntro="Stay windows and inclusions are being confirmed for the November 2027 edition. Send us your details and we will send the confirmed options and a written quote for your dates."
+      packagesIntro="Our Starlight packages run four nights, arriving 4 November and departing 8 November 2027, covering both show nights. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
       whereToStay={
         <>
           <p>
@@ -158,7 +158,7 @@ export default function StarlightFestivalEgyptPage() {
       notIncluded={notIncluded}
       bookingSteps={[
         "Tell us how many people are travelling and which nights of the festival you want to attend.",
-        "We confirm the available hotels and inclusions for the November 2027 dates on WhatsApp.",
+        "We confirm the available hotels and inclusions for the 4 to 8 November 2027 dates on WhatsApp.",
         "You approve the written summary, and nothing is charged until you do.",
         "We send your confirmations, airport pickup details and a plan for your time in Giza.",
         "Your concierge stays reachable on WhatsApp throughout the festival weekend.",
@@ -175,6 +175,8 @@ export default function StarlightFestivalEgyptPage() {
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
+        { href: "/egypt-festival-travel-guide", label: "Egypt festival travel guide" },
+        { href: "/where-to-stay-cairo-giza-festivals", label: "Where to stay for the festival" },
         { href: "/anyma-egypt-2027", label: "Anyma Egypt 2027" },
         { href: "/zamna-egypt-travel", label: "Zamna Egypt travel" },
         { href: "/is-egypt-safe", label: "Is Egypt safe?" },

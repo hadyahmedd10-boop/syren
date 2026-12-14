@@ -21,6 +21,8 @@ interface ItineraryAccordionProps {
   subtitle?: string;
   items: ItineraryItem[];
   type?: "days" | "steps";
+  /** Optional engagement hook, fired when a day is opened or collapsed. */
+  onToggle?: (info: { index: number; open: boolean; title: string; day?: number }) => void;
 }
 
 export default function ItineraryAccordion({
@@ -28,13 +30,24 @@ export default function ItineraryAccordion({
   subtitle,
   items,
   type = "days",
+  onToggle,
 }: ItineraryAccordionProps) {
   // First item open by default
   const [openIndex, setOpenIndex] = useState<number>(0);
 
-  const handleToggle = useCallback((index: number) => {
-    setOpenIndex((current) => (current === index ? -1 : index));
-  }, []);
+  const handleToggle = useCallback(
+    (index: number) => {
+      const willOpen = openIndex !== index;
+      onToggle?.({
+        index,
+        open: willOpen,
+        title: items[index]?.title ?? "",
+        day: items[index]?.day,
+      });
+      setOpenIndex(willOpen ? index : -1);
+    },
+    [openIndex, onToggle, items]
+  );
 
   if (!items || items.length === 0) {
     return (

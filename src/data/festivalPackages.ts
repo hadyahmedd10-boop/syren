@@ -81,26 +81,37 @@ export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
     },
   },
 
-  // Zamna returns to the Pyramids of Giza, 21–23 May 2027. Both tiers share
-  // PACKAGE_NIGHTS (3 nights): arrival on the first show day, departure the day
-  // after the festival ends, which covers all three show nights.
+  // Zamna Giza, 10th Anniversary World Tour — owner-confirmed four-night run,
+  // 21–24 May 2027, at the Great Pyramids of Giza. Package window: arrival
+  // 20 May, departure 26 May (six nights), so guests cover the full run plus a
+  // day to recover or explore.
   "zamna-giza-10th-anniversary": {
     essentials: {
       stayWindows: [
-        { checkIn: "2027-05-21", checkOut: "2027-05-24", nights: 3, showDate: "2027-05-21" },
+        { checkIn: "2027-05-20", checkOut: "2027-05-26", nights: 6, showDate: "2027-05-21" },
       ],
     },
     signature: {
       stayWindows: [
-        { checkIn: "2027-05-21", checkOut: "2027-05-24", nights: 3, showDate: "2027-05-21" },
+        { checkIn: "2027-05-20", checkOut: "2027-05-26", nights: 6, showDate: "2027-05-21" },
       ],
     },
   },
 
-  // November 2027 dates are announced; stay windows are not contracted yet.
+  // Starlight Festival, Great Pyramids of Giza, 5–6 November 2027. Package
+  // window: arrival 4 November, departure 8 November (four nights), covering
+  // both show nights and a day to recover or sightsee.
   "starlight-festival-2027": {
-    essentials: { stayWindows: [] },
-    signature: { stayWindows: [] },
+    essentials: {
+      stayWindows: [
+        { checkIn: "2027-11-04", checkOut: "2027-11-08", nights: 4, showDate: "2027-11-05" },
+      ],
+    },
+    signature: {
+      stayWindows: [
+        { checkIn: "2027-11-04", checkOut: "2027-11-08", nights: 4, showDate: "2027-11-05" },
+      ],
+    },
   },
 };
 

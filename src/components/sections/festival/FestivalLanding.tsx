@@ -1,6 +1,8 @@
 import type { StaticImageData } from "next/image";
 import HeroShell from "@/components/ui/HeroShell";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
+import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import PackageSections from "./PackageSections";
 import {
   breadcrumbJsonLd,
@@ -101,6 +103,7 @@ export default function FestivalLanding({
 
   return (
     <main className="min-h-screen bg-background">
+      <FestivalViewTracking page={path} festival={packagesEventSlug} />
       <HeroShell
         backgroundImage={heroImage}
         eyebrow={heroEyebrow}
@@ -114,9 +117,26 @@ export default function FestivalLanding({
         )}
       </HeroShell>
 
+      <Breadcrumbs
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Festival Travel Egypt", path: "/festival-travel-egypt" },
+          { name: h1, path },
+        ]}
+      />
+
       {/* Answer-first summary + key facts */}
       <section className="section border-t border-border bg-background">
         <div className="container-x mx-auto max-w-4xl space-y-10">
+          <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-5">
+            <p className="text-sm leading-relaxed text-text-secondary">
+              <span className="font-medium text-text-primary">Syren is your local travel coordinator.</span>{" "}
+              We are not the festival organiser — we arrange the hotel, the private airport and venue
+              transfers and a WhatsApp concierge around the event, so you can arrive, enjoy the show and
+              leave the logistics to us.
+            </p>
+          </div>
+
           <p className="text-lg leading-relaxed text-text-secondary">{summary}</p>
 
           <div className="rounded-2xl border border-accent-gold/30 bg-surface/40 p-6 backdrop-blur-sm">

@@ -4,9 +4,12 @@ import { useState } from "react";
 import ItineraryAccordion from "@/components/ui/ItineraryAccordion";
 import type { FestivalPackage } from "@/data/festivalPackages";
 import { PACKAGE_OPTIONAL_EXPERIENCES_LINE } from "@/data/festivalPackages";
+import { trackFestivalPackageSelect, trackItineraryToggle } from "@/lib/track";
 
 type Props = {
   packages: FestivalPackage[];
+  /** Page the itinerary is rendered on, used for analytics attribution. */
+  page: string;
 };
 
 /**
@@ -15,7 +18,7 @@ type Props = {
  * confirmed guided days "Included". Region "other" itineraries carry the
  * optional-experiences note.
  */
-export default function FestivalItinerary({ packages }: Props) {
+export default function FestivalItinerary({ packages, page }: Props) {
   const withItinerary = packages.filter((pkg) => pkg.itinerary.length > 0);
   const [activeId, setActiveId] = useState(withItinerary[0]?.id ?? "");
 
@@ -41,7 +44,17 @@ export default function FestivalItinerary({ packages }: Props) {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveId(pkg.id)}
+                onClick={() => {
+                  setActiveId(pkg.id);
+                  if (!isActive) {
+                    trackFestivalPackageSelect({
+                      page,
+                      packageId: pkg.id,
+                      tier: pkg.tier,
+                      festival: pkg.eventSlug,
+                    });
+                  }
+                }}
                 className={`min-h-[44px] shrink-0 rounded-full border px-4 text-sm transition-colors ${
                   isActive
                     ? "border-accent-gold bg-accent-gold/15 text-accent-gold-ink"
@@ -66,6 +79,15 @@ export default function FestivalItinerary({ packages }: Props) {
           description: day.description,
           tag: day.badge,
         }))}
+        onToggle={(info) =>
+          trackItineraryToggle({
+            page,
+            packageId: active.id,
+            tier: active.tier,
+            day: info.day ?? info.index + 1,
+            open: info.open,
+          })
+        }
       />
 
       {showOptionalLine && (

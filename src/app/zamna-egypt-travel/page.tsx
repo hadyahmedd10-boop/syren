@@ -9,7 +9,7 @@ import { events } from "@/data/events";
 const PATH = "/zamna-egypt-travel";
 const TITLE = "Zamna Egypt 2027 Travel Packages";
 const DESCRIPTION =
-  "Zamna Egypt travel: book packages for Zamna at the Pyramids of Giza, 21–23 May 2027, and explore the South Sinai edition, 20–22 November 2026.";
+  "Zamna Egypt travel: book packages for Zamna at the Pyramids of Giza, 21–24 May 2027, and explore the South Sinai edition, 20–22 November 2026.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -43,7 +43,7 @@ const faqs = [
   {
     question: "When is the next Zamna Giza edition?",
     answer:
-      "Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 23 May 2027. Syren arranges hotels, private transfers and concierge support around the three festival nights.",
+      "Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 24 May 2027. Syren arranges hotels, private transfers and concierge support around the four festival days.",
   },
   {
     question: "Where is Zamna playing in Egypt in November 2026?",
@@ -78,7 +78,7 @@ const faqs = [
   {
     question: "How long should I stay for a Zamna Egypt trip?",
     answer:
-      "For a Giza edition, three to four nights covers the festival with time for the Grand Egyptian Museum and Giza itself. For the South Sinai edition, add travel days from Sharm El-Sheikh and consider a few nights by the Red Sea.",
+      "For a Giza edition, our packages run six nights, arriving 20 May and departing 26 May 2027, covering the full festival run with time for the Grand Egyptian Museum and Giza itself. For the South Sinai edition, add travel days from Sharm El-Sheikh and consider a few nights by the Red Sea.",
   },
   {
     question: "What else can I do in Egypt around Zamna?",
@@ -94,7 +94,7 @@ export default function ZamnaEgyptTravelPage() {
       heroImage={getFestivalImage("zamna-giza-10th-anniversary")}
       heroEyebrow="Festival Travel"
       h1="Zamna Egypt Travel"
-      heroSubtitle="Zamna returns to the Pyramids of Giza, 21–23 May 2027, plus the South Sinai edition, 20–22 November 2026"
+      heroSubtitle="Zamna returns to the Pyramids of Giza, 21–24 May 2027, plus the South Sinai edition, 20–22 November 2026"
       heroActions={
         <>
           <Link href="#packages" className="syren-btn">
@@ -107,9 +107,9 @@ export default function ZamnaEgyptTravelPage() {
           )}
         </>
       }
-      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 23 May 2027, while Zamna's South Sinai edition runs 20–22 November 2026 in Khoroum Valley. Syren arranges hotels, private transfers and concierge support around each edition."
+      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza from 21 to 24 May 2027, while Zamna's South Sinai edition runs 20–22 November 2026 in Khoroum Valley. Syren arranges hotels, private transfers and concierge support around each edition."
       keyFacts={[
-        { label: "Next Giza edition", value: "21–23 May 2027, Pyramids of Giza" },
+        { label: "Next Giza edition", value: "21–24 May 2027, Pyramids of Giza" },
         { label: "South Sinai edition", value: "20–22 November 2026, Khoroum Valley" },
         { label: "Edition history", value: "Giza Plateau debut April 2025, second Giza edition April 2026" },
         ...(southSinaiTickets
@@ -124,16 +124,16 @@ export default function ZamnaEgyptTravelPage() {
       ]}
       packagesEventSlug="zamna-giza-10th-anniversary"
       packagesHeading="Zamna travel packages"
-      packagesIntro="Zamna returns to the Pyramids of Giza, 21–23 May 2027. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
+      packagesIntro="Zamna returns to the Pyramids of Giza, 21–24 May 2027. Our packages run six nights, arriving 20 May and departing 26 May. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
       extraSections={
         <div className="space-y-6">
           <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
             <h2 className="font-serif text-2xl text-text-primary">
-              Zamna Giza: 21–23 May 2027
+              Zamna Giza: 21–24 May 2027
             </h2>
             <p className="mt-3 leading-relaxed text-text-secondary">
-              Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza for three nights,
-              21–23 May 2027. We arrange hotels and private transfers around the festival, and can
+              Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza for four days,
+              21–24 May 2027. We arrange hotels and private transfers around the festival, and can
               add the Pyramids, the Grand Egyptian Museum and Old Cairo alongside.
             </p>
             <Link href="#packages" className="syren-btn mt-5">
@@ -229,15 +229,17 @@ export default function ZamnaEgyptTravelPage() {
       faqs={faqs}
       cta={{
         heading: "Let's plan your Zamna Egypt trip",
-        body: "Zamna returns to the Pyramids of Giza, 21–23 May 2027. Tell us your dates and group size and we will send confirmed inclusions and a written quote.",
+        body: "Zamna returns to the Pyramids of Giza, 21–24 May 2027. Tell us your dates and group size and we will send confirmed inclusions and a written quote.",
         buttonLabel: "Start planning my trip",
         bookingTitle: "Zamna Egypt",
         bookingSlug: "zamna-giza-10th-anniversary",
         whatsappMessage:
-          "Hi Syren — I'd like to plan a trip to Zamna at the Pyramids of Giza, 21–23 May 2027.",
+          "Hi Syren — I'd like to plan a trip to Zamna at the Pyramids of Giza, 21–24 May 2027.",
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
+        { href: "/egypt-festival-travel-guide", label: "Egypt festival travel guide" },
+        { href: "/where-to-stay-cairo-giza-festivals", label: "Where to stay for the festival" },
         { href: "/anyma-egypt-2027", label: "Anyma Egypt 2027" },
         { href: "/starlight-festival-egypt", label: "Starlight Festival Egypt" },
         { href: "/is-egypt-safe", label: "Is Egypt safe?" },

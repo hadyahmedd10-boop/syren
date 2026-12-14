@@ -46,6 +46,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/nile-cruises", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/cairo-private-tours", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/festival-travel-egypt", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/egypt-festival-travel-guide", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/music-festivals-pyramids-giza", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/where-to-stay-cairo-giza-festivals", priority: 0.8, changeFrequency: "weekly" as const },
+    { path: "/planning-egypt-festival-trip-from-abroad", priority: 0.8, changeFrequency: "weekly" as const },
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
