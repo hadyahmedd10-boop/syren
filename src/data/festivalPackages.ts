@@ -20,6 +20,7 @@ export type {
   FestivalPackage,
   HotelOption,
   ItineraryDay,
+  ItineraryImage,
   PackageComparisonRow,
   PackageFaq,
   PackageInclusion,

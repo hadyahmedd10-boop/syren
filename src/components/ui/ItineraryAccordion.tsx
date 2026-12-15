@@ -12,6 +12,8 @@ interface ItineraryItem {
   description: string;
   tag?: string;
   image?: string;
+  /** Multiple photos for the day; the first is shown large, the rest as a grid. */
+  images?: string[];
   meals?: string[];
   location?: string;
 }
@@ -92,6 +94,11 @@ export default function ItineraryAccordion({
             const isOpen = openIndex === index;
             const number = type === "days" ? item.day : item.step;
             const displayNumber = number ? String(number).padStart(2, "0") : String(index + 1).padStart(2, "0");
+            const gallery = item.images?.length
+              ? item.images
+              : item.image
+                ? [item.image]
+                : [];
 
             return (
               <div
@@ -196,23 +203,46 @@ export default function ItineraryAccordion({
                         )}
                       </div>
 
-                      {/* Right Column: Image */}
+                      {/* Right Column: Photos */}
                       <div className="md:w-[40%]">
-                        {item.image ? (
-                          <img
-                            src={item.image}
-                            alt={`${item.title}`}
-                            loading="lazy"
-                            className={cn(
-                              "w-full aspect-[4/3] object-cover rounded-xl",
-                              "transition-opacity duration-500",
-                              isOpen ? "opacity-100" : "opacity-0"
+                        {gallery.length > 0 ? (
+                          <div className="space-y-2">
+                            <img
+                              src={gallery[0]}
+                              alt={`${item.title}`}
+                              loading="lazy"
+                              className={cn(
+                                "w-full aspect-[4/3] object-cover rounded-xl",
+                                "transition-opacity duration-500",
+                                isOpen ? "opacity-100" : "opacity-0"
+                              )}
+                              onError={(e) => {
+                                const el = e.currentTarget as HTMLImageElement;
+                                el.style.display = "none";
+                              }}
+                            />
+                            {gallery.length > 1 && (
+                              <div className="grid grid-cols-3 gap-2">
+                                {gallery.slice(1).map((photo, photoIndex) => (
+                                  <img
+                                    key={`${photo}-${photoIndex}`}
+                                    src={photo}
+                                    alt={`${item.title} photo ${photoIndex + 2}`}
+                                    loading="lazy"
+                                    className={cn(
+                                      "w-full aspect-square object-cover rounded-lg",
+                                      "transition-opacity duration-500",
+                                      isOpen ? "opacity-100" : "opacity-0"
+                                    )}
+                                    onError={(e) => {
+                                      const el = e.currentTarget as HTMLImageElement;
+                                      el.style.display = "none";
+                                    }}
+                                  />
+                                ))}
+                              </div>
                             )}
-                            onError={(e) => {
-                              const el = e.currentTarget as HTMLImageElement;
-                              el.style.display = "none";
-                            }}
-                          />
+                          </div>
                         ) : (
                           <div className="w-full aspect-[4/3] rounded-xl bg-surface flex flex-col items-center justify-center border border-border">
                             <Compass size={32} className="text-accent-gold-ink/60 mb-2" />

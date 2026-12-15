@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "article",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGES.festivalGuide.src }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGES.festivalGuide.src],
   },
 };
 
@@ -100,7 +100,7 @@ export default function EgyptFestivalTravelGuidePage() {
       headline: TITLE,
       description: DESCRIPTION,
       path: PATH,
-      image: HERO_IMAGES.home.src,
+      image: HERO_IMAGES.festivalGuide.src,
     }),
     faqJsonLd(faqs),
   ];
@@ -109,7 +109,7 @@ export default function EgyptFestivalTravelGuidePage() {
     <main className="min-h-screen bg-background">
       <FestivalViewTracking page={PATH} />
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGES.festivalGuide.src}
         eyebrow="Travel Guide"
         title="Egypt Festival Travel Guide"
         subtitle="Everything that sits around the show — where to stay, how to move, and how to build a festival trip worth the flight."

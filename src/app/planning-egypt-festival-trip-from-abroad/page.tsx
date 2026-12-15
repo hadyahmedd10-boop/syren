@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "article",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGES.planFromAbroad.src }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGES.planFromAbroad.src],
   },
 };
 
@@ -79,7 +79,7 @@ export default function PlanningEgyptFestivalTripFromAbroadPage() {
       headline: TITLE,
       description: DESCRIPTION,
       path: PATH,
-      image: HERO_IMAGES.home.src,
+      image: HERO_IMAGES.planFromAbroad.src,
     }),
     faqJsonLd(faqs),
   ];
@@ -88,7 +88,7 @@ export default function PlanningEgyptFestivalTripFromAbroadPage() {
     <main className="min-h-screen bg-background">
       <FestivalViewTracking page={PATH} />
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGES.planFromAbroad.src}
         eyebrow="Travel Guide"
         title="Plan Your Egypt Festival Trip from Abroad"
         subtitle="Flights, arrival, money and connectivity — the practical side of a festival trip, handled before you land."

@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "article",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGES.pyramidsVenues.src }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGES.pyramidsVenues.src],
   },
 };
 
@@ -79,7 +79,7 @@ export default function MusicFestivalsPyramidsGizaPage() {
       headline: TITLE,
       description: DESCRIPTION,
       path: PATH,
-      image: HERO_IMAGES.home.src,
+      image: HERO_IMAGES.pyramidsVenues.src,
     }),
     faqJsonLd(faqs),
   ];
@@ -88,7 +88,7 @@ export default function MusicFestivalsPyramidsGizaPage() {
     <main className="min-h-screen bg-background">
       <FestivalViewTracking page={PATH} />
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGES.pyramidsVenues.src}
         eyebrow="Travel Guide"
         title="Music Festivals at the Pyramids of Giza"
         subtitle="The last surviving wonder of the ancient world, as a stage for electronic music — and how to experience it well."

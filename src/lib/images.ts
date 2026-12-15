@@ -9,6 +9,12 @@ import heroHurghada from "../../public/images/hero/hurghada.jpg.jpg";
 import heroSharmElSheikh from "../../public/images/hero/sharm-el-sheikh.jpg";
 import heroNorthCoast from "../../public/images/hero/north-coast.jpg";
 
+// Festival Guide Images
+import heroFestivalGuide from "../../public/images/guides/egypt-festival-travel-guide.jpg.png";
+import heroPyramidsVenues from "../../public/images/guides/music-festivals-pyramids-giza.jpg.png";
+import heroWhereToStay from "../../public/images/guides/where-to-stay-cairo-giza-festivals.jpg.png";
+import heroPlanFromAbroad from "../../public/images/guides/planning-egypt-festival-trip-from-abroad.jpg.png";
+
 import type { StaticImageData } from "next/image";
 // Destination Images
 // Temporary fallbacks for missing assets
@@ -36,11 +42,17 @@ import exp4NightsFestival from "../../public/images/experiences/4-nights-exit-fe
 const expHotAirBalloon = heroHome; // Fallback until image is added
 // import expCairoAfterDark from "../../public/images/experiences/party.jpg"; // File missing, using fallback
 
+
 export const HERO_IMAGES = {
   home: heroHome,
   cairo: heroCairo,
   northCoast: heroNorthCoast,
+  festivalGuide: heroFestivalGuide,
+  pyramidsVenues: heroPyramidsVenues,
+  whereToStay: heroWhereToStay,
+  planFromAbroad: heroPlanFromAbroad,
 } as const;
+
 
 export const DESTINATION_IMAGES = {
   cairo: destCairo,

@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "article",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGES.whereToStay.src }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGES.whereToStay.src],
   },
 };
 
@@ -113,7 +113,7 @@ export default function WhereToStayCairoGizaFestivalsPage() {
       headline: TITLE,
       description: DESCRIPTION,
       path: PATH,
-      image: HERO_IMAGES.home.src,
+      image: HERO_IMAGES.whereToStay.src,
     }),
     faqJsonLd(faqs),
   ];
@@ -122,7 +122,7 @@ export default function WhereToStayCairoGizaFestivalsPage() {
     <main className="min-h-screen bg-background">
       <FestivalViewTracking page={PATH} />
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGES.whereToStay.src}
         eyebrow="Travel Guide"
         title="Where to Stay in Cairo & Giza for Festivals"
         subtitle="Giza puts you next to the Pyramids; central Cairo puts the city on your doorstep. Here is how to choose."

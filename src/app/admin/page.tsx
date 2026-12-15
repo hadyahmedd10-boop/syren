@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import Link from "next/link";
 import Reveal from "@/components/motion/Reveal";
-import { MessageSquare, Quote, Rocket, ArrowRight } from "lucide-react";
+import { MessageSquare, Quote, Rocket, ArrowRight, CalendarDays } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -50,6 +50,13 @@ export default async function AdminDashboard() {
       icon: <Quote className="text-accent-gold-ink" />,
       link: "#", // Add quotes management later if needed
       linkLabel: "View Requests",
+    },
+    {
+      title: "Festival Packages",
+      count: "Manage",
+      icon: <CalendarDays className="text-accent-gold-ink" />,
+      link: "/admin/packages",
+      linkLabel: "Edit itineraries & photos",
     },
     {
       title: "Platform Status",

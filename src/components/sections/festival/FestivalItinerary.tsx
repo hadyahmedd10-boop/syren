@@ -78,6 +78,7 @@ export default function FestivalItinerary({ packages, page }: Props) {
           title: day.title,
           description: day.description,
           tag: day.badge,
+          images: day.images?.map((image) => image.url),
         }))}
         onToggle={(info) =>
           trackItineraryToggle({

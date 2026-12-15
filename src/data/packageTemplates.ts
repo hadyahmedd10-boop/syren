@@ -55,11 +55,24 @@ export function getEventRegion(event: Pick<Event, "city"> & { region?: PackageRe
   return city.includes("giza") || city.includes("cairo") ? "giza" : "other";
 }
 
+/**
+ * One photo attached to an itinerary day. `path` is the repository-relative
+ * path (used by the admin to delete/replace the file), `url` is the public URL
+ * rendered on the site. Ordering is the array order.
+ */
+export interface ItineraryImage {
+  url: string;
+  path: string;
+  alt?: string;
+}
+
 export interface ItineraryDay {
   day: number;
   title: string;
   description: string;
   badge?: "Included" | "Optional";
+  /** Admin-managed day photos, in display order. */
+  images?: ItineraryImage[];
 }
 
 export interface FestivalPackage {

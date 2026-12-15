@@ -14,10 +14,10 @@ import {
   PACKAGE_ADDONS,
   PACKAGE_NOTES,
   formatPackagePrice,
-  getPackagesByEventSlug,
   packageComparison,
   ticketsWhatsappMessage,
 } from "@/data/festivalPackages";
+import { getMergedPackagesByEventSlug } from "@/lib/packageStore";
 import { FESTIVAL_CONTENT_UPDATED_LABEL, type Faq } from "@/lib/festivalSeo";
 import { waLink } from "@/lib/whatsapp";
 
@@ -74,7 +74,7 @@ export default function PackageSections({
   related,
   sources,
 }: Props) {
-  const packages = getPackagesByEventSlug(eventSlug);
+  const packages = getMergedPackagesByEventSlug(eventSlug);
   const hasPackages = packages.length > 0;
   const region = hasPackages ? packages[0].region : "other";
   const showSignature = packages.some((pkg) => pkg.tier === "signature");

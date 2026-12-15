@@ -27,6 +27,9 @@ export default function AdminHeader() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
+            <Link href="/admin/packages" className="text-xs uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors">
+              Packages
+            </Link>
             <Link href="/admin/leads" className="text-xs uppercase tracking-widest text-text-secondary hover:text-text-primary transition-colors">
               Leads
             </Link>
