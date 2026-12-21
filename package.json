@@ -9,7 +9,9 @@
     "lint": "eslint",
     "qa": "node src/scripts/qa.ts",
     "audit:seo": "node scripts/audit-seo.mjs",
-    "audit:contrast": "node scripts/audit-contrast.mjs"
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "festival:new": "node scripts/festival-new.mjs",
+    "festival:check": "node scripts/festival-check.mjs"
   },
   "dependencies": {
     "@getbrevo/brevo": "^3.0.1",

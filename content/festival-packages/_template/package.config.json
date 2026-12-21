@@ -1,0 +1,13 @@
+{
+  "eventSlug": "example-event",
+  "verifiedShowDates": ["2027-01-15"],
+  "stayWindow": {
+    "checkIn": "2027-01-13",
+    "checkOut": "2027-01-16",
+    "nights": 3
+  },
+  "nights": 3,
+  "tiersEnabled": ["essentials", "signature", "full"],
+  "officialLinks": [],
+  "region": "giza"
+}

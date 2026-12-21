@@ -38,6 +38,7 @@ export default function Footer() {
             <li><Link href="/anyma-egypt-2027" className="hover:text-accent-gold-ink transition-colors">Anyma Egypt 2027</Link></li> 
             <li><Link href="/starlight-festival-egypt" className="hover:text-accent-gold-ink transition-colors">Starlight Festival</Link></li> 
             <li><Link href="/zamna-egypt-travel" className="hover:text-accent-gold-ink transition-colors">Zamna Egypt</Link></li> 
+            <li><Link href="/pyramids-events" className="hover:text-accent-gold-ink transition-colors">Events by the Pyramids</Link></li> 
             <li><Link href="/events" className="hover:text-accent-gold-ink transition-colors">All Events</Link></li> 
           </ul> 
         </div> 

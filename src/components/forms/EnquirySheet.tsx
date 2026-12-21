@@ -18,6 +18,8 @@ const Inner = dynamic(() => import("./EnquirySheetInner"), { ssr: false });
 export type EnquirySheetOptions = {
   defaultPackage?: PackageTier;
   withTransfer?: boolean;
+  /** Pre-select the show date (e.g. from an event's "19 or 26 March?" selector). */
+  showDate?: string;
 };
 
 export type EnquirySheetHandle = {

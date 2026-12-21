@@ -28,6 +28,11 @@ import {
   type PackageTier,
 } from "@/data/festivalPackages";
 import { events } from "@/data/events";
+import {
+  getFestivalContent,
+  type FestivalContent,
+  type FestivalContentDay,
+} from "@/lib/festivalContent";
 
 /** Repository location of the override file and of uploaded photos. */
 export const OVERRIDES_FILE_PATH = "src/data/itineraryOverrides.json";
@@ -165,6 +170,44 @@ export function getAllMergedPackages(): FestivalPackage[] {
   return mergeOverrides(festivalPackages, STATIC_OVERRIDES);
 }
 
+/** Map a content-folder day onto the itinerary shape the site renders. */
+function contentDayToItineraryDay(day: FestivalContentDay): ItineraryDay {
+  return {
+    day: day.order,
+    title: day.title,
+    description: [day.summary, ...day.details].join(" "),
+    badge: day.optional ? "Optional" : day.included ? "Included" : undefined,
+  };
+}
+
+/** The content itinerary for a tier, or null when the tier has none (e.g. "full"). */
+function contentItineraryForTier(content: FestivalContent, tier: PackageTier): ItineraryDay[] | null {
+  const days = tier === "essentials" ? content.essentials : tier === "signature" ? content.signature : [];
+  return days.length > 0 ? days.map(contentDayToItineraryDay) : null;
+}
+
+/**
+ * Layer a bespoke itinerary from `content/festival-packages/<slug>/` over the
+ * generated packages. Events without a content folder (or with only the
+ * `_template` fallback) keep the generated template itineraries, so a newly
+ * added event always publishes with packages and an itinerary.
+ */
+function applyFestivalContent(base: FestivalPackage[], eventSlug: string): FestivalPackage[] {
+  if (base.length === 0) return base;
+  let content: FestivalContent | null = null;
+  try {
+    content = getFestivalContent(eventSlug);
+  } catch {
+    content = null;
+  }
+  if (!content || content.source !== "bespoke") return base;
+  return base.map((pkg) => {
+    const itinerary = contentItineraryForTier(content, pkg.tier);
+    return itinerary ? { ...pkg, itinerary } : pkg;
+  });
+}
+
 export function getMergedPackagesByEventSlug(eventSlug: string): FestivalPackage[] {
-  return getAllMergedPackages().filter((pkg) => pkg.eventSlug === eventSlug);
+  const base = getAllMergedPackages().filter((pkg) => pkg.eventSlug === eventSlug);
+  return applyFestivalContent(base, eventSlug);
 }

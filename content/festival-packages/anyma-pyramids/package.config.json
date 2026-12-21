@@ -1,0 +1,15 @@
+{
+  "eventSlug": "anyma-pyramids",
+  "verifiedShowDates": ["2027-03-19", "2027-03-26"],
+  "stayWindow": {
+    "checkIn": "2027-03-17",
+    "checkOut": "2027-03-20",
+    "nights": 3
+  },
+  "nights": 3,
+  "tiersEnabled": ["essentials", "signature", "full"],
+  "officialLinks": [
+    { "label": "ANYMA official site", "url": "https://www.anyma.com/giza" }
+  ],
+  "region": "giza"
+}

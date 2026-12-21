@@ -5,16 +5,43 @@
 
 export const SITE_URL = "https://www.syrentravel.com";
 
-/** Date the festival content set was last reviewed. Kept static so builds are deterministic. */
-export const FESTIVAL_CONTENT_UPDATED_ISO = "2026-11-15";
-export const FESTIVAL_CONTENT_UPDATED_LABEL = "15 November 2026";
+/** Default date the festival content set was last reviewed. Static so builds are deterministic. */
+export const LAST_REVIEWED_ISO = "2026-12-17";
+export const LAST_REVIEWED_LABEL = "17 December 2026";
+
+const MONTHS_LONG = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** Format an ISO date as an English long date, e.g. "2026-12-17" → "17 December 2026". */
+export function formatLastReviewed(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS_LONG[m - 1]} ${y}`;
+}
 
 export const GIZA_VENUE = {
   name: "Great Pyramids of Giza",
   locality: "Giza",
 } as const;
 
-export type Faq = { question: string; answer: string };
+export type Faq = {
+  question: string;
+  answer: string;
+  /** Optional in-page link rendered after the answer. */
+  link?: { href: string; label: string };
+};
 
 export function faqJsonLd(faqs: Faq[]) {
   return {
@@ -122,7 +149,7 @@ export function articleJsonLd(input: ArticleJsonLdInput) {
       name: "Syren Travel",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.png` },
     },
-    dateModified: input.dateModifiedIso ?? FESTIVAL_CONTENT_UPDATED_ISO,
+    dateModified: input.dateModifiedIso ?? LAST_REVIEWED_ISO,
   };
 }
 

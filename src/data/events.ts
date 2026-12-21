@@ -51,6 +51,14 @@ export interface Event {
    * the city is Giza or Cairo, otherwise "other" (see `getEventRegion`).
    */
   region?: PackageRegion;
+  /**
+   * Number of *verified* show nights. When set, this overrides the value derived
+   * from `displayDate`, so "Show night" itinerary days render only for dates the
+   * owner has confirmed against an official source.
+   */
+  verifiedShowNights?: number;
+  /** True when the show date(s) are confirmed against an official source. */
+  datesVerified?: boolean;
   seoTitle: string;
   seoDescription: string;
   curatedPackage: {
@@ -80,7 +88,9 @@ export const events: Event[] = [
     location: "The Great Pyramids Of Giza",
     city: "Giza, Egypt",
     date: "2027-05-21",
-    displayDate: "May 21–24, 2027",
+    displayDate: "May 21, 2027",
+    datesVerified: true,
+    verifiedShowNights: 1,
     time: "7:00 PM - 3:00 AM",
     duration: "4 Days",
     lineup: ["To Be Announced"],
@@ -872,6 +882,8 @@ export const events: Event[] = [
     city: "Giza, Egypt",
     date: "2027-11-05",
     displayDate: "November 5–6, 2027",
+    datesVerified: true,
+    verifiedShowNights: 2,
     time: "6:00 PM",
     duration: "2 Days",
     lineup: ["To be announced"],
@@ -1003,6 +1015,8 @@ export const events: Event[] = [
     city: "Giza, Egypt",
     date: "2027-03-19",
     displayDate: "March 19 & 26, 2027",
+    datesVerified: true,
+    verifiedShowNights: 1,
     time: "8:00 PM",
     duration: "2 Nights",
     lineup: [

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "day-01-arrival",
+    "order": 1,
+    "type": "arrival",
+    "title": "Touchdown in Egypt",
+    "summary": "We meet you at the airport when you land and take you by private transfer straight to your hotel so you can rest before the festival.",
+    "details": [
+      "Airport meet and greet with a private transfer to your hotel",
+      "Cairo, the city that never sleeps, is right outside your door — ask us for ideas",
+      "Optional city exploration is not included"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "day-01-arrival.jpg",
+    "imageAlt": "Private airport transfer arriving at a Cairo hotel at dusk"
+  },
+  {
+    "id": "show-night-01",
+    "order": 2,
+    "type": "show",
+    "title": "Show night 1 of 2: Starlight Festival",
+    "summary": "The first of two nights beneath the Great Pyramids of Giza. A private transfer takes you to the festival and brings you back to your hotel afterwards.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "show-night-01.jpg",
+    "imageAlt": "Lit stage and crowd beneath the Great Pyramids of Giza at night"
+  },
+  {
+    "id": "show-night-02",
+    "order": 3,
+    "type": "show",
+    "title": "Show night 2 of 2: Starlight Festival",
+    "summary": "The second night at the Pyramids, with the same private transfers to and from the venue.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "show-night-02.jpg",
+    "imageAlt": "Final night crowd and lighting at the Pyramids of Giza"
+  },
+  {
+    "id": "rest-day",
+    "order": 4,
+    "type": "rest",
+    "title": "Rest and recover",
+    "summary": "Sleep in and take it easy after two nights of music. Recover, enjoy the hotel or add an optional experience.",
+    "details": ["Recover at your own pace", "Optional experiences are available on request and not included"],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "rest-day.jpg",
+    "imageAlt": "Quiet morning at the hotel after the festival"
+  },
+  {
+    "id": "departure",
+    "order": 5,
+    "type": "departure",
+    "title": "Departure",
+    "summary": "Breakfast, check-out, then a private transfer to the airport for your flight home.",
+    "details": ["Extending your stay is available. Ask us for a quote."],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "departure.jpg",
+    "imageAlt": "Private transfer to the airport at the end of the trip"
+  }
+]

@@ -20,6 +20,7 @@
 
 import type { Event } from "./events";
 import { isEventUpcoming } from "@/lib/eventUtils";
+import { CONCERT_TICKETS_LINE } from "@/config/claims";
 
 export interface StayWindow {
   checkIn: string; // ISO date
@@ -118,25 +119,24 @@ export type EventPackageOverride = Partial<Record<PackageTier, TierOverride>> & 
 };
 
 /**
- * Festival tickets are sold by the organisers, not by Syren, and are never part
- * of the package price. This is shown as its own row on every package.
+ * Shared exclusions. Tickets are handled through the one shared concert-tickets
+ * line, so they are not listed here.
  */
-export const FESTIVAL_TICKETS_COPY =
-  "Festival tickets are an add-on. We can secure them with your package, subject to the tier available at the time you book.";
-
-export const FESTIVAL_TICKETS_CTA = "Ask about tickets";
-
-export function ticketsWhatsappMessage(packageName: string): string {
-  return `Hi Syren! I'm interested in the ${packageName} package. Tickets: yes please`;
-}
-
-/** Shared exclusions. Tickets are excluded because they sit outside the package price. */
 export const PACKAGE_EXCLUDES: string[] = [
-  "Festival tickets (add-on — see the tickets note)",
   "Optional city exploration",
   "Lunch and all meals other than breakfast",
   "International flights",
   "Visa",
+  "Personal expenses",
+  "Gratuities",
+  "Travel insurance",
+];
+
+/** The short, single "Not included" strip shown under the comparison. */
+export const PACKAGE_NOT_INCLUDED: string[] = [
+  "International flights",
+  "Visa",
+  "Meals other than breakfast",
   "Personal expenses",
   "Gratuities",
   "Travel insurance",
@@ -222,14 +222,14 @@ export function tiersForRegion(region: PackageRegion, signatureTour = false): Pa
 /** Tier intro, region aware. */
 export function tierIntro(tier: PackageTier, _region: PackageRegion): string {
   if (tier === "signature") {
-    return "Everything in Essentials, plus a guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist — entrance tickets and a private round-trip transfer included — and a Khan el-Khalili evening with a private transfer.";
+    return "Everything in Essentials, plus a guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist — entrance tickets and a private round-trip transfer included.";
   }
   if (tier === "full") return FULL_EXPERIENCE.tagline;
-  return "Everything you need for {event}, handled. A comfortable 3-4 star hotel with breakfast, private airport transfers with meet and greet, private concert transfers, and our team a message away.";
+  return "Everything you need for {event}, handled. Hotel with breakfast: 3, 4 or 5 star, your choice. Private airport transfers with meet and greet, private concert transfers, and our team a message away.";
 }
 
 const ESSENTIALS_INCLUDES: PackageInclusion[] = [
-  { text: "Hotel stay with breakfast (3-4 star, matched to your preference)", confirmed: true },
+  { text: "Hotel with breakfast: 3, 4 or 5 star, your choice", confirmed: true },
   { text: "Private airport transfers with meet and greet (arrival and departure)", confirmed: true },
   { text: "Private concert transfers (hotel to venue and back on show night)", confirmed: true },
   { text: "Late-model, air-conditioned cars", confirmed: true },
@@ -239,11 +239,6 @@ const ESSENTIALS_INCLUDES: PackageInclusion[] = [
 const SIGNATURE_EXTRA_INCLUDES: PackageInclusion[] = [
   {
     text: "A day tour to the Pyramids of Giza and the Sphinx with a licensed Egyptologist, entrance tickets and a private round-trip transfer",
-    confirmed: true,
-  },
-  {
-    // Addendum: private transfer included; coffee stop and guide are not.
-    text: "Khan el-Khalili night with a private transfer (coffee stop and guide not included)",
     confirmed: true,
   },
 ];
@@ -276,11 +271,10 @@ export const TIER_TEMPLATES: Record<
   signature: {
     label: "Signature",
     tagline:
-      "The party, plus Cairo. Everything in Essentials, with the Pyramids, the Sphinx and old Cairo alongside.",
+      "The party, plus the Pyramids. Everything in Essentials, with a guided day at the Pyramids of Giza and the Sphinx.",
     points: [
       "Everything in Essentials",
-      "Guided Pyramids and Sphinx day",
-      "Khan el-Khalili night with a private transfer",
+      "Guided Pyramids and Sphinx day with a licensed Egyptologist",
     ],
   },
   full: {
@@ -296,49 +290,109 @@ export const TIER_ORDER: PackageTier[] = ["essentials", "signature", "full"];
 /* Comparison table                                                    */
 /* ------------------------------------------------------------------ */
 
+/**
+ * A single comparison cell. "yes" renders a check, "no" a dash, "optional"
+ * the word Optional, and any other string is shown as text.
+ */
+export type ComparisonCell = "yes" | "no" | "optional" | string;
+
 export interface PackageComparisonRow {
   label: string;
-  essentials: string;
-  signature: string;
-  full: string;
+  essentials: ComparisonCell;
+  signature: ComparisonCell;
+  full: ComparisonCell;
 }
 
-const YES = "Yes";
-const NO = "No";
-const OPTIONAL = "Optional";
+/** A labelled block of comparison rows (Stay, Getting around, …). */
+export interface PackageComparisonGroup {
+  group: string;
+  rows: PackageComparisonRow[];
+}
+
+const YES: ComparisonCell = "yes";
+const NO: ComparisonCell = "no";
+const OPTIONAL: ComparisonCell = "optional";
 
 /**
- * Comparison rows. Signature and Full Experience columns are always present;
- * the table decides which columns to render for the region.
+ * The grouped "What's included" comparison, shared by every event page. The
+ * ticket row carries the one shared concert-tickets line; Signature and Full
+ * Experience columns are always present and the table decides what to render.
  */
 export function packageComparison(
   _region: PackageRegion,
   nightsLabel = `${PACKAGE_NIGHTS} nights`
-): PackageComparisonRow[] {
+): PackageComparisonGroup[] {
   return [
     {
-      label: "Nights",
-      essentials: nightsLabel,
-      signature: nightsLabel,
-      full: "Your choice",
+      group: "Stay",
+      rows: [
+        {
+          label: "Hotel with breakfast: 3, 4 or 5 star, your choice",
+          essentials: YES,
+          signature: YES,
+          full: YES,
+        },
+        { label: "Nights", essentials: nightsLabel, signature: nightsLabel, full: "Your choice" },
+      ],
     },
-    { label: "Hotel stay with breakfast", essentials: YES, signature: YES, full: YES },
-    { label: "Airport transfers with meet and greet", essentials: YES, signature: YES, full: YES },
-    { label: "Concert transfers", essentials: YES, signature: YES, full: YES },
     {
-      label: "Pyramids and Sphinx with a licensed Egyptologist, tickets and round-trip transfer",
-      essentials: NO,
-      signature: YES,
-      full: OPTIONAL,
+      group: "Getting around",
+      rows: [
+        {
+          label: "Airport meet and greet with private transfers",
+          essentials: YES,
+          signature: YES,
+          full: YES,
+        },
+        {
+          label: "Private concert transfers, hotel to venue and back",
+          essentials: YES,
+          signature: YES,
+          full: YES,
+        },
+        { label: "Late-model air-conditioned cars", essentials: YES, signature: YES, full: YES },
+      ],
     },
-    { label: "Optional tour add-ons", essentials: YES, signature: YES, full: YES },
     {
-      label: "Several destinations such as a Nile cruise and the Red Sea",
-      essentials: NO,
-      signature: NO,
-      full: YES,
+      group: "Experiences",
+      rows: [
+        {
+          label:
+            "Pyramids and Sphinx day with a licensed Egyptologist, entrance tickets and a private round-trip transfer",
+          essentials: NO,
+          signature: YES,
+          full: OPTIONAL,
+        },
+        { label: "Optional tour add-ons", essentials: YES, signature: YES, full: YES },
+        {
+          label: "Nile cruise, Red Sea and more",
+          essentials: NO,
+          signature: NO,
+          full: YES,
+        },
+        {
+          label: "Designed around your budget",
+          essentials: NO,
+          signature: NO,
+          full: YES,
+        },
+      ],
     },
-    { label: "Designed around your budget and preferences", essentials: NO, signature: NO, full: YES },
+    {
+      group: "Support",
+      rows: [{ label: "24/7 WhatsApp concierge", essentials: YES, signature: YES, full: YES }],
+    },
+    {
+      group: "Concert tickets",
+      rows: [
+        {
+          label: "Concert tickets",
+          essentials: CONCERT_TICKETS_LINE,
+          signature: CONCERT_TICKETS_LINE,
+          full: CONCERT_TICKETS_LINE,
+        },
+      ],
+    },
   ];
 }
 
@@ -355,9 +409,10 @@ const ITINERARY_COPY = {
     "A day at your own pace. Ask us to add any optional experience — the Grand Egyptian Museum, Old Cairo, Khan el-Khalili, Saqqara and more. (Optional experiences are not included.)",
   pyramidsTitle: "The Pyramids of Giza and the Sphinx",
   pyramidsBody:
-    "A guided day at the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world, with a licensed Egyptologist. Entrance tickets and a private round-trip transfer are included. Optional lunch with a Pyramids view is available and not included. In the evening, Khan el-Khalili by night with a private transfer — coffee stop and guide are not included.",
+    "A guided day at the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world, with a licensed Egyptologist. Entrance tickets and a private round-trip transfer are included. Optional lunch with a Pyramids view is available and not included.",
   showBody:
-    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. Tickets can be added to your package, subject to the tier available at the time you book.",
+    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. " +
+    CONCERT_TICKETS_LINE,
   restTitle: "Rest and recover",
   restBody: "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",
   departureBody:
@@ -445,62 +500,55 @@ export function buildItinerary(
 export interface PackageFaq {
   question: string;
   answer: string;
+  /** Optional link rendered after the answer in the visible FAQ. */
+  link?: { href: string; label: string };
 }
 
-/** FAQs shown on every package surface. Signature/Pyramids items are giza-only. */
-export function packageFaqs(region: PackageRegion): PackageFaq[] {
-  const faqs: PackageFaq[] = [];
-
-  if (region === "giza") {
-    faqs.push({
+/**
+ * The eight package FAQs. Exactly these eight appear on every event page (the
+ * same set is mirrored by the visible FAQ and the FAQPage JSON-LD), so the
+ * wording never drifts between events.
+ */
+export function packageFaqs(_region: PackageRegion): PackageFaq[] {
+  return [
+    {
+      question: "What does the package include?",
+      answer:
+        "Hotel with breakfast, private airport and concert transfers and a 24/7 WhatsApp concierge. Signature adds a Pyramids and Sphinx day with a licensed Egyptologist.",
+    },
+    {
+      question: "Can you add my concert tickets?",
+      answer: `Yes. ${CONCERT_TICKETS_LINE}`,
+    },
+    {
       question: "What is the difference between Essentials and Signature?",
+      answer: "Signature adds the Pyramids and Sphinx day.",
+    },
+    {
+      question: "Which hotel can I choose?",
+      answer: "A 3, 4 or 5 star hotel. We confirm available options and prices in your quote.",
+    },
+    {
+      question: "Can I add tours or extend my stay?",
+      answer: "Yes. Add tours, a Nile cruise or the Red Sea, or stay longer. Ask us for a quote.",
+    },
+    {
+      question: "How do I book?",
       answer:
-        "Essentials covers your hotel with breakfast, private airport transfers with meet and greet, private concert transfers and a 24/7 WhatsApp concierge. Signature adds a guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist — entrance tickets and a private round-trip transfer included — and a Khan el-Khalili evening with a private transfer.",
-    });
-  }
-
-  faqs.push({
-    question: "What is Egypt, the full experience?",
-    answer: FULL_EXPERIENCE.body,
-  });
-
-  if (region === "giza") {
-    faqs.push({
-      question: "Is the Pyramids visit included?",
+        "Pick a package and send the short form. We reply on WhatsApp with availability and a written quote. You pay nothing until you approve it.",
+    },
+    {
+      question: "How do I get from the airport to the hotel and the show?",
       answer:
-        "Yes, in the Signature package, with a licensed Egyptologist, entrance tickets and a private round-trip transfer. It is not part of Essentials. Optional lunch with a Pyramids view is available and not included.",
-    });
-  }
-
-  faqs.push({
-    question: "Can I add tours?",
-    answer:
-      "Yes. Optional add-ons such as the Grand Egyptian Museum, Old Cairo by night, Saqqara and Dahshur and a Nile dinner cruise can be added and quoted with your package.",
-  });
-
-  faqs.push({
-    question: "Are tickets included?",
-    answer: FESTIVAL_TICKETS_COPY,
-  });
-
-  faqs.push({
-    question: "How do I book?",
-    answer:
-      "Send us your details and we'll message you on WhatsApp to confirm availability, inclusions and a written quote. Nothing is charged until you approve.",
-  });
-
-  faqs.push({
-    question: "Which hotel will I stay in?",
-    answer:
-      "A 3-4 star hotel matched to your preference. Hotel details and prices are shared when you enquire.",
-  });
-
-  faqs.push({
-    question: "Can I extend my stay?",
-    answer: "Yes. Extending your stay is available. Ask us for a quote.",
-  });
-
-  return faqs;
+        "We meet you at the airport and arrange every private transfer, including to and from the show.",
+    },
+    {
+      question: "Is it safe?",
+      answer:
+        "Large events at the Pyramids run with managed entry and security. Follow the organiser's instructions and read our Egypt safety guide.",
+      link: { href: "/is-egypt-safe", label: "Egypt safety guide" },
+    },
+  ];
 }
 
 /* ------------------------------------------------------------------ */
@@ -603,6 +651,10 @@ export function deriveEventEndIso(event: Event): string | null {
  * "March 19 & 26, 2027", where guests choose one night.
  */
 export function deriveShowNights(event: Event): number {
+  // An owner-confirmed count wins: "Show night" days render only for verified dates.
+  if (typeof event.verifiedShowNights === "number" && event.verifiedShowNights > 0) {
+    return event.verifiedShowNights;
+  }
   const endIso = deriveEventEndIso(event);
   if (!endIso) return 1;
   return Math.max(1, nightsBetween(event.date, endIso) + 1);

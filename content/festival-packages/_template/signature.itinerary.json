@@ -1,0 +1,65 @@
+[
+  {
+    "id": "day-01-arrival",
+    "order": 1,
+    "type": "arrival",
+    "title": "Touchdown in Egypt",
+    "summary": "We meet you at the airport when you land and take you by private transfer straight to your hotel so you can rest and settle in.",
+    "details": [
+      "Airport meet and greet with a private transfer to your hotel",
+      "Cairo, the city that never sleeps, is right outside your door — ask us for ideas",
+      "Optional city exploration is not included"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "day-01-arrival.jpg",
+    "imageAlt": "Private airport transfer arriving at a Cairo hotel at dusk"
+  },
+  {
+    "id": "day-02-pyramids",
+    "order": 2,
+    "type": "tour",
+    "title": "The Pyramids of Giza and the Sphinx",
+    "summary": "A guided day at the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world, with a licensed Egyptologist.",
+    "details": [
+      "Entrance tickets and a private round-trip transfer included",
+      "Optional lunch with a Pyramids view is available and not included"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "day-02-pyramids.jpg",
+    "imageAlt": "The Great Pyramids of Giza and the Sphinx at golden hour"
+  },
+  {
+    "id": "show-night-01",
+    "order": 3,
+    "type": "show",
+    "title": "Show night",
+    "summary": "The night you came for. A private transfer takes you to the venue and brings you back to your hotel afterwards.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "show-night-01.jpg",
+    "imageAlt": "The show beneath the Great Pyramids of Giza at night"
+  },
+  {
+    "id": "departure",
+    "order": 4,
+    "type": "departure",
+    "title": "Departure",
+    "summary": "Breakfast, check-out, then a private transfer to the airport for your flight home.",
+    "details": ["Extending your stay is available. Ask us for a quote."],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "departure.jpg",
+    "imageAlt": "Private transfer to the airport at the end of the trip"
+  }
+]

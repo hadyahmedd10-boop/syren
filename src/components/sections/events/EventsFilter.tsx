@@ -8,7 +8,11 @@ import {
   getUpcomingEvents,
   getFeaturedUpcomingEvents,
   getPastEvents,
+  isPyramidsEvent,
 } from "@/lib/eventUtils";
+
+/** Derived category label. Qualifying events keep their own categories too. */
+const PYRAMIDS_CATEGORY = "Events by the Pyramids";
 
 function parseStartDate(date: string) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
@@ -36,6 +40,7 @@ export default function EventsFilter() {
   const featuredEvents = getFeaturedUpcomingEvents(events);
   const featured = featuredEvents[0] ?? null;
   const pastEvents = getPastEvents(events);
+  const pyramidsCount = upcomingEvents.filter(isPyramidsEvent).length;
   const [showPastEvents, setShowPastEvents] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
@@ -50,7 +55,14 @@ export default function EventsFilter() {
     // Only show upcoming events in the main listing
     return upcomingEvents.filter((e) => {
       const matchQuery = q.length === 0 || [e.title, e.shortDescription, e.city, e.location].filter(Boolean).some((t) => String(t).toLowerCase().includes(q));
-      const matchCategory = category === "All" ? true : category === "Popular Events" ? Boolean(e.isPopular) : e.category === (category as any) || (e.categories as any)?.includes(category);
+      const matchCategory =
+        category === "All"
+          ? true
+          : category === "Popular Events"
+            ? Boolean(e.isPopular)
+            : category === PYRAMIDS_CATEGORY
+              ? isPyramidsEvent(e)
+              : e.category === (category as any) || (e.categories as any)?.includes(category);
       const iso = parseStartDate(e.date);
       let matchDate = true;
       if (dateFilter !== "All") {
@@ -95,15 +107,16 @@ export default function EventsFilter() {
             </div>
             <div className="mb-2 text-[10px] tracking-[0.2em] text-text-secondary">CATEGORY</div>
             <div className="flex gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide [-ms-overflow-style:none] [scrollbar-width:none]">
-              {["All", "Popular Events", "Music Festivals", "Art Exhibitions", "Cultural & Heritage"].map((c) => {
+              {["All", PYRAMIDS_CATEGORY, "Popular Events", "Music Festivals", "Art Exhibitions", "Cultural & Heritage"].map((c) => {
                 const active = category === c;
                 const base = "rounded-full min-h-[40px] px-5 py-2 text-sm font-medium tracking-wide transition-all duration-200";
                 const cls = active
                   ? "bg-accent-gold/15 border border-accent-gold text-accent-gold-ink font-semibold"
                   : "bg-transparent border border-border text-text-secondary hover:border-accent-gold/40 hover:text-accent-gold-ink";
+                const label = c === PYRAMIDS_CATEGORY ? `${PYRAMIDS_CATEGORY} (${pyramidsCount})` : c;
                 return (
                   <button key={c} onClick={() => setCategory(c)} className={`${base} ${cls}`}>
-                    {c}
+                    {label}
                   </button>
                 );
               })}
@@ -150,7 +163,7 @@ export default function EventsFilter() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 transition-opacity">
               {filtered.map((e) => (
-                <EventCard key={e.slug} event={e} />
+                <EventCard key={e.slug} event={e} label={isPyramidsEvent(e) ? "Pyramids" : undefined} />
               ))}
             </div>
           )}

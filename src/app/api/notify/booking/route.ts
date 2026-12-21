@@ -138,7 +138,7 @@ export async function POST(req: Request) {
     const addOns = Array.isArray(prefs.add_ons)
       ? (prefs.add_ons as unknown[]).filter((v): v is string => typeof v === "string")
       : [];
-    if (hotelLevel) lines.push(`<p><strong>Hotel level:</strong> ${escapeHtml(hotelLevel)}</p>`);
+    if (hotelLevel) lines.push(`<p><strong>Hotel:</strong> ${escapeHtml(hotelLevel)}</p>`);
     if (tickets) lines.push(`<p><strong>Tickets:</strong> ${escapeHtml(tickets)}</p>`);
     if (extraNights) lines.push(`<p><strong>Extra nights:</strong> ${escapeHtml(extraNights)}</p>`);
     if (addOns.length > 0) {
@@ -238,7 +238,7 @@ export async function POST(req: Request) {
           packageLabel ? `Package tier: ${packageLabel}` : null,
           showDate ? `Show date: ${showDate}` : null,
           `Travellers: ${data.travelers}`,
-          hotelLevel ? `Hotel level: ${hotelLevel}` : null,
+          hotelLevel ? `Hotel: ${hotelLevel}` : null,
           tickets ? `Tickets: ${tickets}` : null,
           extraNights ? `Extra nights: ${extraNights}` : null,
           addOns.length ? `Add-ons: ${addOns.join(", ")}` : null,

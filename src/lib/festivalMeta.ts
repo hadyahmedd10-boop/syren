@@ -8,7 +8,9 @@ const FALLBACK = "/images/hero/luxury.jpg";
 export const FESTIVAL_IMAGE_BY_EVENT_SLUG: Record<string, StaticImageData | string> = {
   "anyma-pyramids": EVENT_IMAGES["anyma-pyramids"] ?? FALLBACK,
   "zamna-giza-10th-anniversary": EVENT_IMAGES["zamna-giza"] ?? FALLBACK,
-  "starlight-festival-2027": EVENT_IMAGES["exit-festival"] ?? FALLBACK,
+  // No dedicated Starlight photo yet — use the brand fallback rather than the
+  // Exit Festival image, so each event's og:image stays unique.
+  "starlight-festival-2027": FALLBACK,
 };
 
 /**
@@ -45,5 +47,22 @@ export function getEventImageUrl(event: Event): string {
 export function safeTicketUrl(ticketUrl?: string | null): string | null {
   if (!ticketUrl) return null;
   if (ticketUrl.includes("example.com")) return null;
+  // "To be announced" placeholders are not real ticket links.
+  if (/\/tba\/?$/i.test(ticketUrl)) return null;
   return ticketUrl;
+}
+
+/**
+ * Official event pages, confirmed by the owner. Used wherever the event page
+ * links to the organisers (e.g. "official site" for tickets). Events without a
+ * confirmed URL are simply omitted — never guess a link.
+ */
+export const OFFICIAL_EVENT_URLS: Record<string, string> = {
+  "anyma-pyramids": "https://www.anyma.com/giza",
+  "zamna-giza-10th-anniversary":
+    "https://www.zamnafestival.com/index.php/events/zamna-giza-2027",
+};
+
+export function getOfficialEventUrl(eventSlug: string): string | null {
+  return OFFICIAL_EVENT_URLS[eventSlug] ?? null;
 }

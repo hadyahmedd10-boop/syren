@@ -21,6 +21,8 @@ export type {
   HotelOption,
   ItineraryDay,
   ItineraryImage,
+  ComparisonCell,
+  PackageComparisonGroup,
   PackageComparisonRow,
   PackageFaq,
   PackageInclusion,
@@ -36,12 +38,11 @@ export {
   BUDGET_LEVELS,
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
-  FESTIVAL_TICKETS_COPY,
-  FESTIVAL_TICKETS_CTA,
   FULL_EXPERIENCE,
   PACKAGE_EXCLUDES,
   PACKAGE_NIGHTS,
   PACKAGE_NOTES,
+  PACKAGE_NOT_INCLUDED,
   PACKAGE_OPTIONAL_EXPERIENCES_LINE,
   TIER_ORDER,
   TIER_TEMPLATES,
@@ -59,7 +60,6 @@ export {
   tierLengthLabel,
   tierNights,
   tiersForRegion,
-  ticketsWhatsappMessage,
 } from "./packageTemplates";
 
 /** Confirmed per-event details only. Anything absent keeps the template default. */

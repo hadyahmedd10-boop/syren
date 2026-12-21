@@ -6,6 +6,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import FestivalEnquiryCta from "@/components/sections/festival/FestivalEnquiryCta";
 import { HERO_IMAGES } from "@/lib/images";
+import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import {
   SITE_URL,
   articleJsonLd,
@@ -73,8 +74,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Do Syren packages include festival tickets?",
-    answer:
-      "No. Tickets are arranged by Syren but priced separately, and the tier available depends on the time of booking. Your package covers the hotel arranged by Syren, private airport and venue transfers and a WhatsApp concierge.",
+    answer: CONCERT_TICKETS_LINE,
   },
   {
     question: "How do I get from Cairo Airport to the Pyramids?",

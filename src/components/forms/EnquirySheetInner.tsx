@@ -21,6 +21,7 @@ import { waLink } from "@/lib/whatsapp";
 import {
   EXTRA_NIGHTS_CHOICES,
   HOTEL_CHOICES,
+  HOTEL_HELPER_TEXT,
   PACKAGE_CHOICES,
   TICKET_CHOICES,
   buildWhatsAppMessage,
@@ -36,6 +37,8 @@ import {
 export type EnquirySheetOptions = {
   defaultPackage?: PackageTier;
   withTransfer?: boolean;
+  /** Pre-select the show date (from an event's date selector). */
+  showDate?: string;
 };
 
 type Props = {
@@ -147,6 +150,13 @@ export default function EnquirySheetInner({
 
   const isFull = pkg === "full";
   const showDateChoices = showDates && showDates.length > 1;
+
+  // Apply a pre-selected show date when the sheet is opened (e.g. from an
+  // event's date selector). Does not override a guest's choice made inside.
+  const presetShowDate = options?.showDate;
+  useEffect(() => {
+    if (open && presetShowDate) setShowDate(presetShowDate);
+  }, [open, presetShowDate]);
 
   /* ---- derived validation ---- */
   const nameError =
@@ -924,6 +934,7 @@ export default function EnquirySheetInner({
                         </Chip>
                       ))}
                     </div>
+                    <p className="mt-2 text-xs text-white/60">{HOTEL_HELPER_TEXT}</p>
                   </div>
 
                   <div>

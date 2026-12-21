@@ -9,7 +9,7 @@ import FestivalEnquiryCta from "@/components/sections/festival/FestivalEnquiryCt
 import { HERO_IMAGES } from "@/lib/images";
 import { getEventImage } from "@/lib/festivalMeta";
 import {
-  FESTIVAL_CONTENT_UPDATED_LABEL,
+  LAST_REVIEWED_LABEL,
   SITE_URL,
   breadcrumbJsonLd,
   faqJsonLd,
@@ -28,17 +28,17 @@ import {
   packageComparison,
   packageFaqs,
   tierIncludes,
-  FESTIVAL_TICKETS_COPY,
 } from "@/data/festivalPackages";
+import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import PackageComparisonTable from "@/components/sections/festival/PackageComparisonTable";
 
 const PATH = "/festival-travel-egypt";
-const TITLE = "Egypt Festival Travel Packages";
+const TITLE = "Egypt Festival Packages 2027 | Pyramids Events | Syren";
 const DESCRIPTION =
-  "Egypt festival travel packages for every upcoming event: hotels, private airport and event transfers and a WhatsApp concierge. Tickets arranged separately.";
+  "Egypt festival travel packages for Pyramids events in 2027: a hotel with breakfast, private airport and concert transfers. Request a quote from Syren.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
@@ -64,8 +64,7 @@ const faqs: Faq[] = [
   },
   {
     question: "Are tickets included?",
-    answer:
-      "Festival tickets are arranged by Syren but priced separately. The tier and price depend on what is available when you book, so tickets sit outside the package price rather than inside it.",
+    answer: CONCERT_TICKETS_LINE,
   },
   {
     question: "What is the difference between Essentials and Signature?",
@@ -216,7 +215,7 @@ export default function FestivalTravelEgyptPage() {
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60" />
                     <div className="absolute left-3 top-3">
                       <span className="rounded bg-accent-gold px-2 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-black">
-                        Now booking
+                        Enquire now
                       </span>
                     </div>
                   </div>
@@ -272,7 +271,7 @@ export default function FestivalTravelEgyptPage() {
             is confirmed in writing per package.
           </p>
           <div className="mt-8">
-            <PackageComparisonTable rows={packageComparison("other", "Per event")} />
+            <PackageComparisonTable groups={packageComparison("other", "Per event")} />
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -310,7 +309,7 @@ export default function FestivalTravelEgyptPage() {
           <div className="mt-6 rounded-2xl border border-border bg-background p-6">
             <h3 className="font-serif text-lg text-text-primary">Festival tickets</h3>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-secondary">
-              {FESTIVAL_TICKETS_COPY}
+              {CONCERT_TICKETS_LINE}
             </p>
           </div>
         </div>
@@ -543,6 +542,9 @@ export default function FestivalTravelEgyptPage() {
             <Link href="/egypt-festival-travel-guide" className="syren-btn-secondary">
               Egypt festival travel guide
             </Link>
+            <Link href="/pyramids-events" className="syren-btn-secondary">
+              Events by the Pyramids
+            </Link>
             <Link href="/music-festivals-pyramids-giza" className="syren-btn-secondary">
               Festivals at the Pyramids of Giza
             </Link>
@@ -573,7 +575,7 @@ export default function FestivalTravelEgyptPage() {
             </Link>
           </div>
           <p className="mt-8 border-t border-border pt-4 text-sm text-text-secondary">
-            Last updated: {FESTIVAL_CONTENT_UPDATED_LABEL}
+            Last updated: {LAST_REVIEWED_LABEL}
           </p>
         </div>
       </section>

@@ -10,11 +10,11 @@ import EventMobileBar from "@/components/ui/EventMobileBar";
 import EventCard from "@/components/sections/events/EventCard";
 import GettingThere from "@/components/sections/events/GettingThere";
 import FestivalPackagesSection from "@/components/sections/festival/FestivalPackagesSection";
+import PackageCta from "@/components/sections/festival/PackageCta";
 import JsonLd from "@/components/seo/JsonLd";
 import { getEventRegion, getLandingPathForEventSlug, packageFaqs } from "@/data/festivalPackages";
 import { faqJsonLd } from "@/lib/festivalSeo";
 import { safeTicketUrl } from "@/lib/festivalMeta";
-import { waLink } from "@/lib/whatsapp";
 import { isEventUpcoming } from "@/lib/eventUtils";
 
 interface Props {
@@ -259,21 +259,21 @@ export default async function EventDetailPage({ params }: Props) {
               <div className="rounded-2xl border border-accent-gold/40 bg-surface/30 p-6 divide-y divide-border/30">
                 <div className="pb-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>📅</span>
+                    <span aria-hidden>ðŸ“…</span>
                     <span className="font-serif">Date & Time</span>
                   </div>
                   <div className="mt-2">
                     {(event.displayDate ?? event.date) && <div className="font-serif text-xl text-text-primary">{event.displayDate ?? event.date}</div>}
                     <div className="text-sm text-text-secondary">
                       {event.time && <span>{event.time}</span>}
-                      {event.time && event.duration && <span> · </span>}
+                      {event.time && event.duration && <span> Â· </span>}
                       {event.duration && <span>{event.duration}</span>}
                     </div>
                   </div>
                 </div>
                 <div className="py-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>📍</span>
+                    <span aria-hidden>ðŸ“</span>
                     <span className="font-serif">Location</span>
                   </div>
                   <div className="mt-2">
@@ -283,18 +283,16 @@ export default async function EventDetailPage({ params }: Props) {
                 </div>
                 <div className="pt-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>🎟️</span>
+                    <span aria-hidden>ðŸŽŸï¸</span>
                     <span className="font-serif">Tickets & Packages</span>
                   </div>
                   <div className="mt-3 flex flex-col gap-2.5">
-                    <a
-                      href={waLink(`Hi Syren, I'm interested in booking a travel package for ${event.title} on ${event.displayDate ?? event.date}. I'd love to know more about available packages.`)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="syren-btn-primary w-full justify-center px-5 py-3.5 text-sm shadow-[0_0_20px_rgba(196,160,82,0.15)] border border-accent-gold/30"
-                    >
-                      Book Travel Package
-                    </a>
+                    <PackageCta
+                      eventSlug={event.slug}
+                      eventTitle={event.title}
+                      source="event_page"
+                      showWhatsAppLink
+                    />
                     {officialTicketUrl && (
                       <Link
                         href={officialTicketUrl}
@@ -478,7 +476,7 @@ export default async function EventDetailPage({ params }: Props) {
               <ul className="grid md:grid-cols-2 gap-3 mb-6">
                 {event.curatedPackage.inclusions.map((inc) => (
                   <li key={inc} className="text-text-secondary">
-                    ✓ {inc}
+                    âœ“ {inc}
                   </li>
                 ))}
               </ul>
@@ -487,31 +485,31 @@ export default async function EventDetailPage({ params }: Props) {
               <BookingTrigger
                 title={event.slug === "exit-festival" ? "Exit at the Pyramids Package" : event.title}
                 slug={event.slug}
-                buttonLabel={event.slug === "exit-festival" ? "Reserve Your Exit Package →" : "Reserve Now →"}
+                buttonLabel={event.slug === "exit-festival" ? "Reserve Your Exit Package â†’" : "Reserve Now â†’"}
               />
               {event.slug === "exit-festival" && (
                 <Link href="/experiences/exit-at-the-pyramids" className="syren-btn-secondary w-full md:w-auto text-center">
-                  View Full Package Details →
+                  View Full Package Details â†’
                 </Link>
               )}
               {event.slug === "exit-festival" && (
                 <Link href="/exit-festival-egypt" className="text-accent-gold-ink text-sm hover:underline text-center md:text-left">
-                  View Full Experience Guide →
+                  View Full Experience Guide â†’
                 </Link>
               )}
               {event.slug === "exit-festival" && (
                 <div className="mt-4 flex flex-col gap-2">
                   <a href="/experiences/exit-cairo-festival-hurghada" className="text-accent-gold-ink text-sm hover:underline">
-                    → Cairo + Festival + Red Sea (9 nights)
+                    â†’ Cairo + Festival + Red Sea (9 nights)
                   </a>
                   <a href="/experiences/exit-festival-pyramids-only" className="text-accent-gold-ink text-sm hover:underline">
-                    → Festival Only — Pyramids Hotel & Transfers (4 nights)
+                    â†’ Festival Only — Pyramids Hotel & Transfers (4 nights)
                   </a>
                 </div>
               )}
               {event.slug !== "exit-festival" && (
                 <Link href="/experiences" className="syren-btn-secondary w-full md:w-auto">
-                  Explore Experiences →
+                  Explore Experiences â†’
                 </Link>
               )}
             </div>
@@ -536,7 +534,7 @@ export default async function EventDetailPage({ params }: Props) {
       </section>
       <div className="container-x mx-auto max-w-7xl px-6 py-4">
         <Link href="/events" className="text-sm text-accent-gold-ink hover:underline">
-          ← Back to Events
+          â† Back to Events
         </Link>
       </div>
     </main>

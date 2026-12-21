@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useCallback } from "react";
-import { Plus, Minus, Compass } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ItineraryItem {
@@ -203,9 +203,9 @@ export default function ItineraryAccordion({
                         )}
                       </div>
 
-                      {/* Right Column: Photos */}
-                      <div className="md:w-[40%]">
-                        {gallery.length > 0 ? (
+                      {/* Right Column: Photos (hidden when the itinerary has no image) */}
+                      {gallery.length > 0 && (
+                        <div className="md:w-[40%]">
                           <div className="space-y-2">
                             <img
                               src={gallery[0]}
@@ -243,15 +243,8 @@ export default function ItineraryAccordion({
                               </div>
                             )}
                           </div>
-                        ) : (
-                          <div className="w-full aspect-[4/3] rounded-xl bg-surface flex flex-col items-center justify-center border border-border">
-                            <Compass size={32} className="text-accent-gold-ink/60 mb-2" />
-                            <span className="text-text-secondary text-xs">
-                              Photo coming soon
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

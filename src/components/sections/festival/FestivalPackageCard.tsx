@@ -11,8 +11,8 @@ import {
   formatPackagePrice,
   getInspirationExperiences,
   getLandingPathForPackage,
-  ticketsWhatsappMessage,
 } from "@/data/festivalPackages";
+import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import { getFestivalImage } from "@/lib/festivalMeta";
 import { waLink } from "@/lib/whatsapp";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
@@ -59,7 +59,6 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
 
   const whatsappMessage = `Hi Syren — I'd like to start planning the ${pkg.name} festival travel package.`;
   const waHref = waLink(whatsappMessage);
-  const ticketsHref = waLink(ticketsWhatsappMessage(pkg.name));
   const isFlexibleStay = pkg.stayWindows.some((w) => w.flexible);
 
   useEffect(() => {
@@ -225,18 +224,7 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
         )}
 
         <div className="mt-auto">
-          <p className="mt-4 text-xs text-text-secondary">
-            Festival tickets are arranged separately.{" "}
-            <a
-              href={ticketsHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackWhatsappClick({ page, packageId: pkg.id })}
-              className="text-accent-gold-ink underline underline-offset-2 transition-colors hover:text-accent-gold-ink/80"
-            >
-              Ask about tickets →
-            </a>
-          </p>
+          <p className="mt-4 text-xs text-text-secondary">{CONCERT_TICKETS_LINE}</p>
 
           <div className="mt-5 flex items-baseline justify-between border-t border-border pt-4">
             {pkg.priceFrom !== null && (

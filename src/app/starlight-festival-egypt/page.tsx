@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FestivalLanding from "@/components/sections/festival/FestivalLanding";
-import { getPackagesByEventSlug } from "@/data/festivalPackages";
 import { getFestivalImage, getFestivalImageUrl } from "@/lib/festivalMeta";
 import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { events } from "@/data/events";
 
 const PATH = "/starlight-festival-egypt";
-const TITLE = "Starlight Festival Egypt Travel";
+const TITLE = "Starlight Festival 2027 Packages: Hotel & Transfers | Syren";
 const DESCRIPTION =
-  "Starlight Festival at the Great Pyramids of Giza, 5–6 November 2027. Plan hotels near Giza, private transfers and festival travel packages with Syren.";
+  "Starlight Festival at the Pyramids of Giza, 5-6 November 2027. Hotel with breakfast and private airport and concert transfers. Request a quote.";
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
@@ -31,60 +30,6 @@ export const metadata: Metadata = {
 };
 
 const event = events.find((e) => e.slug === "starlight-festival-2027");
-const packages = getPackagesByEventSlug("starlight-festival-2027");
-
-const included = Array.from(
-  new Set(packages.flatMap((p) => p.includes.filter((i) => i.confirmed).map((i) => i.text)))
-);
-const notIncluded = Array.from(new Set(packages.flatMap((p) => p.excludes)));
-
-const faqs = [
-  {
-    question: "When is the Starlight Festival at the Pyramids?",
-    answer:
-      "Starlight Festival takes place at the Great Pyramids of Giza on 5 and 6 November 2027. It is a two-night outdoor festival, so plan on being in Giza for at least the two show evenings.",
-  },
-  {
-    question: "Where should I stay for the Starlight Festival?",
-    answer:
-      "Giza hotels keep you closest to the venue and the Pyramids. Central Cairo areas like Zamalek and Downtown suit travellers who want restaurants and nightlife within walking distance, at the cost of a longer transfer on show nights.",
-  },
-  {
-    question: "How do I get Starlight Festival tickets?",
-    answer:
-      "Tickets are released by the festival organisers through their official channels. We publish a link as soon as it is available and we never resell or add a markup on tickets.",
-  },
-  {
-    question: "Does a Syren package include festival tickets?",
-    answer:
-      "Tickets are confirmed per package in writing once we agree them with you. We do not list anything as included until it is genuinely confirmed, and nothing is charged before you approve the written summary.",
-  },
-  {
-    question: "How do I get to the venue from Cairo Airport?",
-    answer:
-      "Cairo International Airport (CAI) is the main gateway. A private transfer to Giza takes roughly 45 to 90 minutes depending on traffic. We arrange airport pickups and hotel-to-venue transfers for festival guests.",
-  },
-  {
-    question: "Is it safe to attend a festival in Egypt?",
-    answer:
-      "Egypt regularly hosts large international events at the Pyramids, with managed entry and visible security. Use licensed transport, follow the organiser's instructions on site and keep valuables secure. Our Egypt safety guide covers the practical detail.",
-  },
-  {
-    question: "How many nights should I book for the Starlight Festival?",
-    answer:
-      "Our Starlight packages run four nights, arriving 4 November and departing 8 November 2027 — covering both show nights with a day to recover or sightsee. Many guests add a Nile cruise or Red Sea stay, which is easy to arrange around a November trip.",
-  },
-  {
-    question: "What should I pack for a November festival in Giza?",
-    answer:
-      "November days are warm and evenings are cooler, so bring layers, comfortable shoes for standing and a light jacket. Include sun protection for daytime visits and modest clothing for cultural and religious sites.",
-  },
-  {
-    question: "What else is there to do near Giza in November?",
-    answer:
-      "The Grand Egyptian Museum, Saqqara, Memphis and Old Cairo are all close by. Further south, Aswan and Luxor pair well with a Nile cruise, and the Red Sea is a short flight away for diving and beach time.",
-  },
-];
 
 export default function StarlightFestivalEgyptPage() {
   return (
@@ -154,8 +99,6 @@ export default function StarlightFestivalEgyptPage() {
           </p>
         </>
       }
-      included={included}
-      notIncluded={notIncluded}
       bookingSteps={[
         "Tell us how many people are travelling and which nights of the festival you want to attend.",
         "We confirm the available hotels and inclusions for the 4 to 8 November 2027 dates on WhatsApp.",
@@ -163,7 +106,6 @@ export default function StarlightFestivalEgyptPage() {
         "We send your confirmations, airport pickup details and a plan for your time in Giza.",
         "Your concierge stays reachable on WhatsApp throughout the festival weekend.",
       ]}
-      faqs={faqs}
       cta={{
         heading: "Let's plan your Starlight Festival trip",
         body: "Tell us which nights you want and how many people are travelling, and we will send confirmed inclusions and a written quote for your dates.",

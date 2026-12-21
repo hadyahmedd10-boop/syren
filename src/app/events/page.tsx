@@ -3,7 +3,10 @@ import Link from "next/link";
 import HeroShell from "@/components/ui/HeroShell";
 import { HERO_IMAGES } from "@/lib/images";
 import EventsFilter from "@/components/sections/events/EventsFilter";
+import EventCard from "@/components/sections/events/EventCard";
 import SectionHeader from "@/components/layout/SectionHeader";
+import { events } from "@/data/events";
+import { getUpcomingPyramidsEvents } from "@/lib/eventUtils";
 
 export const metadata: Metadata = {
   title: "International Events in Egypt",
@@ -19,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
+  const pyramidsEvents = getUpcomingPyramidsEvents(events);
   return (
     <main className="min-h-screen bg-background">
       <HeroShell backgroundImage="/images/hero/events.jpg" objectPosition="center 80%" altText="International Events in Egypt - Syren Travel Egypt" eyebrow="Upcoming Events" title="International Events in Egypt" subtitle="From world-renowned music festivals to exclusive art exhibitions, discover the most exciting events happening in Egypt." heightClassName="min-h-[55vh] md:min-h-[65vh]" />
@@ -57,6 +61,32 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
+      {pyramidsEvents.length > 0 && (
+        <section className="section border-t border-border bg-background">
+          <div className="container-x mx-auto max-w-7xl">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-accent-gold-ink">By the Pyramids</p>
+                <h2 className="mt-2 font-serif text-2xl md:text-3xl text-text-primary">
+                  Events by the Pyramids
+                </h2>
+                <p className="mt-2 max-w-2xl text-text-secondary">
+                  Concerts and festivals set beside the Great Pyramids of Giza. These events also
+                  appear in their usual categories below.
+                </p>
+              </div>
+              <Link href="/pyramids-events" className="syren-btn-secondary shrink-0">
+                All Pyramids events
+              </Link>
+            </div>
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {pyramidsEvents.map((e) => (
+                <EventCard key={e.slug} event={e} label="Pyramids" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <EventsFilter />
     </main>
   );

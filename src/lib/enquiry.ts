@@ -13,8 +13,11 @@ export const PACKAGE_CHOICES = [
 export const HOTEL_CHOICES = [
   { value: "3 star", label: "3 star" },
   { value: "4 star", label: "4 star" },
-  { value: "no preference", label: "No preference" },
+  { value: "5 star", label: "5 star" },
 ] as const;
+
+/** Helper text under the hotel chips, so the guest knows we confirm on quote. */
+export const HOTEL_HELPER_TEXT = "We confirm the available hotels and prices in your quote.";
 
 export const TICKET_CHOICES = [
   { value: "yes please", label: "Yes please" },
@@ -68,7 +71,7 @@ export function buildWhatsAppMessage(d: WhatsAppPreferencesData): string {
   const lines = [
     `Hi Syren! I'm interested in ${pkg}${eventPart}${datePart}.`,
     `Travellers: ${d.travellers ?? 2}`,
-    `Hotel: ${d.hotel?.trim() || "no preference"}`,
+    `Hotel: ${d.hotel?.trim() || "your choice"}`,
     `Tickets: ${d.tickets?.trim() || "not sure"}`,
   ];
   if (d.addOns && d.addOns.length > 0) lines.push(`Add-ons: ${d.addOns.join(", ")}`);

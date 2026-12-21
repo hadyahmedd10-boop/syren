@@ -1,13 +1,17 @@
- import Image from "next/image";
- import Link from "next/link";
- import type { Event } from "@/data/events";
- const BLUR_DATA_URL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
- 
- export default function EventCard({ event, label }: { event: Event; label?: string }) {
-   const img = typeof event.heroImage === "string" ? event.heroImage : event.heroImage.src;
-   return (
-    <Link href={`/events/${event.slug}`} className="group block cursor-pointer">
-      <article className="group relative overflow-hidden rounded-2xl border border-border bg-surface/40 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-gold/60 hover:shadow-[0_8px_30px_rgba(201,168,76,0.15)]">
+import Image from "next/image";
+import Link from "next/link";
+import type { Event } from "@/data/events";
+import { isEventUpcoming } from "@/lib/eventUtils";
+import PackageCta from "@/components/sections/festival/PackageCta";
+
+const BLUR_DATA_URL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
+
+export default function EventCard({ event, label }: { event: Event; label?: string }) {
+  const img = typeof event.heroImage === "string" ? event.heroImage : event.heroImage.src;
+  const showCta = isEventUpcoming(event) && !event.excludeFromPackages;
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-gold/60 hover:shadow-[0_8px_30px_rgba(201,168,76,0.15)]">
+      <Link href={`/events/${event.slug}`} className="group block cursor-pointer">
         <div className="relative w-full overflow-hidden aspect-[4/3] rounded-t-lg">
           <Image
             src={img}
@@ -40,8 +44,17 @@
             {event.displayDate ?? event.date}
           </div>
         </div>
-      </article>
-    </Link>
-   );
- }
- 
+      </Link>
+      {showCta && (
+        <div className="px-3 pb-4 sm:px-4">
+          <PackageCta
+            eventSlug={event.slug}
+            eventTitle={event.title}
+            source="event_card"
+            className="syren-btn w-full justify-center text-sm text-center"
+          />
+        </div>
+      )}
+    </article>
+  );
+}

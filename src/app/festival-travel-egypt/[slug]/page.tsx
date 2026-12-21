@@ -7,7 +7,6 @@ import {
   SITE_URL,
   eventJsonLd,
 } from "@/lib/festivalSeo";
-import type { Faq } from "@/lib/festivalSeo";
 import { getEventImage, getEventImageUrl, safeTicketUrl } from "@/lib/festivalMeta";
 import {
   TIER_TEMPLATES,
@@ -104,32 +103,10 @@ export default async function GeneratedFestivalPage({ params }: Props) {
   const ticketUrl = safeTicketUrl(event.ticketUrl);
   const packages = getPackagesByEventSlug(event.slug);
 
-  const included = Array.from(
-    new Set(packages.flatMap((p) => p.includes.filter((i) => i.confirmed).map((i) => i.text)))
-  );
-  const notIncluded = Array.from(new Set(packages.flatMap((p) => p.excludes)));
   const packageLabels = packages.map((p) => TIER_TEMPLATES[p.tier].label).join(", ");
 
   const endIso = deriveEventEndIso(event);
   const stay = suggestedStayWindow(event);
-
-  const faqs: Faq[] = [
-    {
-      question: "Are tickets included?",
-      answer:
-        "Festival tickets are arranged by Syren but priced separately. The tier and price depend on what is available when you book, so tickets sit outside the package price rather than inside it.",
-    },
-    {
-      question: "How do transfers work?",
-      answer:
-        "We arrange a private airport transfer on arrival and on departure, plus private transfers between your hotel and the venue on event nights. Every transfer is private to your group and confirmed in writing before you travel.",
-    },
-    {
-      question: "How does booking work?",
-      answer:
-        "Choose your tier and tell us your dates and group size. We come back with the specific hotel, transfers and inclusions in writing, then quote you directly. Nothing is charged until you approve that written summary.",
-    },
-  ];
 
   return (
     <FestivalLanding
@@ -213,8 +190,6 @@ export default async function GeneratedFestivalPage({ params }: Props) {
           </p>
         </>
       }
-      included={included}
-      notIncluded={notIncluded}
       bookingSteps={[
         "Tell us which tier you want and how many people are travelling.",
         "We confirm the hotel, room type and inclusions in writing for your dates.",
@@ -222,7 +197,6 @@ export default async function GeneratedFestivalPage({ params }: Props) {
         "We send your confirmations, airport pickup details and a plan for your stay.",
         "Your concierge stays reachable on WhatsApp from arrival to departure.",
       ]}
-      faqs={faqs}
       cta={{
         heading: `Let's plan your ${name} trip`,
         body: "Hotel names and package pricing are confirmed on request. Send us your details and we will send confirmed inclusions and a written quote for your dates.",

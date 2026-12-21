@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-function buildWhatsAppUrl(title: string) {
-  const text = `Hi Syren, I'm interested in booking ${title}. I'd love to know more about available packages.`;
-  return `https://wa.me/201016015723?text=${encodeURIComponent(text)}`;
-}
+import Link from "next/link";
+import { track } from "@/lib/analytics";
 
 export default function EventMobileBar({
   title,
+  slug,
 }: {
   title: string;
   slug: string;
@@ -44,15 +42,14 @@ export default function EventMobileBar({
           <span className="font-serif text-lg text-accent-gold-ink leading-none">{title}</span>
           <span className="text-[10px] text-white/60 uppercase tracking-[0.2em] mt-0.5">Concierge Booking</span>
         </div>
-        <a
-          href={buildWhatsAppUrl(title)}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="#packages"
           className="syren-btn px-5 py-2"
-          aria-label="Plan this experience"
+          aria-label="Book travel package"
+          onClick={() => track("package_cta_click", { event: slug, source: "mobile_bar" })}
         >
-          Plan Now
-        </a>
+          Book travel package
+        </Link>
       </div>
     </div>
   );

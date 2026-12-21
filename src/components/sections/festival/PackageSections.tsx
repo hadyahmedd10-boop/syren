@@ -9,17 +9,16 @@ import VehicleSelector from "@/components/ui/VehicleSelector";
 import {
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
-  FESTIVAL_TICKETS_COPY,
-  FESTIVAL_TICKETS_CTA,
   PACKAGE_ADDONS,
+  PACKAGE_NOT_INCLUDED,
   PACKAGE_NOTES,
   formatPackagePrice,
   packageComparison,
-  ticketsWhatsappMessage,
 } from "@/data/festivalPackages";
+import { CONCERT_TICKETS_LINE, STARLIGHT_TICKETS_CLAUSE } from "@/config/claims";
 import { getMergedPackagesByEventSlug } from "@/lib/packageStore";
-import { FESTIVAL_CONTENT_UPDATED_LABEL, type Faq } from "@/lib/festivalSeo";
-import { waLink } from "@/lib/whatsapp";
+import { getOfficialEventUrl } from "@/lib/festivalMeta";
+import { LAST_REVIEWED_LABEL, type Faq } from "@/lib/festivalSeo";
 
 type Props = {
   eventSlug: string;
@@ -30,8 +29,6 @@ type Props = {
   emptyNotice?: React.ReactNode;
   whereToStay: React.ReactNode;
   whereToStayHeading?: string;
-  included: string[];
-  notIncluded: string[];
   howToGetThere: React.ReactNode;
   bookingSteps: string[];
   faqs: Faq[];
@@ -46,6 +43,8 @@ type Props = {
   };
   related: { href: string; label: string }[];
   sources?: { label: string; href: string }[];
+  /** Per-page review date, shown as "Last updated: …". Defaults to the shared label. */
+  lastReviewed?: string;
 };
 
 /**
@@ -65,14 +64,13 @@ export default function PackageSections({
   emptyNotice,
   whereToStay,
   whereToStayHeading = "Where to stay",
-  included,
-  notIncluded,
   howToGetThere,
   bookingSteps,
   faqs,
   cta,
   related,
   sources,
+  lastReviewed = LAST_REVIEWED_LABEL,
 }: Props) {
   const packages = getMergedPackagesByEventSlug(eventSlug);
   const hasPackages = packages.length > 0;
@@ -90,9 +88,8 @@ export default function PackageSections({
     new Set(packages.flatMap((pkg) => pkg.stayWindows.map((w) => w.showDate)))
   );
   const priceOnRequest = packages.every((pkg) => formatPackagePrice(pkg) === "Price on request");
-  const ticketsHref = waLink(
-    ticketsWhatsappMessage(packages[0]?.name ?? "festival travel package")
-  );
+  const officialEventUrl = getOfficialEventUrl(eventSlug);
+  const showStarlightClause = eventSlug === "starlight-festival-2027";
 
   return (
     <>
@@ -164,7 +161,7 @@ export default function PackageSections({
             </p>
             <div className="mt-8">
               <PackageComparisonTable
-                rows={comparison}
+                groups={comparison}
                 showSignature={showSignature}
                 showFull={showFull}
               />
@@ -175,28 +172,18 @@ export default function PackageSections({
                 : "Package inclusions are confirmed in writing before any payment."}
             </p>
 
-            <div className="mt-10">
-              <h3 className="font-serif text-2xl text-text-primary">
-                What is and is not included
-              </h3>
-              <div className="mt-4 grid gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-border bg-background p-5">
-                  <h4 className="mb-3 font-serif text-lg text-text-primary">Included</h4>
-                  <ul className="space-y-2 text-sm text-text-secondary">
-                    {included.map((item) => (
-                      <li key={item}>• {item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-2xl border border-border bg-background p-5">
-                  <h4 className="mb-3 font-serif text-lg text-text-primary">Not included</h4>
-                  <ul className="space-y-2 text-sm text-text-secondary">
-                    {notIncluded.map((item) => (
-                      <li key={item}>• {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+            <div className="mt-8 rounded-2xl border border-border bg-background p-5">
+              <h3 className="font-serif text-lg text-text-primary">Not included</h3>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
+                {PACKAGE_NOT_INCLUDED.map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span aria-hidden className="text-text-secondary/50">
+                      —
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
@@ -246,18 +233,21 @@ export default function PackageSections({
             </div>
 
             <div className="mt-8 rounded-2xl border border-accent-gold/30 bg-surface/40 p-6">
-              <h3 className="font-serif text-lg text-text-primary">Festival tickets</h3>
+              <h3 className="font-serif text-lg text-text-primary">Concert tickets</h3>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-secondary">
-                {FESTIVAL_TICKETS_COPY}
+                {CONCERT_TICKETS_LINE}
+                {showStarlightClause ? ` ${STARLIGHT_TICKETS_CLAUSE}` : ""}
               </p>
-              <a
-                href={ticketsHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
-              >
-                {FESTIVAL_TICKETS_CTA} →
-              </a>
+              {officialEventUrl && (
+                <a
+                  href={officialEventUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block text-sm text-accent-gold-ink underline underline-offset-2"
+                >
+                  Official event page →
+                </a>
+              )}
             </div>
           </div>
         </section>
@@ -339,7 +329,17 @@ export default function PackageSections({
                     +
                   </span>
                 </summary>
-                <p className="pb-5 leading-relaxed text-text-secondary">{faq.answer}</p>
+                <div className="pb-5 leading-relaxed text-text-secondary">
+                  <p>{faq.answer}</p>
+                  {faq.link && (
+                    <Link
+                      href={faq.link.href}
+                      className="mt-1 inline-block text-accent-gold-ink underline underline-offset-2"
+                    >
+                      {faq.link.label}
+                    </Link>
+                  )}
+                </div>
               </details>
             ))}
           </div>
@@ -388,7 +388,7 @@ export default function PackageSections({
             </p>
           )}
           <p className="mt-4 border-t border-border pt-4 text-sm text-text-secondary">
-            Last updated: {FESTIVAL_CONTENT_UPDATED_LABEL}
+            Last updated: {lastReviewed}
           </p>
         </div>
       </section>

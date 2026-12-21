@@ -7,6 +7,7 @@ import { trackSiteEvent } from "@/lib/site-events";
 import {
   EXTRA_NIGHTS_CHOICES,
   HOTEL_CHOICES,
+  HOTEL_HELPER_TEXT,
   PACKAGE_CHOICES,
   TICKET_CHOICES,
   buildWhatsAppMessage,
@@ -212,6 +213,7 @@ export default function WhatsAppPreferences({
                     </Chip>
                   ))}
                 </div>
+                <p className="mt-2 text-xs text-white/60">{HOTEL_HELPER_TEXT}</p>
               </div>
 
               <div>

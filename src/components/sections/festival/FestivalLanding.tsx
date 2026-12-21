@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import PackageSections from "./PackageSections";
+import PlanningBlock from "./PlanningBlock";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -35,10 +36,7 @@ export type FestivalLandingProps = {
   /** Defaults to "Where to stay near the Pyramids". */
   whereToStayHeading?: string;
   howToGetThere: React.ReactNode;
-  included: string[];
-  notIncluded: string[];
   bookingSteps: string[];
-  faqs: Faq[];
   cta: {
     heading: string;
     body: string;
@@ -51,6 +49,10 @@ export type FestivalLandingProps = {
   related: { href: string; label: string }[];
   sources?: { label: string; href: string }[];
   eventJsonLd?: Record<string, unknown>;
+  /** Per-page review date, shown as "Last updated: …". Defaults to the shared label. */
+  lastReviewed?: string;
+  /** Optional show-date selector (e.g. Anyma's "19 or 26 March?"). */
+  showDateSelector?: React.ReactNode;
 };
 
 export default function FestivalLanding({
@@ -70,25 +72,19 @@ export default function FestivalLanding({
   whereToStay,
   whereToStayHeading,
   howToGetThere,
-  included,
-  notIncluded,
   bookingSteps,
-  faqs,
   cta,
   related,
   sources,
   eventJsonLd,
+  lastReviewed,
+  showDateSelector,
 }: FestivalLandingProps) {
-  // Shared package FAQs (region aware) are shown here too, so the FAQPage
-  // JSON-LD always mirrors the questions that are actually rendered.
+  // The eight shared package FAQs are the only FAQ set shown on an event page,
+  // so the FAQPage JSON-LD always mirrors exactly what is rendered.
   const linkedEvent = events.find((event) => event.slug === packagesEventSlug);
   const region = linkedEvent ? getEventRegion(linkedEvent) : "other";
-  const combinedFaqs: Faq[] = [...faqs];
-  for (const faq of packageFaqs(region)) {
-    if (!combinedFaqs.some((item) => item.question.toLowerCase() === faq.question.toLowerCase())) {
-      combinedFaqs.push(faq);
-    }
-  }
+  const pageFaqs: Faq[] = packageFaqs(region);
 
   const jsonLd = [
     ...(eventJsonLd ? [eventJsonLd] : []),
@@ -97,7 +93,7 @@ export default function FestivalLanding({
       { name: "Festival Travel", path: "/festival-travel-egypt" },
       { name: h1, path },
     ]),
-    faqJsonLd(combinedFaqs),
+    faqJsonLd(pageFaqs),
     organizationJsonLd(),
   ];
 
@@ -166,7 +162,11 @@ export default function FestivalLanding({
             </dl>
           </div>
 
+          {showDateSelector}
+
           {extraSections}
+
+          <PlanningBlock />
         </div>
       </section>
 
@@ -180,14 +180,13 @@ export default function FestivalLanding({
         emptyNotice={packagesEmptyNotice}
         whereToStay={whereToStay}
         whereToStayHeading={whereToStayHeading}
-        included={included}
-        notIncluded={notIncluded}
         howToGetThere={howToGetThere}
         bookingSteps={bookingSteps}
-        faqs={combinedFaqs}
+        faqs={pageFaqs}
         cta={cta}
         related={related}
         sources={sources}
+        lastReviewed={lastReviewed}
       />
 
       <JsonLd data={jsonLd} />

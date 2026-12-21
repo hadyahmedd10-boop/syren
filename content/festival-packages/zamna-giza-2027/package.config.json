@@ -1,0 +1,18 @@
+{
+  "eventSlug": "zamna-giza-10th-anniversary",
+  "verifiedShowDates": ["2027-05-21"],
+  "stayWindow": {
+    "checkIn": "2027-05-20",
+    "checkOut": "2027-05-26",
+    "nights": 6
+  },
+  "nights": 6,
+  "tiersEnabled": ["essentials", "signature", "full"],
+  "officialLinks": [
+    {
+      "label": "Zamna official site",
+      "url": "https://www.zamnafestival.com/index.php/events/zamna-giza-2027"
+    }
+  ],
+  "region": "giza"
+}

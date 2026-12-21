@@ -59,6 +59,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: r.priority,
   }));
 
+  // Derived "Events by the Pyramids" hub, pinned to the festival content
+  // review date so its lastmod is deterministic.
+  const pyramidsEventsEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/pyramids-events`,
+      lastModified: "2026-12-17",
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+  ];
+
   const eventEntries: MetadataRoute.Sitemap = events.map((e) => ({
     url: `${base}/events/${e.slug}`,
     lastModified: now,
@@ -99,6 +110,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticEntries,
+    ...pyramidsEventsEntries,
     ...eventEntries,
     ...experienceEntries,
     ...excursionEntries,

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "day-01-arrival",
+    "order": 1,
+    "type": "arrival",
+    "title": "Touchdown in Egypt",
+    "summary": "We meet you at the airport when you land and take you by private transfer straight to your hotel so you can rest before the show.",
+    "details": [
+      "Airport meet and greet with a private transfer to your hotel",
+      "Cairo, the city that never sleeps, is right outside your door — ask us for ideas",
+      "Optional city exploration is not included"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "day-01-arrival.jpg",
+    "imageAlt": "Private airport transfer arriving at a Cairo hotel at dusk"
+  },
+  {
+    "id": "show-night-01",
+    "order": 2,
+    "type": "show",
+    "title": "Show night: Zamna at the Pyramids",
+    "summary": "The night you came for. A private transfer takes you to the Great Pyramids of Giza and brings you back to your hotel afterwards.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "show-night-01.jpg",
+    "imageAlt": "Crowd and lighting beneath the Great Pyramids of Giza at night"
+  },
+  {
+    "id": "rest-day",
+    "order": 3,
+    "type": "rest",
+    "title": "Rest and recover",
+    "summary": "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",
+    "details": ["Recover at your own pace", "Optional experiences are available on request and not included"],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "rest-day.jpg",
+    "imageAlt": "Quiet morning at the hotel after the show"
+  },
+  {
+    "id": "free-day-02",
+    "order": 4,
+    "type": "free",
+    "title": "A day at your own pace",
+    "summary": "A free day to explore Cairo your way. Ask us to arrange anything from a museum visit to a Nile dinner cruise.",
+    "details": [
+      "The Grand Egyptian Museum and Old Cairo are a short drive away",
+      "Optional experiences are available on request and not included"
+    ],
+    "badges": ["Optional"],
+    "optional": true,
+    "included": false,
+    "image": "free-day-02.jpg",
+    "imageAlt": "Cairo street scene in the late afternoon"
+  },
+  {
+    "id": "free-day-03",
+    "order": 5,
+    "type": "free",
+    "title": "Old Cairo and the Nile",
+    "summary": "Another day at your own pace, with the old city and the river close by.",
+    "details": [
+      "Khan el-Khalili, historic mosques and Coptic Cairo are within easy reach",
+      "Optional experiences are available on request and not included"
+    ],
+    "badges": ["Optional"],
+    "optional": true,
+    "included": false,
+    "image": "free-day-03.jpg",
+    "imageAlt": "Nile river at sunset with feluccas and the city skyline"
+  },
+  {
+    "id": "rest-day-04",
+    "order": 6,
+    "type": "rest",
+    "title": "Your last full day",
+    "summary": "Take the final day at your own pace before you fly home.",
+    "details": ["Recover by the pool or add an optional experience", "Optional experiences are available on request and not included"],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "rest-day-04.jpg",
+    "imageAlt": "Relaxed last day at the hotel before departure"
+  },
+  {
+    "id": "departure",
+    "order": 7,
+    "type": "departure",
+    "title": "Departure",
+    "summary": "Breakfast, check-out, then a private transfer to the airport for your flight home.",
+    "details": ["Extending your stay is available. Ask us for a quote."],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "departure.jpg",
+    "imageAlt": "Private transfer to the airport at the end of the trip"
+  }
+]

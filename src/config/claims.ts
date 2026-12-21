@@ -26,6 +26,18 @@ export function getServiceClaims(): TrustClaim[] {
   return items;
 }
 
+/**
+ * The one shared line about concert tickets. Used identically on package cards,
+ * the comparison table, the add-on note and the FAQ, so the wording never drifts.
+ */
+export const CONCERT_TICKETS_LINE = "We can add your concert tickets to your package.";
+
+/**
+ * Starlight only: one extra short clause shown alongside the shared line.
+ * (Ticket sales for Starlight 2027 are not open yet.)
+ */
+export const STARLIGHT_TICKETS_CLAUSE = "Ticket sales open soon on the official site.";
+
 /** The four service pillars that are always true of how Syren works. */
 export const SERVICE_PILLARS: TrustClaim[] = [
   { label: "Local-led tours" },

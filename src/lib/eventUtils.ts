@@ -52,3 +52,27 @@ export function getUpcomingEventsByCategory(
     (e) => isEventUpcoming(e) && e.category === category
   );
 }
+
+/**
+ * Place text that marks an event as held at the Pyramids of Giza. Kept here so
+ * the derived "Events by the Pyramids" category has a single definition.
+ */
+const PYRAMIDS_PLACE_KEYWORDS = ["giza", "pyramid"] as const;
+
+/**
+ * Derived "Events by the Pyramids" category. An event qualifies when its city
+ * OR its location/venue mentions "Giza" or "Pyramid" (case-insensitive), so new
+ * Giza events appear automatically without maintaining a separate list. An event
+ * that qualifies still keeps its own category or categories.
+ */
+export function isPyramidsEvent(event: Event): boolean {
+  const place = `${event.city ?? ""} ${event.location ?? ""}`.toLowerCase();
+  return PYRAMIDS_PLACE_KEYWORDS.some((keyword) => place.includes(keyword));
+}
+
+/** Upcoming events held at (or beside) the Pyramids of Giza, earliest first. */
+export function getUpcomingPyramidsEvents(events: Event[]): Event[] {
+  return events
+    .filter((event) => isEventUpcoming(event) && isPyramidsEvent(event))
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BookingTrigger from "@/components/ui/BookingTrigger";
+import PackageCta from "@/components/sections/festival/PackageCta";
 import { HERO_IMAGES } from "@/lib/images";
 import HeroShell from "@/components/ui/HeroShell";
 
@@ -40,11 +41,11 @@ export default function SandboxFestivalEgypt() {
           <Link href="/events/sandbox-festival" className="syren-btn">
             View Sandbox Event
           </Link>
-          <BookingTrigger
-            title="Sandbox Festival Egypt 2026"
-            slug="sandbox-festival"
-            buttonLabel="Book Travel Package"
-            variant="secondary"
+          <PackageCta
+            eventSlug="sandbox-festival"
+            eventTitle="Sandbox Festival Egypt 2026"
+            source="sandbox_guide"
+            className="syren-btn-secondary"
           />
         </div>
       </HeroShell>

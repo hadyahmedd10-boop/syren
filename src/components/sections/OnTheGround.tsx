@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionHeader from "@/components/layout/SectionHeader";
 import { vehicles } from "@/data/vehicles";
+import { CONCERT_TICKETS_LINE } from "@/config/claims";
 
 /** Representative trio of existing fleet thumbnails. */
 const transferThumbs = ["economy", "suv", "minibus"]
@@ -27,7 +28,7 @@ const tiles = [
   },
   {
     title: "Festival tickets",
-    copy: "Arranged on request — priced separately by tier and availability when you book.",
+    copy: CONCERT_TICKETS_LINE,
     href: "/festival-travel-egypt",
   },
 ] as const;
