@@ -158,7 +158,7 @@ export default function MusicFestivalsPyramidsGizaPage() {
                   <h3 className="font-serif text-lg text-text-primary">
                     Zamna Giza — 10th Anniversary
                   </h3>
-                  <span className="text-sm text-accent-gold-ink">21–24 May 2027</span>
+                  <span className="text-sm text-accent-gold-ink">21–23 May 2027</span>
                 </div>
                 <Link
                   href="/zamna-egypt-travel"

@@ -82,10 +82,10 @@ export const PACKAGE_OVERRIDES: Record<string, EventPackageOverride> = {
     },
   },
 
-  // Zamna Giza, 10th Anniversary World Tour — owner-confirmed four-night run,
-  // 21–24 May 2027, at the Great Pyramids of Giza. Package window: arrival
-  // 20 May, departure 26 May (six nights), so guests cover the full run plus a
-  // day to recover or explore.
+  // Zamna Giza, 10th Anniversary World Tour — owner-confirmed three-night run,
+  // 21–23 May 2027, at the Great Pyramids of Giza. Package window: arrival
+  // 20 May, departure 26 May (six nights), so guests cover the full run plus
+  // time to recover or explore.
   "zamna-giza-10th-anniversary": {
     essentials: {
       stayWindows: [

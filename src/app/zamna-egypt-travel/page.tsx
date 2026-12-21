@@ -8,7 +8,7 @@ import { events } from "@/data/events";
 const PATH = "/zamna-egypt-travel";
 const TITLE = "Zamna Giza 2027 Packages: Hotel and Transfers | Syren";
 const DESCRIPTION =
-  "Zamna at the Pyramids of Giza on 21 May 2027. Packages with a hotel with breakfast and private airport and concert transfers. Request a quote.";
+  "Zamna at the Pyramids of Giza, 21–23 May 2027. Packages with a hotel with breakfast and private airport and concert transfers. Request a quote.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -38,7 +38,7 @@ export default function ZamnaEgyptTravelPage() {
       heroImage={getFestivalImage("zamna-giza-10th-anniversary")}
       heroEyebrow="Festival Travel"
       h1="Zamna Egypt Travel"
-      heroSubtitle="Zamna returns to the Pyramids of Giza — 21 May 2027"
+      heroSubtitle="Zamna returns to the Pyramids of Giza — 21–23 May 2027"
       heroActions={
         <>
           <Link href="#packages" className="syren-btn">
@@ -51,25 +51,25 @@ export default function ZamnaEgyptTravelPage() {
           )}
         </>
       }
-      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza on 21 May 2027. Syren arranges hotels, private transfers and concierge support around the confirmed show date, with optional Cairo and Giza days around it."
+      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza on 21–23 May 2027. Syren arranges hotels, private transfers and concierge support around the confirmed show dates, with optional Cairo and Giza days around it."
       keyFacts={[
-        { label: "Show date", value: "21 May 2027, Pyramids of Giza (verified)" },
+        { label: "Show dates", value: "21–23 May 2027, Pyramids of Giza (verified)" },
         { label: "Suggested stay", value: "20–26 May 2027 — six nights" },
         { label: "Edition", value: "Zamna 10th Anniversary World Tour" },
         { label: "Packages", value: "Essentials, Signature — price on request" },
       ]}
       packagesEventSlug="zamna-giza-10th-anniversary"
       packagesHeading="Zamna travel packages"
-      packagesIntro="Zamna returns to the Pyramids of Giza on 21 May 2027. Our packages run six nights, arriving 20 May and departing 26 May. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
+      packagesIntro="Zamna returns to the Pyramids of Giza on 21–23 May 2027. Our packages run six nights, arriving 20 May and departing 26 May. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
       extraSections={
         <div className="space-y-6">
           <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
             <h2 className="font-serif text-2xl text-text-primary">
-              Zamna Giza: 21 May 2027
+              Zamna Giza: 21–23 May 2027
             </h2>
             <p className="mt-3 leading-relaxed text-text-secondary">
               Zamna&apos;s 10th Anniversary World Tour returns to the Pyramids of Giza. The confirmed
-              show date is 21 May 2027. We arrange hotels and private transfers around it, and can add
+              show dates are 21–23 May 2027. We arrange hotels and private transfers around them, and can add
               the Pyramids, the Grand Egyptian Museum and Old Cairo alongside.
             </p>
             <Link href="#packages" className="syren-btn mt-5">
@@ -80,7 +80,7 @@ export default function ZamnaEgyptTravelPage() {
           <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
             <h2 className="font-serif text-2xl text-text-primary">Optional Cairo and Giza days</h2>
             <p className="mt-3 leading-relaxed text-text-secondary">
-              Only the 21 May 2027 show night is confirmed. Many guests keep 22–24 May 2027 free for
+              The show nights are 21–23 May 2027. Many guests keep 24–25 May 2027 free for
               Cairo and Giza, and we arrange those days as optional additions rather than show nights:
               the Grand Egyptian Museum, the Pyramids of Giza and the Sphinx, Saqqara, Old Cairo and a
               Khan el-Khalili evening, all as optional add-ons to your stay.
@@ -161,12 +161,12 @@ export default function ZamnaEgyptTravelPage() {
       ]}
       cta={{
         heading: "Let's plan your Zamna Egypt trip",
-        body: "Zamna returns to the Pyramids of Giza on 21 May 2027. Tell us your dates and group size and we will send confirmed inclusions and a written quote.",
+        body: "Zamna returns to the Pyramids of Giza on 21–23 May 2027. Tell us your dates and group size and we will send confirmed inclusions and a written quote.",
         buttonLabel: "Start planning my trip",
         bookingTitle: "Zamna Egypt",
         bookingSlug: "zamna-giza-10th-anniversary",
         whatsappMessage:
-          "Hi Syren — I'd like to plan a trip to Zamna at the Pyramids of Giza, 21 May 2027.",
+          "Hi Syren — I'd like to plan a trip to Zamna at the Pyramids of Giza, 21–23 May 2027.",
       }}
       related={[
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
@@ -183,9 +183,9 @@ export default function ZamnaEgyptTravelPage() {
       eventJsonLd={eventJsonLd({
         name: "ZAMNA Giza — 10th Anniversary World Tour",
         description:
-          "Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza on 21 May 2027.",
+          "Zamna's 10th Anniversary World Tour returns to the Pyramids of Giza on 21–23 May 2027.",
         startDate: "2027-05-21",
-        endDate: "2027-05-21",
+        endDate: "2027-05-23",
         path: PATH,
         image: getFestivalImageUrl("zamna-giza-10th-anniversary"),
         venueName: GIZA_VENUE.name,

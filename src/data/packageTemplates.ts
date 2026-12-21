@@ -646,7 +646,7 @@ export function deriveEventEndIso(event: Event): string | null {
 
 /**
  * Number of show nights for an event. Derived from `displayDate` when it is an
- * unambiguous range (e.g. "May 21–24, 2027" → 4, "November 5–6, 2027" → 2).
+ * unambiguous range (e.g. "May 18–20, 2027" → 3, "November 5–6, 2027" → 2).
  * Falls back to 1 for a single date or a multi-night listing such as
  * "March 19 & 26, 2027", where guests choose one night.
  */

@@ -21,7 +21,7 @@
     "order": 2,
     "type": "show",
     "title": "Show night: Zamna at the Pyramids",
-    "summary": "The night you came for. A private transfer takes you to the Great Pyramids of Giza and brings you back to your hotel afterwards.",
+    "summary": "The first of three nights at the Great Pyramids of Giza. A private transfer takes you to the venue and brings you back to your hotel afterwards.",
     "details": [
       "Private concert transfer, hotel to venue and back",
       "We can add your concert tickets to your package",
@@ -34,21 +34,42 @@
     "imageAlt": "Crowd and lighting beneath the Great Pyramids of Giza at night"
   },
   {
-    "id": "rest-day",
+    "id": "show-night-02",
     "order": 3,
-    "type": "rest",
-    "title": "Rest and recover",
-    "summary": "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",
-    "details": ["Recover at your own pace", "Optional experiences are available on request and not included"],
+    "type": "show",
+    "title": "Show night: Zamna at the Pyramids",
+    "summary": "The second night at the Great Pyramids of Giza, with a private transfer to the venue and back to your hotel afterwards.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
     "badges": ["Included"],
     "optional": false,
     "included": true,
-    "image": "rest-day.jpg",
-    "imageAlt": "Quiet morning at the hotel after the show"
+    "image": "show-night-02.jpg",
+    "imageAlt": "Festival crowd beneath the Pyramids of Giza at night"
   },
   {
-    "id": "free-day-02",
+    "id": "show-night-03",
     "order": 4,
+    "type": "show",
+    "title": "Show night: Zamna at the Pyramids",
+    "summary": "The final night at the Great Pyramids of Giza. A private transfer takes you to the venue and brings you back to your hotel afterwards.",
+    "details": [
+      "Private concert transfer, hotel to venue and back",
+      "We can add your concert tickets to your package",
+      "Follow the organiser's entry guidance and instructions on the night"
+    ],
+    "badges": ["Included"],
+    "optional": false,
+    "included": true,
+    "image": "show-night-03.jpg",
+    "imageAlt": "Lights over the Great Pyramids of Giza on the final show night"
+  },
+  {
+    "id": "free-day-05",
+    "order": 5,
     "type": "free",
     "title": "A day at your own pace",
     "summary": "A free day to explore Cairo your way. Ask us to arrange anything from a museum visit to a Nile dinner cruise.",
@@ -59,27 +80,11 @@
     "badges": ["Optional"],
     "optional": true,
     "included": false,
-    "image": "free-day-02.jpg",
+    "image": "free-day-05.jpg",
     "imageAlt": "Cairo street scene in the late afternoon"
   },
   {
-    "id": "free-day-03",
-    "order": 5,
-    "type": "free",
-    "title": "Old Cairo and the Nile",
-    "summary": "Another day at your own pace, with the old city and the river close by.",
-    "details": [
-      "Khan el-Khalili, historic mosques and Coptic Cairo are within easy reach",
-      "Optional experiences are available on request and not included"
-    ],
-    "badges": ["Optional"],
-    "optional": true,
-    "included": false,
-    "image": "free-day-03.jpg",
-    "imageAlt": "Nile river at sunset with feluccas and the city skyline"
-  },
-  {
-    "id": "rest-day-04",
+    "id": "rest-day-06",
     "order": 6,
     "type": "rest",
     "title": "Your last full day",
@@ -88,7 +93,7 @@
     "badges": ["Included"],
     "optional": false,
     "included": true,
-    "image": "rest-day-04.jpg",
+    "image": "rest-day-06.jpg",
     "imageAlt": "Relaxed last day at the hotel before departure"
   },
   {

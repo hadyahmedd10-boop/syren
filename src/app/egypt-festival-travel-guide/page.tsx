@@ -54,7 +54,7 @@ const confirmedEvents = [
   },
   {
     name: "Zamna Giza — 10th Anniversary",
-    dates: "21–24 May 2027",
+    dates: "21–23 May 2027",
     venue: "Great Pyramids of Giza",
     href: "/zamna-egypt-travel",
   },

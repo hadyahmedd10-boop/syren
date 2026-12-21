@@ -13,6 +13,7 @@ import FestivalPackagesSection from "@/components/sections/festival/FestivalPack
 import PackageCta from "@/components/sections/festival/PackageCta";
 import JsonLd from "@/components/seo/JsonLd";
 import { getEventRegion, getLandingPathForEventSlug, packageFaqs } from "@/data/festivalPackages";
+import { deriveEventEndIso } from "@/data/packageTemplates";
 import { faqJsonLd } from "@/lib/festivalSeo";
 import { safeTicketUrl } from "@/lib/festivalMeta";
 import { isEventUpcoming } from "@/lib/eventUtils";
@@ -128,41 +129,6 @@ export default async function EventDetailPage({ params }: Props) {
     return date;
   }
 
-  function parseEndDate(date: string) {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
-    const dows = /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+/i;
-    const cleaned = date.replace(dows, "").trim();
-    const monthMap: Record<string, string> = {
-      january: "01",
-      february: "02",
-      march: "03",
-      april: "04",
-      may: "05",
-      june: "06",
-      july: "07",
-      august: "08",
-      september: "09",
-      october: "10",
-      november: "11",
-      december: "12",
-    };
-    const mdyRange = cleaned.match(/^([A-Za-z]+)\s+(\d{1,2})(?:-(\d{1,2}))?,\s*(\d{4})$/);
-    if (mdyRange) {
-      const month = monthMap[mdyRange[1].toLowerCase()];
-      const dayEnd = String(mdyRange[3] || mdyRange[2]).padStart(2, "0");
-      const year = mdyRange[4];
-      return `${year}-${month}-${dayEnd}`;
-    }
-    const dowMdy = cleaned.match(/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
-    if (dowMdy) {
-      const day = String(dowMdy[1]).padStart(2, "0");
-      const month = monthMap[dowMdy[2].toLowerCase()];
-      const year = dowMdy[3];
-      return `${year}-${month}-${day}`;
-    }
-    return date;
-  }
-
   const heroSrc =
     typeof event.heroImage === "string"
       ? event.heroImage
@@ -174,8 +140,8 @@ export default async function EventDetailPage({ params }: Props) {
   const pkgFaqs = packageFaqs(getEventRegion(event));
   const isIso = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
   const startDateIso = parseStartDate(event.date);
-  const endDateParsed = parseEndDate(event.date);
-  const endDateIso = isIso(endDateParsed) ? endDateParsed : startDateIso;
+  const derivedEndIso = deriveEventEndIso(event);
+  const endDateIso = isIso(derivedEndIso ?? "") ? derivedEndIso! : startDateIso;
   const hasLineup = Array.isArray(event.lineup) && event.lineup.length > 0;
   const isTBA =
     hasLineup &&
