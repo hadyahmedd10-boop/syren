@@ -32,6 +32,24 @@ export const EXTRA_NIGHTS_CHOICES = [
   { value: "please quote", label: "Please quote" },
 ] as const;
 
+/**
+ * Airport transfer choice. Syren does not sell flights; the group transfer
+ * requires arrival by 12:00 and a private airport transfer is available at an
+ * extra charge. The guest's choice is captured on the enquiry and carried into
+ * the WhatsApp message.
+ */
+export const TRANSFER_CHOICES = [
+  { value: "group", label: "Group transfer", helper: "Arrival by 12:00" },
+  { value: "private", label: "Private airport transfer", helper: "At an extra charge" },
+] as const;
+
+export const TRANSFER_HELPER_TEXT =
+  "We don't sell flights. Choose the transfer that suits your arrival, and we confirm the details in writing.";
+
+export function transferLabel(value: string): string {
+  return TRANSFER_CHOICES.find((c) => c.value === value)?.label ?? "";
+}
+
 export type PackageChoice = (typeof PACKAGE_CHOICES)[number]["value"];
 
 export type WhatsAppPreferencesData = {
@@ -45,6 +63,8 @@ export type WhatsAppPreferencesData = {
   hotel?: string;
   tickets?: string;
   extraNights?: string;
+  /** Airport transfer choice: "Group transfer" or "Private airport transfer". */
+  transfer?: string;
   /** Selected optional add-on labels. */
   addOns?: string[];
   notes?: string;
@@ -76,6 +96,7 @@ export function buildWhatsAppMessage(d: WhatsAppPreferencesData): string {
   ];
   if (d.addOns && d.addOns.length > 0) lines.push(`Add-ons: ${d.addOns.join(", ")}`);
   lines.push(`Extra nights: ${d.extraNights?.trim() || "none"}`);
+  if (d.transfer?.trim()) lines.push(`Transfer: ${d.transfer.trim()}`);
   lines.push(`Notes: ${d.notes?.trim() || "—"}`);
   if (d.name?.trim()) lines.push(`Name: ${d.name.trim()}`);
   let message = lines.join("\n");

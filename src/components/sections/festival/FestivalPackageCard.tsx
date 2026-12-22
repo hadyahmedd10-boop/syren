@@ -13,7 +13,7 @@ import {
   getLandingPathForPackage,
 } from "@/data/festivalPackages";
 import { CONCERT_TICKETS_LINE } from "@/config/claims";
-import { getFestivalImage } from "@/lib/festivalMeta";
+import { getFestivalTierImage } from "@/lib/festivalMeta";
 import { waLink } from "@/config/whatsapp";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 import {
@@ -47,7 +47,7 @@ type Props = {
 };
 
 export default function FestivalPackageCard({ pkg, page, className = "" }: Props) {
-  const image = getFestivalImage(pkg.eventSlug);
+  const image = getFestivalTierImage(pkg.eventSlug, pkg.tier);
   const landingPath = getLandingPathForPackage(pkg);
   const priceLabel = formatPackagePrice(pkg);
   const isEnquire = pkg.status === "enquire" || pkg.status === "sold-out";
@@ -73,21 +73,29 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
       <article
         className={`syren-card syren-card-hover flex h-full flex-col overflow-hidden ${className}`}
       >
-        <div className="relative w-full overflow-hidden rounded-t-lg aspect-[16/9]">
-          <Image
-            src={image}
-            alt={`${pkg.name} — festival travel package`}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
-          <div className="absolute left-3 top-3 z-10">
+        {image ? (
+          <div className="relative w-full overflow-hidden rounded-t-lg aspect-[16/9]">
+            <Image
+              src={image}
+              alt={`${pkg.name} — festival travel package`}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
+            <div className="absolute left-3 top-3 z-10">
+              <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
+                {tierLabel}
+              </span>
+            </div>
+          </div>
+        ) : (
+          <div className="flex items-center border-b border-accent-gold/20 bg-black/30 px-5 py-3">
             <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
               {tierLabel}
             </span>
           </div>
-        </div>
+        )}
 
         <div className="flex flex-1 flex-col p-5 text-left">
           <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>
@@ -167,21 +175,29 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
     <article
       className={`syren-card syren-card-hover flex h-full flex-col overflow-hidden ${className}`}
     >
-      <div className="relative w-full overflow-hidden rounded-t-lg aspect-[16/9]">
-        <Image
-          src={image}
-          alt={`${pkg.name} — festival travel package`}
-          fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
-        <div className="absolute left-3 top-3 z-10">
+      {image ? (
+        <div className="relative w-full overflow-hidden rounded-t-lg aspect-[16/9]">
+          <Image
+            src={image}
+            alt={`${pkg.name} — festival travel package`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/60" />
+          <div className="absolute left-3 top-3 z-10">
+            <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
+              {tierLabel}
+            </span>
+          </div>
+        </div>
+      ) : (
+        <div className="flex items-center border-b border-accent-gold/20 bg-black/30 px-5 py-3">
           <span className="bg-accent-gold text-black text-[10px] font-bold uppercase tracking-[0.15em] px-2 py-1 rounded">
             {tierLabel}
           </span>
         </div>
-      </div>
+      )}
 
       <div className="flex flex-1 flex-col p-5 text-left">
         <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>

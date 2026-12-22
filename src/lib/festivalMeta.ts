@@ -30,6 +30,21 @@ export function getFestivalImageUrl(eventSlug: string): string {
   return typeof img === "string" ? img : img.src;
 }
 
+/**
+ * Optional DISTINCT image per package tier.
+ *
+ * Every tier of one event currently shares a single event photo, which reads as
+ * a duplicate on the package grid. Rather than reuse the same photo three times
+ * (and never substitute stock or AI imagery), a tier image is rendered only when
+ * the owner supplies a real, tier-specific photo here. Until then the image slot
+ * on the package card is hidden. See docs/HANDOVER.md → photography.
+ */
+const FESTIVAL_TIER_IMAGE_BY_EVENT_SLUG: Record<string, Partial<Record<string, string>>> = {};
+
+export function getFestivalTierImage(eventSlug: string, tier: string): string | null {
+  return FESTIVAL_TIER_IMAGE_BY_EVENT_SLUG[eventSlug]?.[tier] ?? null;
+}
+
 /** Image for a generated festival page — the event's own hero, with a fallback. */
 export function getEventImage(event: Event): StaticImageData | string {
   return event.heroImage ?? EVENT_IMAGES[event.slug] ?? FALLBACK;

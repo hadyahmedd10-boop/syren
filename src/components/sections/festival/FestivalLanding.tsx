@@ -5,6 +5,8 @@ import JsonLd from "@/components/seo/JsonLd";
 import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import PackageSections from "./PackageSections";
 import PlanningBlock from "./PlanningBlock";
+import PathChooser from "@/components/sections/events/PathChooser";
+import StickyActionBar from "@/components/sections/events/StickyActionBar";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -170,6 +172,8 @@ export default function FestivalLanding({
         </div>
       </section>
 
+      <PathChooser eventTitle={h1} privateHref="#packages" page={path} />
+
       {/* The shared package body: packages, itinerary, comparison, add-ons,
           customise CTA, getting there, booking, FAQ, related, sources. */}
       <PackageSections
@@ -189,6 +193,8 @@ export default function FestivalLanding({
         lastReviewed={lastReviewed}
       />
 
+      <div className="h-20 md:hidden" aria-hidden />
+      <StickyActionBar bookHref="#packages" eventTitle={h1} page={path} />
       <JsonLd data={jsonLd} />
     </main>
   );

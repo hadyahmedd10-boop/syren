@@ -24,7 +24,10 @@ import {
   HOTEL_HELPER_TEXT,
   PACKAGE_CHOICES,
   TICKET_CHOICES,
+  TRANSFER_CHOICES,
+  TRANSFER_HELPER_TEXT,
   buildWhatsAppMessage,
+  transferLabel,
 } from "@/lib/enquiry";
 import {
   ADDON_LABELS,
@@ -134,6 +137,7 @@ export default function EnquirySheetInner({
   const [hotel, setHotel] = useState("");
   const [tickets, setTickets] = useState("");
   const [extraNights, setExtraNights] = useState("");
+  const [transfer, setTransfer] = useState("");
   const [addOns, setAddOns] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
 
@@ -158,6 +162,12 @@ export default function EnquirySheetInner({
     if (open && presetShowDate) setShowDate(presetShowDate);
   }, [open, presetShowDate]);
 
+  // Pre-select the private transfer when a CTA asked for it.
+  const presetTransfer = options?.withTransfer;
+  useEffect(() => {
+    if (open && presetTransfer) setTransfer("private");
+  }, [open, presetTransfer]);
+
   /* ---- derived validation ---- */
   const nameError =
     touched.name && name.trim().length < 2 ? "Please tell us your name." : "";
@@ -178,7 +188,6 @@ export default function EnquirySheetInner({
 
   const composedNotes = useMemo(() => {
     const extra: string[] = [];
-    if (options?.withTransfer) extra.push("Add a private airport transfer");
     if (isFull) {
       if (destinations.trim()) extra.push(`Destinations: ${destinations.trim()}`);
       if (tripLength.trim()) extra.push(`Trip length: ${tripLength.trim()}`);
@@ -187,7 +196,7 @@ export default function EnquirySheetInner({
     }
     const base = notes.trim();
     return [...extra, base].filter(Boolean).join(". ");
-  }, [options?.withTransfer, isFull, destinations, tripLength, budget, interests, notes]);
+  }, [isFull, destinations, tripLength, budget, interests, notes]);
 
   const whatsappMessage = useMemo(
     () =>
@@ -199,6 +208,7 @@ export default function EnquirySheetInner({
         hotel,
         tickets,
         extraNights,
+        transfer: transfer ? transferLabel(transfer) : undefined,
         addOns: addOnLabels,
         notes: composedNotes,
         name,
@@ -211,6 +221,7 @@ export default function EnquirySheetInner({
       hotel,
       tickets,
       extraNights,
+      transfer,
       addOnLabels,
       composedNotes,
       name,
@@ -300,6 +311,7 @@ export default function EnquirySheetInner({
         if (typeof d.hotel === "string") setHotel(d.hotel);
         if (typeof d.tickets === "string") setTickets(d.tickets);
         if (typeof d.extraNights === "string") setExtraNights(d.extraNights);
+        if (typeof d.transfer === "string") setTransfer(d.transfer);
         if (Array.isArray(d.addOns)) setAddOns(d.addOns as string[]);
         if (typeof d.notes === "string") setNotes(d.notes);
         if (typeof d.destinations === "string") setDestinations(d.destinations);
@@ -334,6 +346,7 @@ export default function EnquirySheetInner({
           hotel,
           tickets,
           extraNights,
+          transfer,
           addOns,
           notes,
           destinations,
@@ -357,6 +370,7 @@ export default function EnquirySheetInner({
     hotel,
     tickets,
     extraNights,
+    transfer,
     addOns,
     notes,
     destinations,
@@ -456,6 +470,7 @@ export default function EnquirySheetInner({
       hotel_level: hotel || undefined,
       tickets: tickets || undefined,
       extra_nights: extraNights || undefined,
+      transfer: transferLabel(transfer) || undefined,
       add_ons: addOnLabels.length ? addOnLabels : undefined,
       notes: composedNotes || undefined,
     },
@@ -844,6 +859,28 @@ export default function EnquirySheetInner({
                         +
                       </button>
                     </div>
+                  </div>
+
+                  <div>
+                    <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-white/60">
+                      Airport transfer
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {TRANSFER_CHOICES.map((c) => (
+                        <Chip
+                          key={c.value}
+                          active={transfer === c.value}
+                          onClick={() => setTransfer((cur) => (cur === c.value ? "" : c.value))}
+                        >
+                          {c.label}
+                        </Chip>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-xs text-white/60">
+                      {transfer
+                        ? TRANSFER_CHOICES.find((c) => c.value === transfer)?.helper
+                        : TRANSFER_HELPER_TEXT}
+                    </p>
                   </div>
                 </div>
               )}
