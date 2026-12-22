@@ -1,6 +1,6 @@
 "use client";
 
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import { trackWaitlistOpen, trackWaitlistSubmit, trackWhatsappClick } from "@/lib/track";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 import type { PackageTier } from "@/data/festivalPackages";

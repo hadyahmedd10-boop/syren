@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { waLink } from "@/config/whatsapp";
 
-const WA_LINK =
-  "https://wa.me/201016015723?text=Hi%20Syren%2C%20I%27m%20interested%20in%20the%20Exit%20Festival%20Egypt%20package%20(Oct%206-15%2C%202026)";
+const WA_LINK = waLink(
+  "Hi Syren, I'm interested in the Exit Festival Egypt package (Oct 6-15, 2026)"
+);
 
 function WhatsAppIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (

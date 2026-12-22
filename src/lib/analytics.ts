@@ -18,11 +18,13 @@
  */
 
 import { analyticsAllowed } from "@/lib/consent";
+import { siteConfig } from "@/data/site";
 
 type EventPayload = Record<string, string | number | boolean | null | undefined>;
 
-const GA_MEASUREMENT_ID = "G-119ZX0583F";
-const CLARITY_PROJECT_ID = "vt8xkvfec3";
+// IDs live in siteConfig (env-overridable) so they exist in exactly one place.
+const GA_MEASUREMENT_ID = siteConfig.analytics.gaMeasurementId;
+const CLARITY_PROJECT_ID = siteConfig.analytics.clarityProjectId;
 
 declare global {
   interface Window {

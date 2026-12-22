@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getLandingPathForEventSlug } from "@/data/festivalPackages";
 import { track } from "@/lib/analytics";
 import { trackWhatsappClick } from "@/lib/track";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 
 type Props = {
   eventSlug: string;

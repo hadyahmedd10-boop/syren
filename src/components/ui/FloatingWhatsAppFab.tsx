@@ -1,10 +1,10 @@
 "use client";
 import { MessageCircle } from "lucide-react";
 import { useConsent } from "@/providers/ConsentProvider";
+import { waLink } from "@/config/whatsapp";
 
-const WHATSAPP_NUMBER = "201016015723";
 const PREFILL = "Hi Syren, I'm interested in planning a trip to Egypt";
-const HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(PREFILL)}`;
+const HREF = waLink(PREFILL);
 const GOLD = "#C9A84C";
 
 export default function FloatingWhatsAppFab() {

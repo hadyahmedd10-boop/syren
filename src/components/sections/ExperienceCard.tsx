@@ -3,7 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import useWishlist from "@/hooks/useWishlist";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import { useState } from "react";
 const BLUR_DATA_URL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 

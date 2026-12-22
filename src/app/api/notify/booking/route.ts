@@ -5,6 +5,7 @@ import { sendTransactionalEmail, sendTransactionalEmailTo, getReplyToAddress } f
 import { generateSyrenEmail } from "@/lib/email/syren-template";
 import { escapeHtml } from "@/lib/email/html";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { WHATSAPP_NUMBER } from "@/config/whatsapp";
 
 const bookingSchema = z.object({
   experienceTitle: z.string().min(2),
@@ -191,7 +192,7 @@ export async function POST(req: Request) {
         data.totalPrice !== undefined && data.totalPrice !== null
           ? `${data.totalPrice.toLocaleString()} ${currency}`
           : "—";
-      const whatsappNumber = process.env.WHATSAPP_NUMBER || "201016015723";
+      const whatsappNumber = process.env.WHATSAPP_NUMBER || WHATSAPP_NUMBER;
       const whatsappLink = `https://wa.me/${whatsappNumber}`;
       const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://syrentravel.com";
 

@@ -1,6 +1,7 @@
 import { StaticImageData } from "next/image";
 import { EVENT_IMAGES } from "@/lib/images";
 import type { PackageRegion } from "./packageTemplates";
+import type { BookingStatus, TravelOption } from "@/schemas/common";
 
 export type EventCategory =
   | "Popular Events in Egypt"
@@ -59,6 +60,19 @@ export interface Event {
   verifiedShowNights?: number;
   /** True when the show date(s) are confirmed against an official source. */
   datesVerified?: boolean;
+  /**
+   * Optional venue name. Set only when the owner has confirmed it; otherwise
+   * hidden. Official facts stay visibly separate from Syren's services.
+   */
+  venue?: string;
+  /** Owner-supplied notes about the official event (facts only, separately labelled). */
+  officialNotes?: string[];
+  /** Booking-status badge. Comes from data the owner sets — never inferred. */
+  bookingStatus?: BookingStatus;
+  /** Pin this event to the top of featured lists (after the soonest event). */
+  pinned?: boolean;
+  /** Travel options for this event: private packages and/or a Social Escape departure. */
+  travelOptions?: TravelOption[];
   seoTitle: string;
   seoDescription: string;
   curatedPackage: {

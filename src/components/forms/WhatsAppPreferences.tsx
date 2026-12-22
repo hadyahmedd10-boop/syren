@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import { trackSiteEvent } from "@/lib/site-events";
 import {
   EXTRA_NIGHTS_CHOICES,

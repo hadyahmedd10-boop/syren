@@ -1,5 +1,6 @@
 "use client";
 
+import { waLink } from "@/config/whatsapp";
 interface BookingTriggerProps {
   title: string;
   slug?: string;
@@ -8,9 +9,9 @@ interface BookingTriggerProps {
   variant?: "primary" | "secondary";
 }
 
-function buildWhatsAppUrl(title: string) {
+function bookingLink(title: string) {
   const text = `Hi Syren, I'm interested in booking ${title}. I'd love to know more about available packages.`;
-  return `https://wa.me/201016015723?text=${encodeURIComponent(text)}`;
+  return waLink(text);
 }
 
 export default function BookingTrigger({
@@ -23,7 +24,7 @@ export default function BookingTrigger({
 
   return (
     <a
-      href={buildWhatsAppUrl(title)}
+      href={bookingLink(title)}
       target="_blank"
       rel="noopener noreferrer"
       className={`${btnClass} ${className}`}

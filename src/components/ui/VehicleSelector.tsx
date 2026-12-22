@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Users, Luggage, Minus, Plus } from "lucide-react";
 import { vehicles, vehiclesForGroupSize, type Vehicle } from "@/data/vehicles";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import { cn } from "@/lib/utils";
 
 type VehicleSelectorVariant = "full" | "compact" | "band";

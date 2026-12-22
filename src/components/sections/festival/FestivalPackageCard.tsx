@@ -14,7 +14,7 @@ import {
 } from "@/data/festivalPackages";
 import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import { getFestivalImage } from "@/lib/festivalMeta";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 import {
   trackFestivalPackageView,

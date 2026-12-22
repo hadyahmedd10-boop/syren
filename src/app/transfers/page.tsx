@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VehicleSelector from "@/components/ui/VehicleSelector";
 import TransferQuickRequest from "@/components/sections/transfers/TransferQuickRequest";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import { events } from "@/data/events";
 import { getUpcomingEvents } from "@/lib/eventUtils";
 import { getLandingPathForEventSlug, shortEventName } from "@/data/festivalPackages";

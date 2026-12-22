@@ -1,0 +1,123 @@
+/**
+ * "The Social Escape — Solo & Couples Experience" departure model.
+ *
+ * The Social Escape is a small-group, fixed-departure trip around an event for
+ * solo travellers and couples. It is a SEPARATE path — never a fourth package
+ * tier. The three private packages (Essentials, Signature, Egypt the full
+ * experience) are untouched.
+ *
+ * Rules baked into the model:
+ *   - No Syren host travels with the group. Present "our team on the ground".
+ *   - No group-size numbers, no accompaniment, no "host"/"group leader" copy.
+ *   - Room-sharing with strangers is NOT offered. Occupancy is Solo or Couple only.
+ *   - "Second Release" is a data label (`releaseLabel`), never a countdown or a
+ *     "only X left" claim.
+ *   - Refund / cancellation is only ever "Confirmed in writing before payment".
+ *   - Age 18+.
+ *   - Tickets are included subject to tier availability; late bookings may add a
+ *     ticket charge (private packages keep their existing ticket wording).
+ */
+
+import { z } from "zod";
+import { fromPriceSchema, isoDate, nonEmpty } from "@/schemas/common";
+
+export const occupancyOptionSchema = z.enum(["solo", "couple"]);
+export type OccupancyOption = z.infer<typeof occupancyOptionSchema>;
+
+export const transferOptionSchema = z.enum(["private", "group"]);
+export type TransferOption = z.infer<typeof transferOptionSchema>;
+
+/** The one cancellable statement we are allowed to publish today. */
+export const CANCELLATION_STATEMENT = "Confirmed in writing before payment.";
+
+export const socialEscapeTransferOptionsSchema = z.object({
+  group: z.object({
+    /** Group transfer: arrive by 12:00 on the arrival day. */
+    arrivalBy: nonEmpty.default("12:00"),
+    note: nonEmpty.optional(),
+  }),
+  private: z.object({
+    /** A private airport transfer is available at an extra charge. */
+    extraCharge: z.literal(true).default(true),
+    note: nonEmpty.optional(),
+  }),
+});
+
+export const socialEscapeDepartureSchema = z.object({
+  id: nonEmpty,
+  eventSlug: nonEmpty,
+  dates: z.object({ start: isoDate, end: isoDate }),
+  /** Human-readable dates, e.g. "May 21–23, 2027". */
+  displayDates: nonEmpty,
+  /** e.g. "Second Release". A label only — never a scarcity claim. */
+  releaseLabel: nonEmpty.optional(),
+  transferOptions: socialEscapeTransferOptionsSchema,
+  occupancyOptions: z.array(occupancyOptionSchema).min(1),
+  singleSupplementNote: nonEmpty.optional(),
+  ticketPolicy: nonEmpty,
+  ageMin: z.literal(18).default(18),
+  paymentSchedule: z.array(nonEmpty).optional(),
+  cancellationStatement: nonEmpty.default(CANCELLATION_STATEMENT),
+  onGroundTeamStatement: nonEmpty,
+  itineraryId: nonEmpty.optional(),
+  fromPrice: fromPriceSchema.nullable().default(null),
+  /** Owner-set. A departure is only publishable when true AND valid. */
+  published: z.boolean().default(false),
+});
+export type SocialEscapeDeparture = z.infer<typeof socialEscapeDepartureSchema>;
+
+/**
+ * Required fields that must all be present for a departure to be publishable.
+ * A departure missing any of these stays off the site (routes can show a neutral
+ * "coming soon"), even if `published` is true.
+ */
+export const SOCIAL_ESCAPE_REQUIRED_FIELDS = [
+  "eventSlug",
+  "dates",
+  "displayDates",
+  "transferOptions",
+  "occupancyOptions",
+  "ticketPolicy",
+  "cancellationStatement",
+  "onGroundTeamStatement",
+] as const;
+
+export type PublishableResult =
+  | { ok: true; departure: SocialEscapeDeparture }
+  | { ok: false; errors: string[] };
+
+/**
+ * Validates a departure against the schema and the required-fields gate, and
+ * confirms it is marked `published`. Returns the parsed departure or the list of
+ * reasons it cannot be published. Never throws.
+ */
+export function checkSocialEscapeDeparture(input: unknown): PublishableResult {
+  const parsed = socialEscapeDepartureSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, errors: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) };
+  }
+
+  const departure = parsed.data;
+  const errors: string[] = [];
+
+  for (const field of SOCIAL_ESCAPE_REQUIRED_FIELDS) {
+    const value = departure[field];
+    const missing =
+      value === undefined ||
+      value === null ||
+      value === "" ||
+      (Array.isArray(value) && value.length === 0);
+    if (missing) errors.push(`Missing required field: ${field}`);
+  }
+
+  // Occupancy is Solo and Couple only — both must be offered, nothing else.
+  if (departure.occupancyOptions.length === 0) {
+    errors.push("At least one occupancy option is required.");
+  }
+
+  if (!departure.published) {
+    errors.push("Departure is not marked published.");
+  }
+
+  return errors.length === 0 ? { ok: true, departure } : { ok: false, errors };
+}

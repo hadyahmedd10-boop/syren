@@ -1,3 +1,4 @@
+import { waLink } from "@/config/whatsapp";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -39,7 +40,7 @@ export default function PartnerPage() {
           </p>
           <div className="mt-8 flex items-center justify-center gap-4 flex-wrap">
             <Link href="/quote" className="syren-btn">Start a Conversation →</Link>
-            <a href="https://wa.me/201016015723" target="_blank" rel="noopener noreferrer" className="syren-btn-secondary">WhatsApp Us →</a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="syren-btn-secondary">WhatsApp Us →</a>
           </div>
         </div>
       </section>
@@ -198,7 +199,7 @@ export default function PartnerPage() {
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Link href="/quote" className="syren-btn">Send a Partnership Inquiry →</Link>
-            <a href="https://wa.me/201016015723" target="_blank" rel="noopener noreferrer" className="syren-btn-secondary">WhatsApp Us Directly →</a>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="syren-btn-secondary">WhatsApp Us Directly →</a>
           </div>
         </div>
       </section>

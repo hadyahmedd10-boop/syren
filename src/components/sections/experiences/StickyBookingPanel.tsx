@@ -1,12 +1,13 @@
 "use client";
 
+import { waLink } from "@/config/whatsapp";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Clock, Users } from "lucide-react";
 
-function buildWhatsAppUrl(title: string) {
+function bookingLink(title: string) {
   const text = `Hi Syren, I'm interested in booking ${title}. I'd love to know more about available packages.`;
-  return `https://wa.me/201016015723?text=${encodeURIComponent(text)}`;
+  return waLink(text);
 }
 
 type StickyBookingPanelProps = {
@@ -106,7 +107,7 @@ export default function StickyBookingPanel({
           </div>
 
           <a
-            href={buildWhatsAppUrl(title)}
+            href={bookingLink(title)}
             target="_blank"
             rel="noopener noreferrer"
             className="syren-btn w-full justify-center"
@@ -153,7 +154,7 @@ export default function StickyBookingPanel({
             )}
           </div>
           <a
-            href={buildWhatsAppUrl(title)}
+            href={bookingLink(title)}
             target="_blank"
             rel="noopener noreferrer"
             className="syren-btn px-5 py-2"

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { suggestedVehicle, vehiclesForGroupSize } from "@/data/vehicles";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 
 /**
  * Quick transfer request: pickup, drop-off, date and passengers produce a

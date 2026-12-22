@@ -17,7 +17,7 @@ import { Check, ChevronLeft, Loader2, X } from "lucide-react";
 import PhoneField, { detectDefaultCountry } from "@/components/forms/PhoneField";
 import { track } from "@/lib/analytics";
 import { trackSiteEvent } from "@/lib/site-events";
-import { waLink } from "@/lib/whatsapp";
+import { waLink } from "@/config/whatsapp";
 import {
   EXTRA_NIGHTS_CHOICES,
   HOTEL_CHOICES,
