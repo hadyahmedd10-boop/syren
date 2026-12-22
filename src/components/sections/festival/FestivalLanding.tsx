@@ -172,7 +172,7 @@ export default function FestivalLanding({
         </div>
       </section>
 
-      <PathChooser eventTitle={h1} privateHref="#packages" page={path} />
+      <PathChooser eventTitle={h1} eventSlug={packagesEventSlug} privateHref="#packages" page={path} />
 
       {/* The shared package body: packages, itinerary, comparison, add-ons,
           customise CTA, getting there, booking, FAQ, related, sources. */}

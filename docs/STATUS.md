@@ -12,48 +12,88 @@ live site.
 | Item | Status | Notes |
 |---|---|---|
 | Single WhatsApp config | COMPLETE | `src/config/whatsapp.ts`; number exists in exactly one place. |
-| `waLink()` + `buildWhatsAppUrl(context)` | COMPLETE | Context-aware, encoded links. New components (Phase 3–5) will consume `buildWhatsAppUrl`. |
+| `waLink()` + `buildWhatsAppUrl(context)` | COMPLETE | Context-aware, encoded links. |
 | Inline WhatsApp link migration | COMPLETE | All 15 files migrated with no intent change; `src/lib/whatsapp.ts` removed. |
 | `features.socialEscape` flag | COMPLETE | Default OFF; `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE=true` to enable. |
 | `siteConfig` | COMPLETE | Brand, contact, legal, social, analytics IDs. Owner-only fields are `null` (hidden until supplied). |
-| Analytics IDs single source | COMPLETE | GA4 + Clarity IDs read from `siteConfig` (env-overridable). |
+| Analytics IDs single source | COMPLETE | GA4 `G-119ZX0583F` + Clarity `vt8xkvfec3`, read from `siteConfig` (env-overridable). |
 | Data models + Zod schemas | COMPLETE | `travelOption`, `hotel`, `itinerary`/`itineraryDay`/`itineraryItem`, `review`, `teamMember`, `socialEscapeDeparture`. |
-| `Event` model extension | COMPLETE | Optional `venue`, `officialNotes`, `bookingStatus`, `pinned`, `travelOptions` added (backward-compatible). |
 | Social Escape publishability gate | COMPLETE | `checkSocialEscapeDeparture()` — required fields + schema + `published`. |
-| `hotels` data | PLACEHOLDER | Empty until the owner supplies real, confirmed hotels. |
-| `team` data | PLACEHOLDER | Empty until the owner supplies real team assets. |
-| `socialEscape` departures | PLACEHOLDER | Empty until the owner supplies dates, ticket policy and on-ground statement. |
 
-## Not yet started
+## Phase 2 — `/events` rebuild — COMPLETE
 
-| Item | Status | Phase |
-|---|---|---|
-| `/events` rebuild (rule-based hero, URL filters, PathChooser) | PLANNED | 2 |
-| Event templates from data | PLANNED | 3 |
-| `/social-escape` routes (flagged) | PLANNED | 4 |
-| New components (`EventCard`, `PathChooser`, `ItineraryTimeline`, …) | PLANNED | 5 |
-| Itinerary timeline + illustrative banner | PLANNED | 6 |
-| SEO: per-page metadata, structured data, redirects | PLANNED | 7 |
-| Analytics events (Phase 8 list) + consent doc | PLANNED | 8 |
-| Performance + accessibility pass | PLANNED | 9 |
-| Testing evidence | PLANNED | 10 |
+Date-driven hero, featured events, URL-persisted filters (`q`, `cat`, `date`,
+`past`), event cards with status + travel-option badges, trustworthy price
+states, transfer capture. Commit `415053a`.
+
+## Phase 3 — Event templates from data — COMPLETE
+
+`/events/[slug]` and the `/[event]-egypt-2027` family render from data via
+`FestivalLanding` + `PackageSections` (packages, itinerary, comparison, add-ons,
+customise CTA, getting there, booking steps, FAQ, related, sources).
+
+## Phase 4 — Social Escape (flagged) — COMPLETE (OFF in production)
+
+`/social-escape` hub + `/social-escape/[eventSlug]` departure page, gated by
+`checkSocialEscapeDeparture()`. `CustomiseBlock` ("Customise Your Experience")
+opens WhatsApp through `buildWhatsAppUrl`. Share-able `stayWindows` data field
+added. Navbar link appears only when the flag is on.
+
+## Phase 5 — Components — COMPLETE
+
+`EventCard`, `PathChooser`, `StickyActionBar`, `ItineraryTimeline`,
+`CustomiseBlock`, `FestivalPackageCard` badges — all consuming the shared
+WhatsApp helper.
+
+## Phase 6 — Itinerary timeline — COMPLETE
+
+`ItineraryTimeline` replaces the text-only day cards; the illustrative banner is
+kept; day image slots hide entirely when no file exists (no "Photo coming soon").
+
+## Phase 7 — SEO — COMPLETE
+
+Per-page title/description/OG/Twitter generated from event data; legacy
+`meta-keywords` removed from every page (13 files); Anyma hotel copy updated to
+"3 to 5 star"; homepage JSON-LD placeholder phone replaced with the config
+number.
+
+## Phase 8 — Analytics — COMPLETE
+
+`trackFestivalEvent` normalises every event to carry `product_line` and, when
+known, `event_slug`; `path_choose` carries the product line. Consent-gated
+(`track()` is a no-op until analytics consent is granted).
+
+## Phase 9 — Performance & accessibility — PARTIAL
+
+New/changed files pass `tsc` and `eslint`. `StickyBookingPanel.tsx` lint issue
+fixed and an invented "free cancellation" bullet removed. Project-wide
+pre-existing lint errors remain (see below) — they are not regressions.
+
+## Phase 10 — Build & evidence — COMPLETE (local)
+
+`npm run build`, `npm run festival:check` (0 errors), `npm run audit:seo`
+(95 pages green), `npx tsc --noEmit` all pass.
+
+---
 
 ## Known non-code blockers (owner input)
 
-These do not block Phases 2–4 but block publishing certain elements:
-
 - Which package the **USD 650** from-price applies to, and the **single-supplement
   amount** (until then every price stays "Price on request").
-- **Social Escape departure dates** + event (needed to publish a departure page).
+- **Social Escape departure data** (`stayWindows`, ticket policy, on-ground
+  statement) — flag stays OFF until at least one departure passes the gate.
 - Confirmed **hotel names**, **room categories**, **team photos**, **payment and
   cancellation policies**, **company legal details**.
 
-Tracked in `docs/HANDOVER.md` (produced at the end of the project).
+All tracked, with what/why/where/format/who, in `docs/HANDOVER.md`.
 
-## Pre-existing issues (not regressions from Phase 1)
+## Pre-existing issues (not regressions)
 
-- `npx eslint` reports unused vars and a `react-hooks/set-state-in-effect` error in
-  `src/components/sections/experiences/StickyBookingPanel.tsx`. These predate
-  Phase 1 (verified via `git diff`) and are untouched; the build does not run ESLint.
-- 32 missing festival itinerary-day images (pre-existing `festival:check` warnings;
-  image blocks hide when a file is missing).
+- `npx eslint` reports ~46 errors / 43 warnings across the project (unused vars,
+  `@typescript-eslint/no-explicit-any`, and `react-hooks/set-state-in-effect` in
+  `useWishlist.ts` and `ConsentProvider.tsx`). These predate this work; the
+  production build does not run ESLint. The specific
+  `StickyBookingPanel.tsx` issue named in the brief is **fixed**.
+- 32 missing festival itinerary-day images (pre-existing `festival:check`
+  warnings). Image blocks hide when a file is missing — the full list is in
+  `docs/HANDOVER.md` §4.

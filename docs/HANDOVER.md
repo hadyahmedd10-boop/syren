@@ -1,0 +1,113 @@
+# Handover — what the owner must still provide
+
+This document lists everything Syren still needs **from you** before more of the
+site can be published, plus a full inventory of placeholders, unverified claims,
+incomplete features and launch blockers.
+
+Nothing in this list has been invented or filled in by the build. Where data is
+missing the site hides the element or shows an honest state ("Price on request",
+"Confirmed in writing before payment") — it never guesses.
+
+Legend: **Mandatory** = the feature cannot go live without it · **Optional** =
+improves the page but is not required.
+
+---
+
+## 1. Content & decisions you must provide
+
+| # | What | Why | Where it appears | Mandatory? | Format | Who |
+|---|---|---|---|---|---|---|
+| 1 | **Which package the USD 650 from-price applies to** (e.g. "Essentials, Anyma", or "NOT DECIDED") | A price may only be shown on a package it is confirmed for. Until this is set, every price shows "Price on request". | `fromPrice.appliesTo` in the package data → package cards, `StickyBookingPanel`, event pages | Mandatory to show any price | Package name + event slug | Owner |
+| 2 | **Single-supplement amount** (USD per person) or "do not publish" | Travelling solo may add a supplement; we cannot state it until you confirm. | Package notes / price basis line | Optional (if "do not publish", it stays hidden) | Amount in USD, e.g. `120` | Owner |
+| 3 | **Social Escape stay windows** (check-in / check-out, nights) | The Social Escape is built from **official event dates only**. Departure and arrival dates were **not supplied**, so the page shows "Arrival and departure dates confirmed when you enquire". | `stayWindows` in `src/data/socialEscape.ts` → Social Escape departure page | Mandatory to publish a departure date block | `{ checkIn: "YYYY-MM-DD", checkOut: "YYYY-MM-DD", nights: N }` per departure | Owner |
+| 4 | **Confirmed hotel names + room categories** | We only name hotels once confirmed for those dates. Until then we show "3 to 5 star, matched to your preference" and quote on enquiry. | Package inclusions, hotel-area guidance, FAQ "Which hotel will I stay in?" | Optional (honest state ships without them) | Hotel name, star rating, area, room type | Owner |
+| 5 | **Real photography** (hero, event, itinerary-day, room images) | No stock or AI images are used. Placeholders were removed; image slots hide when empty. | See §4 missing-image list | Optional but strongly recommended | JPG/WebP, 1600×900+ hero, 4:3 day cards | Owner / photographer |
+| 6 | **Festival reviews / testimonials** | Reviews are shown only when they are real and supplied. We never write or edit them. | `/reviews`, festival pages | Optional | Author, date, body, optional source link | Owner |
+| 7 | **Payment & cancellation policy text** | There is **no fake payment**. Booking is enquiry → WhatsApp reply → written approval → payment → confirmations. Refunds are "confirmed in writing before payment" until policy text exists. | `/terms`, `/privacy`, booking section | Mandatory before any paid flow | Policy document text | Owner |
+| 8 | **Legal entity details** (registered name, company registration no., VAT no., registered address, phone) | Required for the footer / legal pages / schema.org. Fields are `null` and hidden today. | Footer, `/terms`, `/privacy`, homepage JSON-LD | Mandatory for launch compliance | Strings | Owner |
+| 9 | **Analytics IDs** (confirm GA4 + Clarity) | Analytics IDs read from `siteConfig` (env-overridable). Defaults are the live IDs; confirm they are correct and set as env vars in production. | `src/data/site.ts`, loaded by `src/lib/analytics.ts` | Confirm only | GA4 `G-XXXXXXX`, Clarity project id | Owner |
+| 10 | **Enquiry destination** (where enquiries land) | Enquiries POST to the existing endpoints (`/api/notify/booking`, `/api/notify/contact`, `/api/notify/quote`). Confirm the destination inbox / Brevo list is the intended one. | Enquiry sheet, contact form, quote form | Confirm only | Inbox / list id | Owner |
+
+---
+
+## 2. Launch blockers (cannot publish without these)
+
+1. **USD 650 package + single supplement** — unresolved, so every price stays
+   "Price on request". (Item 1 & 2 above.)
+2. **Social Escape departure data** — `src/data/socialEscape.ts` is empty, so the
+   feature flag stays **OFF** in production and the routes render an honest
+   "coming soon" empty state. (Item 3 above.)
+3. **Legal entity details** — footer/legal pages show only what is supplied.
+   (Item 8 above.)
+4. **Payment & cancellation policy text** — needed before any payment step is
+   presented. (Item 7 above.)
+
+---
+
+## 3. Feature inventory
+
+| Feature | State | Notes |
+|---|---|---|
+| Single WhatsApp config | COMPLETE | `src/config/whatsapp.ts`; number defined once. |
+| `buildWhatsAppUrl(context)` | COMPLETE | Context-aware, encoded message; used by enquiry, PathChooser, Social Escape, transfer choice. |
+| `/events` hub (date-driven hero, URL filters, event cards, PathChooser) | COMPLETE | Filters kept in the URL (`q`, `cat`, `date`, `past`). |
+| Event travel pages (`/events/[slug]`, `/[event]-egypt-2027`) | COMPLETE | Built from data; 11-section body via `FestivalLanding` + `PackageSections`. |
+| PathChooser on Anyma / Starlight / Zamna travel pages | COMPLETE | "Choose Your Way to Experience Egypt". |
+| Itinerary timeline + illustrative banner | COMPLETE | `ItineraryTimeline` replaces text day cards; empty image slots hidden. |
+| Per-page SEO metadata (title/description/OG/Twitter) | COMPLETE | Generated from event data; legacy `meta-keywords` removed site-wide. |
+| Analytics `event_slug` + `product_line` | COMPLETE | Normalised in `src/lib/track.ts`; `path_choose` carries product line. |
+| Social Escape hub `/social-escape` | PLACEHOLDER (flagged OFF) | Renders honest empty state until a departure passes the gate. |
+| Social Escape departure `/social-escape/[eventSlug]` | PLACEHOLDER (flagged OFF) | Renders nothing public until required fields pass. |
+| Hotels data | PLACEHOLDER | Empty until real, confirmed hotels are supplied. |
+| Team data | PLACEHOLDER | Empty until real team assets are supplied. |
+| Reviews / testimonials | PLACEHOLDER | Shown only when real reviews are supplied. |
+| Payment / live booking | NOT IMPLEMENTED (by design) | Booking is enquiry-led; no online payment or live availability. |
+
+---
+
+## 4. Missing photography (32 `festival:check` warnings)
+
+All 32 are itinerary-day images referenced by data but not present on disk. Each
+image slot is **hidden** until the file exists — no "Photo coming soon"
+placeholder is shown publicly. Upload to the exact path to publish.
+
+**anyma-pyramids** (`public/images/festival-travel/anyma-pyramids/`)
+- `essentials/day-01-arrival.jpg` · `essentials/day-02-free-day.jpg` · `essentials/show-night-01.jpg` · `essentials/departure.jpg`
+- `signature/day-01-arrival.jpg` · `signature/day-02-pyramids.jpg` · `signature/show-night-01.jpg` · `signature/departure.jpg`
+
+**starlight-festival-2027** (`public/images/festival-travel/starlight-festival-2027/`)
+- `essentials/day-01-arrival.jpg` · `essentials/show-night-01.jpg` · `essentials/show-night-02.jpg` · `essentials/rest-day.jpg` · `essentials/departure.jpg`
+- `signature/day-01-arrival.jpg` · `signature/show-night-01.jpg` · `signature/show-night-02.jpg` · `signature/day-04-pyramids.jpg` · `signature/departure.jpg`
+
+**zamna-giza-2027** (`public/images/festival-travel/zamna-giza-2027/`)
+- `essentials/day-01-arrival.jpg` · `essentials/show-night-01.jpg` · `essentials/show-night-02.jpg` · `essentials/show-night-03.jpg` · `essentials/free-day-05.jpg` · `essentials/rest-day-06.jpg` · `essentials/departure.jpg`
+- `signature/day-01-arrival.jpg` · `signature/show-night-01.jpg` · `signature/show-night-02.jpg` · `signature/show-night-03.jpg` · `signature/day-05-pyramids.jpg` · `signature/free-day-06.jpg` · `signature/departure.jpg`
+
+---
+
+## 5. How to enable Social Escape in production
+
+- **Variable:** `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE`
+- **Value:** `true` (exact string; anything else, including unset, = OFF)
+- **Where:** Vercel → Project → Settings → Environment Variables → **Production**
+- **Redeploy:** required — the flag is read at **build time**, so it only takes
+  effect after a new production build.
+
+**Current recommendation: leave it OFF.** `src/data/socialEscape.ts` is empty, so
+no departure passes the required-fields check (event dates, age 18+, transfer
+options, ticket policy, cancellation statement, price basis). Turning it on now
+would publish an empty, misleading section — so it stays OFF until at least one
+departure is filled in and passes the gate.
+
+---
+
+## 6. Unverified claims removed / not made
+
+- No prices (every price is "Price on request").
+- No hotel names, room types, ratings or availability.
+- No group sizes, host names, refund terms or policies.
+- No "top rated" / ranking claims.
+- Removed an invented **"Free cancellation up to 30 days"** bullet from the
+  experience booking panel.
+- Social Escape: "our team on the ground" (no individual host), 18+, solo/couple
+  only, no room-sharing with strangers.

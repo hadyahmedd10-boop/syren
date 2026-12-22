@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import ItineraryAccordion from "@/components/ui/ItineraryAccordion";
+import ItineraryTimeline from "./ItineraryTimeline";
 import type { FestivalPackage } from "@/data/festivalPackages";
 import { PACKAGE_OPTIONAL_EXPERIENCES_LINE } from "@/data/festivalPackages";
-import { trackFestivalPackageSelect, trackItineraryToggle } from "@/lib/track";
+import { trackFestivalPackageSelect } from "@/lib/track";
 
 type Props = {
   packages: FestivalPackage[];
@@ -13,10 +13,11 @@ type Props = {
 };
 
 /**
- * Day-by-day itinerary with one tab per tier. The Full Experience has no fixed
- * itinerary, so it is filtered out. Optional days are badged "Optional" and
- * confirmed guided days "Included". Region "other" itineraries carry the
- * optional-experiences note.
+ * Day-by-day itinerary with one tab per tier, rendered as a vertical timeline.
+ * The Full Experience has no fixed itinerary, so it is filtered out. Optional
+ * days are badged "Optional", confirmed guided days "Included". Region "other"
+ * itineraries carry the optional-experiences note. The itinerary is illustrative
+ * until the owner confirms a final plan, so the honest banner is always shown.
  */
 export default function FestivalItinerary({ packages, page }: Props) {
   const withItinerary = packages.filter((pkg) => pkg.itinerary.length > 0);
@@ -34,7 +35,7 @@ export default function FestivalItinerary({ packages, page }: Props) {
         <div
           role="tablist"
           aria-label="Choose a package itinerary"
-          className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
+          className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 md:mx-0 md:px-0"
         >
           {withItinerary.map((pkg) => {
             const isActive = pkg.id === active.id;
@@ -68,31 +69,24 @@ export default function FestivalItinerary({ packages, page }: Props) {
         </div>
       )}
 
-      <ItineraryAccordion
+      <p className="mb-4 text-sm text-text-secondary">
+        {active.name} — {active.lengthLabel}
+      </p>
+
+      <ItineraryTimeline
         key={active.id}
-        title={`${active.name} — ${active.lengthLabel}`}
-        subtitle="Day by day"
-        items={active.itinerary.map((day) => ({
-          id: `${active.id}-day-${day.day}`,
+        illustrative
+        days={active.itinerary.map((day) => ({
           day: day.day,
           title: day.title,
           description: day.description,
-          tag: day.badge,
-          images: day.images?.map((image) => image.url),
+          badge: day.badge,
+          images: day.images?.map((image) => ({ url: image.url, alt: image.alt })),
         }))}
-        onToggle={(info) =>
-          trackItineraryToggle({
-            page,
-            packageId: active.id,
-            tier: active.tier,
-            day: info.day ?? info.index + 1,
-            open: info.open,
-          })
-        }
       />
 
       {showOptionalLine && (
-        <p className="text-center text-sm text-text-secondary">
+        <p className="mt-6 text-center text-sm text-text-secondary">
           {PACKAGE_OPTIONAL_EXPERIENCES_LINE}
         </p>
       )}

@@ -11,16 +11,6 @@ export const metadata: Metadata = {
   title: "Is Egypt Safe to Travel? 2026 Guide",
   description:
     "Is Egypt safe to travel in 2026? Our honest local guide covers tourist safety, solo female travel, and practical tips for planning your Egypt journey.",
-  keywords: [
-    "is egypt safe",
-    "is it safe to travel to egypt",
-    "is egypt safe for tourists",
-    "is egypt safe for women",
-    "solo travel egypt",
-    "egypt travel safety 2026",
-    "is cairo safe",
-    "egypt travel tips",
-  ],
   alternates: { canonical: "/is-egypt-safe" },
   openGraph: {
     title: "Is Egypt Safe to Travel? 2026 Guide",

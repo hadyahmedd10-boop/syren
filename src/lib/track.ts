@@ -21,14 +21,32 @@ type FestivalEventProps = {
   page: string;
   /** Package id from src/data/festivalPackages.ts, when relevant. */
   packageId?: string;
+  /** Event slug for attribution, e.g. "anyma-pyramids". Falls back to `festival`. */
+  eventSlug?: string;
+  /** Product line this interaction belongs to. Festival pages are "private". */
+  productLine?: "private" | "social" | "custom";
   /** Extra GA4 params (festival, tier, ...). */
   [key: string]: string | number | boolean | undefined;
 };
 
-/** GA4 + PostHog event used by the festival travel pages. */
+/**
+ * GA4 + PostHog event used by the festival travel pages.
+ *
+ * Every festival event is normalised so it always carries `product_line` and,
+ * when the page is tied to one event, `event_slug`, so analytics can be sliced
+ * by product line and by event without touching each call site. GA4 and PostHog
+ * each receive the same payload exactly once per call.
+ */
 export function trackFestivalEvent(eventName: string, props: FestivalEventProps) {
-  track(eventName, props);
-  trackCta(eventName, props);
+  const { eventSlug, productLine = "private", ...rest } = props;
+  const slug = eventSlug ?? (typeof rest.festival === "string" ? rest.festival : undefined);
+  const payload: Record<string, string | number | boolean | undefined> = {
+    ...rest,
+    product_line: productLine,
+  };
+  if (slug) payload.event_slug = slug;
+  track(eventName, payload);
+  trackCta(eventName, payload);
 }
 
 export function trackFestivalPackageView(props: FestivalEventProps) {

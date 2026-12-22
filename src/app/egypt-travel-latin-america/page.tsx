@@ -7,12 +7,6 @@ export const metadata: Metadata = {
   title: "Egypt Travel Packages from Latin America",
   description:
     "Discover Egypt from Latin America with Syren. Curated journeys, international music festivals, and private tours designed for Latin American explorers.",
-  keywords: [
-    "Egypt travel Latin America",
-    "Egypt trip from Brazil",
-    "Egypt from Argentina",
-    "Cairo tours Latin America",
-  ],
   alternates: { canonical: "/egypt-travel-latin-america" },
   openGraph: {
     title: "Egypt Travel Packages from Latin America",

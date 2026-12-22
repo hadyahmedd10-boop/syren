@@ -7,13 +7,6 @@ export const metadata: Metadata = {
   title: "Egypt Travel Packages for Europeans",
   description:
     "Planning a trip to Egypt from Europe? Syren offers curated travel packages, festival experiences, and private tours crafted for European travelers.",
-  keywords: [
-    "Egypt travel from Europe",
-    "Egypt holiday Europe",
-    "Egypt festival travel",
-    "Cairo trip from Europe",
-    "Egypt tour package Europeans",
-  ],
   alternates: { canonical: "/egypt-travel-europe" },
   openGraph: {
     title: "Egypt Travel Packages for Europeans",

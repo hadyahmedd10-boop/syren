@@ -11,6 +11,8 @@ type Props = {
   eventTitle?: string;
   /** Formatted dates for the context-aware WhatsApp message. */
   eventDates?: string;
+  /** Event slug for analytics attribution, e.g. "anyma-pyramids". */
+  eventSlug?: string;
   /** Where the "Private trip" card leads. Defaults to the on-page packages. */
   privateHref?: string;
   className?: string;
@@ -29,6 +31,7 @@ type Props = {
 export default function PathChooser({
   eventTitle,
   eventDates,
+  eventSlug,
   privateHref = "#packages",
   className = "",
   page = "path_chooser",
@@ -120,7 +123,14 @@ export default function PathChooser({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={classes}
-                onClick={() => track("path_choose", { path: path.id, source: page })}
+                onClick={() =>
+                  track("path_choose", {
+                    path: path.id,
+                    product_line: path.id,
+                    source: page,
+                    event_slug: eventSlug,
+                  })
+                }
               >
                 {inner}
               </a>
@@ -129,7 +139,14 @@ export default function PathChooser({
                 key={path.id}
                 href={path.href}
                 className={classes}
-                onClick={() => track("path_choose", { path: path.id, source: page })}
+                onClick={() =>
+                  track("path_choose", {
+                    path: path.id,
+                    product_line: path.id,
+                    source: page,
+                    event_slug: eventSlug,
+                  })
+                }
               >
                 {inner}
               </Link>

@@ -8,6 +8,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { destinations } from "@/data/destinations";
 import { SOCIAL_LINKS, WHATSAPP_LINK } from "@/config/social";
+import { features } from "@/config/features";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 
 function Logo({ className = "", onClick, href = "/#hero" }: { className?: string; onClick?: (e: React.MouseEvent) => void; href?: string }) {
@@ -210,6 +211,9 @@ const toggleMenu = () => {
            </div>
            <Link href="/experiences" className={`${pathname?.startsWith("/experiences") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Experiences</Link> 
            <Link href="/events" className={`${pathname?.startsWith("/events") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Events</Link> 
+           {features.socialEscape && (
+             <Link href="/social-escape" className={`${pathname?.startsWith("/social-escape") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>The Social Escape</Link>
+           )}
            <Link href="/partner" className={`${pathname === "/partner" ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Partner Program</Link> 
           
         </div> 
@@ -322,6 +326,13 @@ const toggleMenu = () => {
                   Events
                 </Link>
               </motion.div>
+              {features.socialEscape && (
+                <motion.div variants={itemVariants}>
+                  <Link href="/social-escape" className={`font-serif text-3xl ${pathname?.startsWith("/social-escape") ? "text-accent-gold-ink" : "text-text-primary"} hover:text-accent-gold-ink transition-colors block`}>
+                    The Social Escape
+                  </Link>
+                </motion.div>
+              )}
               <motion.div variants={itemVariants}>
                 <Link href="/partner" className={`font-serif text-3xl ${pathname === "/partner" ? "text-accent-gold-ink" : "text-text-primary"} hover:text-accent-gold-ink transition-colors block`}>
                   Partner Program

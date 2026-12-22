@@ -97,9 +97,9 @@ export default function AnymaEgypt2027Page() {
             Heliopolis and Nasr City sit closer to the airport and suit short trips.
           </p>
           <p>
-            Hotel category depends on your budget: five-star properties with Pyramid views sit at
-            the top, with comfortable four-star options in Giza and central Cairo below them. We
-            quote specific hotels once we know your dates and standard, rather than publishing
+            We arrange 3 to 5 star hotels, matched to your preference: Pyramids-view properties sit
+            at the top of the range, with comfortable options in Giza and central Cairo below them.
+            We quote specific hotels once we know your dates and standard, rather than publishing
             names we have not confirmed for these dates.
           </p>
         </>

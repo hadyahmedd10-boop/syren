@@ -12,14 +12,6 @@ import FinalCTA from "@/components/sections/FinalCTA";
 export const metadata: Metadata = {
   title: "Private Cairo Tours | Egyptologist Guide",
   description: "Book private Cairo tours with expert Egyptologists. Giza Pyramids, Grand Egyptian Museum, Islamic Cairo, and customized itineraries for travelers.",
-  keywords: [
-    "private Cairo tours",
-    "Cairo private tour guide",
-    "Giza Pyramids private tour",
-    "Egyptologist guided tours",
-    "private Cairo sightseeing",
-    "custom Cairo itinerary",
-  ],
   alternates: { canonical: "/cairo-private-tours" },
   openGraph: {
     title: "Private Cairo Tours | Egyptologist Guide",

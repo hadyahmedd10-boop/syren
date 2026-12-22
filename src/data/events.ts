@@ -121,7 +121,7 @@ export const events: Event[] = [
       title: "Syren Curated Zamna Giza Experience",
       description: "Luxury hotel stay, VIP transfers, curated Cairo daytime experiences, and priority festival access.",
       inclusions: [
-        "4-5 star hotel accommodation",
+        "3 to 5 star hotel accommodation",
         "Private airport transfers",
         "VIP festival access",
         "Nile sunset cruise",
@@ -174,7 +174,7 @@ export const events: Event[] = [
       description:
         "Luxury hotel stay, VIP transfers, curated Cairo daytime experiences, and priority festival access.",
       inclusions: [
-        "4-5 star hotel accommodation",
+        "3 to 5 star hotel accommodation",
         "Private airport transfers",
         "VIP festival access",
         "Nile sunset cruise",

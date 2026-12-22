@@ -11,14 +11,6 @@ import FinalCTA from "@/components/sections/FinalCTA";
 export const metadata: Metadata = {
   title: "Luxury Nile Cruise Egypt | Private Nile Tours",
   description: "Experience Egypt's legendary Nile with Syren's luxury cruises. 5-star ships from Aswan to Luxor, private charters, and expert-guided temple itineraries.",
-  keywords: [
-    "luxury Nile cruise Egypt",
-    "Nile cruise from Aswan to Luxor",
-    "Egypt Nile cruise packages",
-    "5 star Nile cruise Egypt",
-    "private Nile cruise charter",
-    "Egypt river cruise luxury",
-  ],
   alternates: { canonical: "/nile-cruises" },
   openGraph: {
     title: "Luxury Nile Cruise Egypt | Private Nile Tours",

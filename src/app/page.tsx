@@ -6,6 +6,7 @@ import EmailSignup from "@/components/sections/EmailSignup";
 import Testimonials from "@/components/sections/Testimonials";
 import OnTheGround from "@/components/sections/OnTheGround";
 import { SOCIAL_LINKS } from "@/config/social";
+import { WHATSAPP_NUMBER } from "@/config/whatsapp";
 import { getServiceClaims, SERVICE_PILLARS } from "@/config/claims";
 import { events } from "@/data/events";
 import { getFeaturedUpcomingEvents } from "@/lib/eventUtils";
@@ -48,7 +49,7 @@ export default function Home() {
     "image": "https://www.syrentravel.com/images/hero/luxury.jpg",
     "@id": "https://www.syrentravel.com/",
     "url": "https://www.syrentravel.com/",
-    "telephone": "+201000000000",
+    "telephone": `+${WHATSAPP_NUMBER}`,
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Zamalek",

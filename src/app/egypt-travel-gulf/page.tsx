@@ -7,13 +7,6 @@ export const metadata: Metadata = {
   title: "Egypt Travel Packages from the Gulf",
   description:
     "Egypt travel from the Gulf — premium experiences, festivals, private tours, and luxury stays for travelers from the UAE, Saudi Arabia, and Kuwait.",
-  keywords: [
-    "Egypt travel from UAE",
-    "Egypt from Saudi Arabia",
-    "Egypt Gulf travel",
-    "Cairo trip from Dubai",
-    "Egypt luxury travel Gulf",
-  ],
   alternates: { canonical: "/egypt-travel-gulf" },
   openGraph: {
     title: "Egypt Travel Packages from the Gulf",

@@ -10,7 +10,6 @@ export const dynamic = 'force-static';
 export const metadata: Metadata = {
   title: "Egypt Travel Tips for First Timers",
   description: "Essential Egypt travel tips for first-time visitors. Visa advice, currency, transport, packing list, cultural etiquette, and local safety guidance.",
-  keywords: ["egypt travel tips", "egypt travel advice", "visiting egypt first time", "egypt tourist tips", "egypt travel guide"],
   alternates: { canonical: "/egypt-travel-tips" },
   openGraph: {
     title: "Egypt Travel Tips for First Timers",

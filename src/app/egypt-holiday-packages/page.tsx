@@ -11,14 +11,6 @@ export const metadata: Metadata = {
   title: "Egypt Holiday Packages 2026",
   description:
     "Browse Syren's Egypt holiday packages for 2026. Private tours, Nile cruises, Red Sea escapes, and multi-day journeys curated by local Egypt experts.",
-  keywords: [
-    "egypt holiday packages",
-    "egypt vacation packages",
-    "egypt tour packages",
-    "egypt travel packages",
-    "egypt package holidays",
-    "egypt all inclusive holidays",
-  ],
   alternates: { canonical: "/egypt-holiday-packages" },
   openGraph: {
     title: "Egypt Holiday Packages 2026",

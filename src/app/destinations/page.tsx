@@ -6,14 +6,6 @@ import { HERO_IMAGES } from "@/lib/images";
 export const metadata: Metadata = { 
   title: "Egypt Destinations: Cairo, Luxor & Red Sea", 
   description: "Explore the top destinations in Egypt: Cairo, Luxor, Aswan, the Red Sea, Siwa Oasis, and Alexandria — private tours crafted for discerning travelers.", 
-  keywords: [
-    "Egypt destinations",
-    "Cairo Red Sea Luxor Aswan",
-    "travel Egypt destinations",
-    "Europe to Egypt destinations",
-    "Latin America Egypt travel",
-    "Gulf luxury Egypt travel"
-  ],
   alternates: {
     canonical: "/destinations",
   },

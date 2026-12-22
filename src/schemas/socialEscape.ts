@@ -43,12 +43,26 @@ export const socialEscapeTransferOptionsSchema = z.object({
   }),
 });
 
+/**
+ * The owner fills in arrival/departure stay windows here once confirmed. While
+ * empty, the page shows "Arrival and departure dates confirmed when you enquire".
+ * Never copy the private package stay windows into this field.
+ */
+export const socialEscapeStayWindowSchema = z.object({
+  checkIn: isoDate,
+  checkOut: isoDate,
+  nights: z.number().int().positive(),
+});
+export type SocialEscapeStayWindow = z.infer<typeof socialEscapeStayWindowSchema>;
+
 export const socialEscapeDepartureSchema = z.object({
   id: nonEmpty,
   eventSlug: nonEmpty,
   dates: z.object({ start: isoDate, end: isoDate }),
-  /** Human-readable dates, e.g. "May 21–23, 2027". */
+  /** Human-readable event dates, e.g. "19 & 26 March 2027". */
   displayDates: nonEmpty,
+  /** Owner-filled arrival/departure windows. Empty = confirmed on enquiry. */
+  stayWindows: z.array(socialEscapeStayWindowSchema).default([]),
   /** e.g. "Second Release". A label only — never a scarcity claim. */
   releaseLabel: nonEmpty.optional(),
   transferOptions: socialEscapeTransferOptionsSchema,

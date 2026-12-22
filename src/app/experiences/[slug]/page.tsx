@@ -411,7 +411,6 @@ export default async function ExperienceDetailPage({ params, searchParams }: Pro
           <StickyBookingPanel
             heroId="hero"
             title={experience.title}
-            slug={slug}
             priceAmount={experience.price?.amount}
             priceCurrency={experience.price?.currency || "USD"}
             perPerson={experience.price?.perPerson ?? true}
@@ -423,7 +422,6 @@ export default async function ExperienceDetailPage({ params, searchParams }: Pro
           <StickyBookingPanel
             heroId="hero"
             title={experience.title}
-            slug={slug}
             priceAmount={experience.price?.amount}
             priceCurrency={experience.price?.currency || "USD"}
             perPerson={experience.price?.perPerson ?? true}

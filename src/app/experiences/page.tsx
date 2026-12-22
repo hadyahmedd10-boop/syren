@@ -15,14 +15,6 @@ import Testimonials from "@/components/sections/Testimonials";
 export const metadata: Metadata = {
   title: "Egypt Experiences & Private Tours",
   description: "Discover Syren's Egypt experiences — private Nile cruises, Pyramid tours, desert adventures, and bespoke multi-day journeys crafted by local experts.",
-  keywords: [
-    "curated Egypt experiences",
-    "private tours Egypt",
-    "bespoke journeys Egypt",
-    "Europe to Egypt travel",
-    "Latin America Egypt travel",
-    "Gulf luxury Egypt travel"
-  ],
   alternates: {
     canonical: "/experiences",
   },

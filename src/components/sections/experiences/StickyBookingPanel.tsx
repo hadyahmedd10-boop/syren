@@ -2,7 +2,6 @@
 
 import { waLink } from "@/config/whatsapp";
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Check, Clock, Users } from "lucide-react";
 
 function bookingLink(title: string) {
@@ -13,7 +12,6 @@ function bookingLink(title: string) {
 type StickyBookingPanelProps = {
   heroId?: string;
   title: string;
-  slug: string;
   priceAmount?: number;
   priceCurrency?: string; // e.g., USD
   perPerson?: boolean;
@@ -24,7 +22,6 @@ type StickyBookingPanelProps = {
 export default function StickyBookingPanel({
   heroId = "hero",
   title,
-  slug,
   priceAmount,
   priceCurrency = "USD",
   perPerson = true,
@@ -38,9 +35,13 @@ export default function StickyBookingPanel({
   useEffect(() => {
     const hero = document.getElementById(heroId);
     if (!hero) {
-      setShow(true);
-      setShowMobile(true);
-      return;
+      // No hero on this page: reveal the panel once mounted (deferred out of the
+      // effect body so it does not trigger a synchronous cascading render).
+      const frame = requestAnimationFrame(() => {
+        setShow(true);
+        setShowMobile(true);
+      });
+      return () => cancelAnimationFrame(frame);
     }
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -121,13 +122,13 @@ export default function StickyBookingPanel({
 
           <ul className="mt-5 space-y-2">
             <li className="flex items-center gap-2 text-[12px] text-white/70">
-              <Check size={14} className="text-accent-gold-ink" /> Free cancellation up to 30 days
+              <Check size={14} className="text-accent-gold-ink" /> Concierge on WhatsApp throughout your trip
             </li>
             <li className="flex items-center gap-2 text-[12px] text-white/70">
-              <Check size={14} className="text-accent-gold-ink" /> 24/7 concierge support
+              <Check size={14} className="text-accent-gold-ink" /> Written confirmation before payment
             </li>
             <li className="flex items-center gap-2 text-[12px] text-white/70">
-              <Check size={14} className="text-accent-gold-ink" /> Instant confirmation
+              <Check size={14} className="text-accent-gold-ink" /> No payment until you approve the plan
             </li>
           </ul>
         </div>
