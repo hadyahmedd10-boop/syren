@@ -73,6 +73,11 @@ export interface Event {
   pinned?: boolean;
   /** Travel options for this event: private packages and/or a Social Escape departure. */
   travelOptions?: TravelOption[];
+  /**
+   * ISO date (YYYY-MM-DD) the owner last reviewed the event's facts. Drives the
+   * "Last updated" line on the event's travel page so it is never hand-typed.
+   */
+  lastReviewed?: string;
   seoTitle: string;
   seoDescription: string;
   curatedPackage: {
@@ -96,6 +101,7 @@ export const events: Event[] = [
     slug: "zamna-giza-10th-anniversary",
     title: "Zamna Giza | 10th Anniversary World Tour",
     category: "International Music Festivals",
+    lastReviewed: "2026-12-17",
     shortDescription: "Come for Zamna. Experience Egypt. Zamna returns to the Pyramids of Giza for its third edition in Egypt.",
     fullDescription:
       "Come for Zamna. Experience Egypt. Zamna returns to the Pyramids of Giza for its third edition in Egypt, celebrating its 10th Anniversary World Tour with an experience that reaches far beyond the dance floor.",
@@ -889,6 +895,7 @@ export const events: Event[] = [
     title: "Starlight Festival",
     category: "International Music Festivals",
     categories: ["International Music Festivals", "Popular Events in Egypt"],
+    lastReviewed: "2026-12-17",
     shortDescription: "An electronic music festival beneath the Great Pyramids of Giza.",
     fullDescription:
       "Starlight Festival returns to the Great Pyramids of Giza for two nights of electronic music in one of the world's most iconic settings. Set against the ancient backdrop of the Pyramids, the festival brings together international artists for an unforgettable experience where history meets contemporary sound.",
@@ -1022,6 +1029,7 @@ export const events: Event[] = [
     title: "ANYMA - ÆDEN MILLENNIUM",
     category: "International Music Festivals",
     categories: ["International Music Festivals", "Popular Events in Egypt"],
+    lastReviewed: "2026-12-17",
     shortDescription: "ANYMA returns to the Great Pyramids of Giza for two legendary nights with Jean-Michel Jarre. Experience electronic music history at the world's most iconic venue.",
     fullDescription:
       "ANYMA announces his monumental return to Egypt for two headline shows at the Great Pyramids of Giza in Spring 2027. Following his groundbreaking debut at this UNESCO World Heritage site, ANYMA brings his ÆDEN MILLENNIUM experience back to the ancient wonder for two unforgettable nights. Electronic music pioneer Jean-Michel Jarre will join ANYMA on both performances, creating a historic collaboration between two visionary artists against the timeless backdrop of the Pyramids. This fusion of cutting-edge audiovisual production and 4,500-year-old architecture represents the pinnacle of immersive electronic music experiences. Witness the future of live performance at the monument that has captivated humanity for millennia. VIP travel packages available including luxury Cairo accommodation, private transfers, exclusive Pyramids access, and curated Egyptian experiences.",
@@ -1043,6 +1051,14 @@ export const events: Event[] = [
     galleryImages: [EVENT_IMAGES["anyma-pyramids"] ?? "/images/placeholder.jpg"],
     isFeatured: true,
     isPopular: true,
+    travelOptions: [
+      {
+        productLine: "social",
+        departureId: "social-escape-anyma-aden-millennium-2027",
+        status: "ask",
+        fromPrice: null,
+      },
+    ],
     seoTitle: "ANYMA Pyramids 2027: ÆDEN MILLENNIUM at Giza",
     seoDescription:
       "ANYMA returns to Egypt for two legendary nights at the Great Pyramids of Giza, March 19 & 26, 2027. Join Jean-Michel Jarre for ÆDEN MILLENNIUM - the ultimate Pyramids event. Book luxury travel packages, VIP tickets, and exclusive experiences with Syren Egypt. ANYMA by the Pyramids, Egypt electronic music events, Giza concerts 2027.",

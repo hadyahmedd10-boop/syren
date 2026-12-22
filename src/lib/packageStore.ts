@@ -47,6 +47,7 @@ export interface StoredDay {
   title: string;
   description: string;
   badge?: "Included" | "Optional" | "";
+  items?: string[];
   images?: StoredImage[];
 }
 
@@ -88,6 +89,7 @@ function toItineraryDay(day: StoredDay): ItineraryDay {
     title: day.title,
     description: day.description,
     badge: day.badge === "Included" || day.badge === "Optional" ? day.badge : undefined,
+    items: Array.isArray(day.items) && day.items.length > 0 ? day.items : undefined,
     images: images.length > 0 ? images : undefined,
   };
 }
@@ -140,6 +142,7 @@ function buildCustomPackage(id: string, override: StoredPackage): FestivalPackag
     ctaLabel: "Start planning my trip",
     intro: override.intro ?? "",
     itinerary: (override.itinerary ?? []).map(toItineraryDay),
+    itineraryVerified: false,
     nights,
     lengthLabel: lengthLabel(nights),
   };
@@ -170,13 +173,21 @@ export function getAllMergedPackages(): FestivalPackage[] {
   return mergeOverrides(festivalPackages, STATIC_OVERRIDES);
 }
 
+/** Ensure each bullet ends with sentence punctuation, without inventing words. */
+function ensurePunctuated(value: string): string {
+  const trimmed = value.trim();
+  return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
 /** Map a content-folder day onto the itinerary shape the site renders. */
 function contentDayToItineraryDay(day: FestivalContentDay): ItineraryDay {
+  const details = Array.isArray(day.details) ? day.details.filter((item) => item.trim()) : [];
   return {
     day: day.order,
     title: day.title,
-    description: [day.summary, ...day.details].join(" "),
+    description: day.summary,
     badge: day.optional ? "Optional" : day.included ? "Included" : undefined,
+    items: details.length > 0 ? details.map(ensurePunctuated) : undefined,
   };
 }
 

@@ -20,12 +20,17 @@ export type SiteEventName =
   | "form_submit"
   | "whatsapp_handoff";
 
-export function trackSiteEvent(eventName: SiteEventName, pagePath?: string): void {
+export function trackSiteEvent(
+  eventName: SiteEventName,
+  pagePath?: string,
+  productLine?: string
+): void {
   if (typeof window === "undefined") return;
   try {
     const payload = JSON.stringify({
       event_name: eventName,
       page_path: pagePath ?? window.location.pathname,
+      product_line: productLine,
     });
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
       navigator.sendBeacon("/api/events", new Blob([payload], { type: "application/json" }));

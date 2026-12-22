@@ -10,6 +10,8 @@ import StickyActionBar from "@/components/sections/events/StickyActionBar";
 import {
   breadcrumbJsonLd,
   faqJsonLd,
+  formatLastReviewed,
+  LAST_REVIEWED_LABEL,
   organizationJsonLd,
   type Faq,
 } from "@/lib/festivalSeo";
@@ -87,6 +89,10 @@ export default function FestivalLanding({
   const linkedEvent = events.find((event) => event.slug === packagesEventSlug);
   const region = linkedEvent ? getEventRegion(linkedEvent) : "other";
   const pageFaqs: Faq[] = packageFaqs(region);
+  // "Last updated" comes from the event data, never a hand-typed date.
+  const resolvedLastReviewed =
+    lastReviewed ??
+    (linkedEvent?.lastReviewed ? formatLastReviewed(linkedEvent.lastReviewed) : LAST_REVIEWED_LABEL);
 
   const jsonLd = [
     ...(eventJsonLd ? [eventJsonLd] : []),
@@ -190,7 +196,7 @@ export default function FestivalLanding({
         cta={cta}
         related={related}
         sources={sources}
-        lastReviewed={lastReviewed}
+        lastReviewed={resolvedLastReviewed}
       />
 
       <div className="h-20 md:hidden" aria-hidden />

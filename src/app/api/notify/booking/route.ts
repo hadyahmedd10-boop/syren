@@ -136,12 +136,16 @@ export async function POST(req: Request) {
     const hotelLevel = typeof prefs.hotel_level === "string" ? prefs.hotel_level : "";
     const tickets = typeof prefs.tickets === "string" ? prefs.tickets : "";
     const extraNights = typeof prefs.extra_nights === "string" ? prefs.extra_nights : "";
+    const transfer = typeof prefs.transfer === "string" ? prefs.transfer : "";
+    const occupancy = typeof prefs.occupancy === "string" ? prefs.occupancy : "";
     const addOns = Array.isArray(prefs.add_ons)
       ? (prefs.add_ons as unknown[]).filter((v): v is string => typeof v === "string")
       : [];
     if (hotelLevel) lines.push(`<p><strong>Hotel:</strong> ${escapeHtml(hotelLevel)}</p>`);
     if (tickets) lines.push(`<p><strong>Tickets:</strong> ${escapeHtml(tickets)}</p>`);
     if (extraNights) lines.push(`<p><strong>Extra nights:</strong> ${escapeHtml(extraNights)}</p>`);
+    if (occupancy) lines.push(`<p><strong>Occupancy:</strong> ${escapeHtml(occupancy)}</p>`);
+    if (transfer) lines.push(`<p><strong>Transfer:</strong> ${escapeHtml(transfer)}</p>`);
     if (addOns.length > 0) {
       lines.push(
         `<p><strong>Add-ons:</strong> ${escapeHtml(addOns.join(", "))}</p>`
@@ -242,6 +246,8 @@ export async function POST(req: Request) {
           hotelLevel ? `Hotel: ${hotelLevel}` : null,
           tickets ? `Tickets: ${tickets}` : null,
           extraNights ? `Extra nights: ${extraNights}` : null,
+          occupancy ? `Occupancy: ${occupancy}` : null,
+          transfer ? `Transfer: ${transfer}` : null,
           addOns.length ? `Add-ons: ${addOns.join(", ")}` : null,
           data.notes ? `Notes: ${data.notes}` : null,
         ]

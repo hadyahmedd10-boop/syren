@@ -306,7 +306,7 @@ export default function FestivalPackageCard({ pkg, page, className = "" }: Props
             )}
 
             <Link
-              href={landingPath}
+              href={`${landingPath}#itinerary`}
               className="mt-3 block text-center text-xs text-text-secondary hover:text-accent-gold-ink transition-colors"
             >
               Read the full {tierLabel} guide →

@@ -279,7 +279,7 @@ export default function Home() {
                         <div className="relative min-h-[220px] md:col-span-5">
                           <Image
                             src={img}
-                            alt={`${ev.title} — Egypt Event`}
+                            alt={[ev.title, ev.displayDate ?? ev.date, ev.city].filter(Boolean).join(", ")}
                             fill
                             sizes="(min-width: 1024px) 40vw, 100vw"
                             className="object-cover"

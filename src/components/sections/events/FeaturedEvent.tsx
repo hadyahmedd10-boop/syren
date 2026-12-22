@@ -14,7 +14,7 @@ import BookingTrigger from "@/components/ui/BookingTrigger";
              <div className="md:col-span-7 relative">
               <SafeImage
                 src={img}
-                alt={`${event.title} - Egypt Event`}
+                alt={[event.title, event.displayDate ?? event.date, event.city].filter(Boolean).join(", ")}
                 className="object-cover h-full w-full"
               />
                <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/60" />

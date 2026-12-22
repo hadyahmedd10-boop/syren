@@ -3,9 +3,7 @@ import Link from "next/link";
 import type { Event } from "@/data/events";
 import type { BookingStatus } from "@/schemas/common";
 import { formatFromPrice } from "@/schemas/common";
-import { isEventUpcoming } from "@/lib/eventUtils";
 import { features } from "@/config/features";
-import PackageCta from "@/components/sections/festival/PackageCta";
 
 const BLUR_DATA_URL = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 
@@ -26,10 +24,26 @@ const STATUS_CLASS: Record<BookingStatus, string> = {
   sold_out: "bg-black/80 text-white border border-white/20",
 };
 
+/**
+ * The single accessible name for an event card link and its image alt:
+ * "<Event name>, <Month d–d, yyyy>, <City>". No "Egypt Event" suffix, no
+ * repeated title, no repeated location.
+ */
+function cardLabel(event: Event): string {
+  return [event.title, event.displayDate ?? event.date, event.city]
+    .filter(Boolean)
+    .join(", ");
+}
+
+/**
+ * An event LISTING card. It renders as a single link to the event detail page
+ * — there is deliberately no "Book travel package" button here. All booking
+ * CTAs live inside the event pages, never on a listing.
+ */
 export default function EventCard({ event, label }: { event: Event; label?: string }) {
   const img = typeof event.heroImage === "string" ? event.heroImage : event.heroImage.src;
-  const showCta = isEventUpcoming(event) && !event.excludeFromPackages;
   const status = event.bookingStatus;
+  const name = cardLabel(event);
 
   const travelOptions = event.travelOptions ?? [];
   const hasPrivate = travelOptions.some((o) => o.productLine === "private");
@@ -40,11 +54,15 @@ export default function EventCard({ event, label }: { event: Event; label?: stri
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface/40 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent-gold/60 hover:shadow-[0_8px_30px_rgba(201,168,76,0.15)]">
-      <Link href={`/events/${event.slug}`} className="group block cursor-pointer">
+      <Link
+        href={`/events/${event.slug}`}
+        aria-label={name}
+        className="group block cursor-pointer"
+      >
         <div className="relative w-full overflow-hidden aspect-[4/3] rounded-t-lg">
           <Image
             src={img}
-            alt={`${event.title} - Egypt Event`}
+            alt={name}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -91,7 +109,7 @@ export default function EventCard({ event, label }: { event: Event; label?: stri
               )}
               {hasSocial && features.socialEscape && (
                 <span className="rounded-full border border-accent-gold/40 px-2.5 py-1 text-[11px] uppercase tracking-wide text-accent-gold-ink">
-                  The Social Escape
+                  Social Escape available
                 </span>
               )}
             </div>
@@ -104,16 +122,6 @@ export default function EventCard({ event, label }: { event: Event; label?: stri
           )}
         </div>
       </Link>
-      {showCta && (
-        <div className="px-3 pb-4 sm:px-4">
-          <PackageCta
-            eventSlug={event.slug}
-            eventTitle={event.title}
-            source="event_card"
-            className="syren-btn w-full justify-center text-sm text-center"
-          />
-        </div>
-      )}
     </article>
   );
 }

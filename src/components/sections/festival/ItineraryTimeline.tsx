@@ -8,6 +8,8 @@ export type TimelineDay = {
   title: string;
   description: string;
   badge?: string;
+  /** Individual, properly punctuated bullets for the day, each on its own line. */
+  items?: string[];
   /** Day photos, in display order. The block is hidden when there are none. */
   images?: { url: string; alt?: string }[];
 };
@@ -71,6 +73,14 @@ export default function ItineraryTimeline({ days, illustrative = false, classNam
                 </div>
 
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">{day.description}</p>
+
+                {day.items && day.items.length > 0 && (
+                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-text-secondary marker:text-accent-gold-ink">
+                    {day.items.map((item, index) => (
+                      <li key={`${day.day}-item-${index}`}>{item}</li>
+                    ))}
+                  </ul>
+                )}
 
                 {gallery.length > 0 && (
                   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">

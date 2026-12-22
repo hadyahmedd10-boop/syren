@@ -72,6 +72,8 @@ export interface ItineraryDay {
   title: string;
   description: string;
   badge?: "Included" | "Optional";
+  /** Individual, properly punctuated bullet points for the day. */
+  items?: string[];
   /** Admin-managed day photos, in display order. */
   images?: ItineraryImage[];
 }
@@ -96,6 +98,11 @@ export interface FestivalPackage {
   intro: string;
   /** Day-by-day itinerary for this tier and region. */
   itinerary: ItineraryDay[];
+  /**
+   * True only when the owner has confirmed the final written plan with us.
+   * While false the itinerary carries the honest "Illustrative itinerary" banner.
+   */
+  itineraryVerified: boolean;
   /** Nights included at the tier's default length. */
   nights: number;
   /** Human label, e.g. "4 days, 3 nights". */
@@ -363,7 +370,12 @@ export function packageComparison(
           signature: YES,
           full: OPTIONAL,
         },
-        { label: "Optional tour add-ons", essentials: YES, signature: YES, full: YES },
+        {
+          label: "Optional tour add-ons",
+          essentials: "Available on request, quoted separately",
+          signature: "Available on request, quoted separately",
+          full: "Available on request, quoted separately",
+        },
         {
           label: "Nile cruise, Red Sea and more",
           essentials: NO,
@@ -383,7 +395,7 @@ export function packageComparison(
       rows: [{ label: "24/7 WhatsApp concierge", essentials: YES, signature: YES, full: YES }],
     },
     {
-      group: "Concert tickets",
+      group: "Tickets",
       rows: [
         {
           label: "Concert tickets",
@@ -404,19 +416,50 @@ const ITINERARY_COPY = {
   arrivalTitle: "Touchdown in Egypt",
   arrivalBody:
     "We meet you at the airport when you land and take you by private transfer straight to your hotel, so you can rest and settle in. Feeling energetic? Cairo, the city that never sleeps, is right outside your door — ask us for ideas and we'll point you to the best of it. (Optional city exploration, not included.)",
+  arrivalItems: [
+    "Airport meet and greet with a private transfer to your hotel.",
+    "Time to rest and settle in.",
+    "Cairo, the city that never sleeps, is right outside your door — ask us for ideas.",
+    "Optional city exploration is not included.",
+  ],
   cairoDayTitle: "Your day in Cairo",
   cairoDayBody:
     "A day at your own pace. Ask us to add any optional experience — the Grand Egyptian Museum, Old Cairo, Khan el-Khalili, Saqqara and more. (Optional experiences are not included.)",
+  cairoDayItems: [
+    "A day at your own pace.",
+    "Ask us to add any optional experience — the Grand Egyptian Museum, Old Cairo, Khan el-Khalili, Saqqara and more.",
+    "Optional experiences are not included.",
+  ],
   pyramidsTitle: "The Pyramids of Giza and the Sphinx",
   pyramidsBody:
     "A guided day at the Pyramids of Giza and the Sphinx, the last surviving wonder of the ancient world, with a licensed Egyptologist. Entrance tickets and a private round-trip transfer are included. Optional lunch with a Pyramids view is available and not included.",
+  pyramidsItems: [
+    "Guided day at the Pyramids of Giza and the Sphinx with a licensed Egyptologist.",
+    "Entrance tickets included.",
+    "Private round-trip transfer included.",
+    "Optional lunch with a Pyramids view is available and not included.",
+  ],
   showBody:
     "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. " +
     CONCERT_TICKETS_LINE,
+  showItems: [
+    "Slow morning and breakfast at your hotel.",
+    "Private transfer to {event} at {venue}, and back to your hotel after the show.",
+    CONCERT_TICKETS_LINE,
+  ],
   restTitle: "Rest and recover",
   restBody: "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",
+  restItems: [
+    "Sleep in and take it easy after the show.",
+    "Enjoy the hotel or add an optional experience.",
+  ],
   departureBody:
     "Breakfast, check-out, then a private transfer to the airport for your flight home. Extending your stay is available. Ask us for a quote.",
+  departureItems: [
+    "Breakfast and check-out.",
+    "Private transfer to the airport for your flight home.",
+    "Extending your stay is available — ask us for a quote.",
+  ],
 };
 
 /**
@@ -432,6 +475,7 @@ export function buildItinerary(
 
   const fill = (value: string) =>
     value.replace(/\{event\}/g, ctx.event).replace(/\{venue\}/g, ctx.venue);
+  const fillItems = (items: string[]) => items.map(fill);
 
   // One itinerary row per night in the tier's own stay window, with one row per
   // show night in the middle. Signature places its guided Pyramids day on the
@@ -445,7 +489,11 @@ export function buildItinerary(
   const restAfter = Math.max(0, nights - gapBefore - showNights);
 
   const days: Omit<ItineraryDay, "day">[] = [
-    { title: ITINERARY_COPY.arrivalTitle, description: ITINERARY_COPY.arrivalBody },
+    {
+      title: ITINERARY_COPY.arrivalTitle,
+      description: ITINERARY_COPY.arrivalBody,
+      items: fillItems(ITINERARY_COPY.arrivalItems),
+    },
   ];
 
   let pyramidsPending = tier === "signature";
@@ -454,6 +502,7 @@ export function buildItinerary(
       days.push({
         title: ITINERARY_COPY.pyramidsTitle,
         description: ITINERARY_COPY.pyramidsBody,
+        items: fillItems(ITINERARY_COPY.pyramidsItems),
         badge: "Included",
       });
       pyramidsPending = false;
@@ -463,7 +512,11 @@ export function buildItinerary(
   };
 
   for (let i = 0; i < exploreBefore; i += 1) {
-    pushOrPyramids({ title: ITINERARY_COPY.cairoDayTitle, description: ITINERARY_COPY.cairoDayBody });
+    pushOrPyramids({
+      title: ITINERARY_COPY.cairoDayTitle,
+      description: ITINERARY_COPY.cairoDayBody,
+      items: fillItems(ITINERARY_COPY.cairoDayItems),
+    });
   }
 
   for (let i = 0; i < showNights; i += 1) {
@@ -473,22 +526,32 @@ export function buildItinerary(
           ? `Show night ${i + 1} of ${showNights}: ${ctx.event}`
           : `Show day: ${ctx.event}`,
       description: fill(ITINERARY_COPY.showBody),
+      items: fillItems(ITINERARY_COPY.showItems),
     });
   }
 
   for (let i = 0; i < restAfter; i += 1) {
-    pushOrPyramids({ title: ITINERARY_COPY.restTitle, description: ITINERARY_COPY.restBody });
+    pushOrPyramids({
+      title: ITINERARY_COPY.restTitle,
+      description: ITINERARY_COPY.restBody,
+      items: fillItems(ITINERARY_COPY.restItems),
+    });
   }
 
   if (pyramidsPending) {
     days.push({
       title: ITINERARY_COPY.pyramidsTitle,
       description: ITINERARY_COPY.pyramidsBody,
+      items: fillItems(ITINERARY_COPY.pyramidsItems),
       badge: "Included",
     });
   }
 
-  days.push({ title: "Departure", description: ITINERARY_COPY.departureBody });
+  days.push({
+    title: "Departure",
+    description: ITINERARY_COPY.departureBody,
+    items: fillItems(ITINERARY_COPY.departureItems),
+  });
 
   return days.map((day, index) => ({ day: index + 1, ...day }));
 }
@@ -741,6 +804,11 @@ function buildPackage(event: Event, tier: PackageTier, override?: TierOverride):
           window: stayWindows[0],
           showNights: deriveShowNights(event),
         }),
+    /**
+     * Default false: the day-by-day plan is illustrative until the owner
+     * confirms the final written itinerary. Flip per tier once verified.
+     */
+    itineraryVerified: false,
     nights,
     lengthLabel,
   };

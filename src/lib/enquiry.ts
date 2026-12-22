@@ -50,6 +50,20 @@ export function transferLabel(value: string): string {
   return TRANSFER_CHOICES.find((c) => c.value === value)?.label ?? "";
 }
 
+/**
+ * Occupancy choice for The Social Escape. Solo (one person, one room) or couple
+ * only — Syren does not offer room-sharing with strangers. Captured on the
+ * enquiry and carried into the WhatsApp message.
+ */
+export const OCCUPANCY_CHOICES = [
+  { value: "solo", label: "Solo" },
+  { value: "couple", label: "Couple" },
+] as const;
+
+export function occupancyLabel(value: string): string {
+  return OCCUPANCY_CHOICES.find((c) => c.value === value)?.label ?? "";
+}
+
 export type PackageChoice = (typeof PACKAGE_CHOICES)[number]["value"];
 
 export type WhatsAppPreferencesData = {
@@ -65,6 +79,8 @@ export type WhatsAppPreferencesData = {
   extraNights?: string;
   /** Airport transfer choice: "Group transfer" or "Private airport transfer". */
   transfer?: string;
+  /** Occupancy choice: "Solo" or "Couple". */
+  occupancy?: string;
   /** Selected optional add-on labels. */
   addOns?: string[];
   notes?: string;
@@ -94,6 +110,7 @@ export function buildWhatsAppMessage(d: WhatsAppPreferencesData): string {
     `Hotel: ${d.hotel?.trim() || "your choice"}`,
     `Tickets: ${d.tickets?.trim() || "not sure"}`,
   ];
+  if (d.occupancy?.trim()) lines.push(`Travelling: ${d.occupancy.trim()}`);
   if (d.addOns && d.addOns.length > 0) lines.push(`Add-ons: ${d.addOns.join(", ")}`);
   lines.push(`Extra nights: ${d.extraNights?.trim() || "none"}`);
   if (d.transfer?.trim()) lines.push(`Transfer: ${d.transfer.trim()}`);

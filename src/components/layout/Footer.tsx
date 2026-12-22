@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { SOCIAL_LINKS, WHATSAPP_LINK } from "@/config/social";
+import { features } from "@/config/features";
 import { openCookieSettings } from "@/lib/consent";
 import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import TrustpilotWidget from "@/components/ui/TrustpilotWidget";
@@ -38,6 +39,9 @@ export default function Footer() {
             <li><Link href="/anyma-egypt-2027" className="hover:text-accent-gold-ink transition-colors">Anyma Egypt 2027</Link></li> 
             <li><Link href="/starlight-festival-egypt" className="hover:text-accent-gold-ink transition-colors">Starlight Festival</Link></li> 
             <li><Link href="/zamna-egypt-travel" className="hover:text-accent-gold-ink transition-colors">Zamna Egypt</Link></li> 
+            {features.socialEscape && (
+              <li><Link href="/social-escape" className="hover:text-accent-gold-ink transition-colors">The Social Escape</Link></li>
+            )}
             <li><Link href="/pyramids-events" className="hover:text-accent-gold-ink transition-colors">Events by the Pyramids</Link></li> 
             <li><Link href="/events" className="hover:text-accent-gold-ink transition-colors">All Events</Link></li> 
           </ul> 

@@ -23,7 +23,7 @@ export default function FloatingWhatsAppFab() {
       rel="noopener noreferrer"
       className={`group fixed right-6 z-50 block h-14 w-14 rounded-full shadow-lg transition-[bottom] duration-300 ${positionClass}`}
       style={{ backgroundColor: GOLD }}
-      aria-label="Chat with us on WhatsApp"
+      aria-label="Chat with Syren on WhatsApp"
     >
       <span
         className="absolute inset-0 rounded-full animate-ping opacity-75"
@@ -36,7 +36,7 @@ export default function FloatingWhatsAppFab() {
       <div
         className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 translate-x-2 whitespace-nowrap rounded-md bg-black/80 px-3 py-1 text-xs text-white opacity-0 shadow transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
       >
-        Chat with us on WhatsApp
+        Chat with Syren on WhatsApp
       </div>
     </a>
   );

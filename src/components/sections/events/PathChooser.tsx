@@ -48,6 +48,7 @@ export default function PathChooser({
       id: "private",
       icon: Compass,
       title: "Private trip",
+      badge: undefined as string | undefined,
       body: "Your own dates and your own party, with Essentials, Signature or Egypt, the full experience.",
       href: privateHref,
       external: false,
@@ -58,7 +59,8 @@ export default function PathChooser({
           {
             id: "social",
             icon: Users,
-            title: "The Social Escape",
+            title: "Travel Together — The Social Escape",
+            badge: "Second Release" as string | undefined,
             body: "Solo travellers and couples who would like company around the show — a small-group departure with our team on the ground.",
             href: "/social-escape",
             external: false,
@@ -70,6 +72,7 @@ export default function PathChooser({
       id: "custom",
       icon: Sparkles,
       title: "Fully custom",
+      badge: undefined as string | undefined,
       body: "Tell us how you like to travel and we will design the trip around you.",
       href: customHref,
       external: true,
@@ -100,8 +103,15 @@ export default function PathChooser({
             const Icon = path.icon;
             const inner = (
               <>
-                <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent-gold/40 bg-accent-gold/10">
-                  <Icon size={20} className="text-accent-gold-ink" aria-hidden />
+                <div className="flex items-center justify-between">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full border border-accent-gold/40 bg-accent-gold/10">
+                    <Icon size={20} className="text-accent-gold-ink" aria-hidden />
+                  </div>
+                  {path.badge && (
+                    <span className="inline-flex items-center rounded-full border border-accent-gold/40 bg-accent-gold/10 px-3 py-1 text-[10px] uppercase tracking-wider text-accent-gold-ink">
+                      {path.badge}
+                    </span>
+                  )}
                 </div>
                 <h3 className="mt-4 font-serif text-xl text-text-primary">{path.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-text-secondary">

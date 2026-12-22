@@ -19,7 +19,7 @@ improves the page but is not required.
 |---|---|---|---|---|---|---|
 | 1 | **Which package the USD 650 from-price applies to** (e.g. "Essentials, Anyma", or "NOT DECIDED") | A price may only be shown on a package it is confirmed for. Until this is set, every price shows "Price on request". | `fromPrice.appliesTo` in the package data → package cards, `StickyBookingPanel`, event pages | Mandatory to show any price | Package name + event slug | Owner |
 | 2 | **Single-supplement amount** (USD per person) or "do not publish" | Travelling solo may add a supplement; we cannot state it until you confirm. | Package notes / price basis line | Optional (if "do not publish", it stays hidden) | Amount in USD, e.g. `120` | Owner |
-| 3 | **Social Escape stay windows** (check-in / check-out, nights) | The Social Escape is built from **official event dates only**. Departure and arrival dates were **not supplied**, so the page shows "Arrival and departure dates confirmed when you enquire". | `stayWindows` in `src/data/socialEscape.ts` → Social Escape departure page | Mandatory to publish a departure date block | `{ checkIn: "YYYY-MM-DD", checkOut: "YYYY-MM-DD", nights: N }` per departure | Owner |
+| 3 | **Social Escape stay windows** (check-in / check-out, nights) | The Social Escape is now **published** from the official show dates only. Departure and arrival dates were **not supplied**, so the page shows "Arrival and departure dates confirmed when you enquire". Adding windows upgrades that line to real check-in/check-out dates. | `stayWindows` in `src/data/socialEscape.ts` → Social Escape departure page | Optional — the departure publishes without it | `{ checkIn: "YYYY-MM-DD", checkOut: "YYYY-MM-DD", nights: N }` per departure | Owner |
 | 4 | **Confirmed hotel names + room categories** | We only name hotels once confirmed for those dates. Until then we show "3 to 5 star, matched to your preference" and quote on enquiry. | Package inclusions, hotel-area guidance, FAQ "Which hotel will I stay in?" | Optional (honest state ships without them) | Hotel name, star rating, area, room type | Owner |
 | 5 | **Real photography** (hero, event, itinerary-day, room images) | No stock or AI images are used. Placeholders were removed; image slots hide when empty. | See §4 missing-image list | Optional but strongly recommended | JPG/WebP, 1600×900+ hero, 4:3 day cards | Owner / photographer |
 | 6 | **Festival reviews / testimonials** | Reviews are shown only when they are real and supplied. We never write or edit them. | `/reviews`, festival pages | Optional | Author, date, body, optional source link | Owner |
@@ -32,15 +32,21 @@ improves the page but is not required.
 
 ## 2. Launch blockers (cannot publish without these)
 
-1. **USD 650 package + single supplement** — unresolved, so every price stays
-   "Price on request". (Item 1 & 2 above.)
-2. **Social Escape departure data** — `src/data/socialEscape.ts` is empty, so the
-   feature flag stays **OFF** in production and the routes render an honest
-   "coming soon" empty state. (Item 3 above.)
+1. **USD 650 package + single supplement** — still unresolved. **OWNER INPUT
+   in FIX PASS 2 left the "applies to" field blank**, so this is treated as
+   **UNSET**: every package and the Social Escape show **"Price on request"**,
+   and this remains a launch blocker for showing any price. (Item 1 & 2 above.)
+2. **Single-supplement amount** — **not published** (owner input blank → "do not
+   publish"). The Social Escape states only "a single supplement may apply".
 3. **Legal entity details** — footer/legal pages show only what is supplied.
    (Item 8 above.)
 4. **Payment & cancellation policy text** — needed before any payment step is
    presented. (Item 7 above.)
+
+> Note: the **Social Escape departure is no longer a blocker.** It publishes by
+> design from the official show dates with "Arrival and departure dates
+> confirmed when you enquire"; stay windows, hosts and group size are **not**
+> required. See §5.
 
 ---
 
@@ -56,8 +62,8 @@ improves the page but is not required.
 | Itinerary timeline + illustrative banner | COMPLETE | `ItineraryTimeline` replaces text day cards; empty image slots hidden. |
 | Per-page SEO metadata (title/description/OG/Twitter) | COMPLETE | Generated from event data; legacy `meta-keywords` removed site-wide. |
 | Analytics `event_slug` + `product_line` | COMPLETE | Normalised in `src/lib/track.ts`; `path_choose` carries product line. |
-| Social Escape hub `/social-escape` | PLACEHOLDER (flagged OFF) | Renders honest empty state until a departure passes the gate. |
-| Social Escape departure `/social-escape/[eventSlug]` | PLACEHOLDER (flagged OFF) | Renders nothing public until required fields pass. |
+| Social Escape hub `/social-escape` | COMPLETE (LIVE) | Published from the official show dates; lists every departure that passes the gate; noindex only if the kill switch is set. |
+| Social Escape departure `/social-escape/[eventSlug]` | COMPLETE (LIVE) | First departure: ANYMA — ÆDEN MILLENNIUM. Required-fields gate passed; missing price shows "Price on request". |
 | Hotels data | PLACEHOLDER | Empty until real, confirmed hotels are supplied. |
 | Team data | PLACEHOLDER | Empty until real team assets are supplied. |
 | Reviews / testimonials | PLACEHOLDER | Shown only when real reviews are supplied. |
@@ -85,19 +91,23 @@ placeholder is shown publicly. Upload to the exact path to publish.
 
 ---
 
-## 5. How to enable Social Escape in production
+## 5. How to enable / disable Social Escape in production
 
 - **Variable:** `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE`
-- **Value:** `true` (exact string; anything else, including unset, = OFF)
+- **Default (unset):** **ON** — the flag is now read with `envFlagDefaultOn()`
+  (`process.env[name] !== "false"`), so Social Escape is **on by default in
+  code** and publishes after this deploy.
+- **Kill switch:** set it to the exact string `false` to turn the feature **OFF**.
 - **Where:** Vercel → Project → Settings → Environment Variables → **Production**
-- **Redeploy:** required — the flag is read at **build time**, so it only takes
-  effect after a new production build.
+- **Redeploy:** required — the flag is read at **build time**.
 
-**Current recommendation: leave it OFF.** `src/data/socialEscape.ts` is empty, so
-no departure passes the required-fields check (event dates, age 18+, transfer
-options, ticket policy, cancellation statement, price basis). Turning it on now
-would publish an empty, misleading section — so it stays OFF until at least one
-departure is filled in and passes the gate.
+When the kill switch is `false` the Social Escape pages return **noindex** and
+render a neutral notice instead of the departure content.
+
+The first departure — **The Social Escape — Solo & Couples Experience** for
+ANYMA — ÆDEN MILLENNIUM — is built from owner-supplied content only and passes
+the required-fields gate. **Stay windows, hosts and group size are not
+required** for it to publish.
 
 ---
 
@@ -111,3 +121,42 @@ departure is filled in and passes the gate.
   experience booking panel.
 - Social Escape: "our team on the ground" (no individual host), 18+, solo/couple
   only, no room-sharing with strangers.
+
+---
+
+## 7. Dates you must verify against the organiser (NOT changed in code)
+
+Two event dates disagree with the organiser's own posters. Per instruction, **no
+date was changed** — both are listed here for the owner to verify against the
+organiser and confirm which is correct.
+
+| Event | Card / site shows | Poster shows | Action |
+|---|---|---|---|
+| **Zamna Giza | 10th Anniversary World Tour** | `May 21–23, 2027` (3 nights) | **"21st & 22nd May 2027"** (poster) | Owner must verify against the organiser |
+| **Shakira Live Performance** | `April 2, 2027` | **"April 07"** (poster) | Owner must verify against the organiser |
+
+---
+
+## 8. Itinerary verification flag (`verified`)
+
+Each tier itinerary carries an `itineraryVerified` flag (default **`false`**). The
+banner "Illustrative itinerary. Final plan confirmed in writing." is shown **only
+while the flag is `false`**.
+
+- Flip `itineraryVerified` to `true` **per tier** once the owner has confirmed that
+  tier's day-by-day is final.
+- Data locations: `src/data/packageTemplates.ts` and the festival itineraries
+  loaded via `src/lib/packageStore.ts` (`contentDayToItineraryDay()`).
+- Currently **all tiers are `false`** — banner shown, as intended.
+
+---
+
+## 9. Performance (PageSpeed Insights)
+
+Run PageSpeed Insights on the two highest-traffic templates and record **LCP, CLS
+and INP** before scaling traffic:
+
+- `/events`
+- `/anyma-egypt-2027`
+
+Results to be pasted here once the owner runs the audit on the live URLs.

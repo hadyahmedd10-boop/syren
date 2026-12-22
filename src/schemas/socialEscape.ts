@@ -19,7 +19,7 @@
  */
 
 import { z } from "zod";
-import { fromPriceSchema, isoDate, nonEmpty } from "@/schemas/common";
+import { PRICE_BASIS, fromPriceSchema, isoDate, nonEmpty } from "@/schemas/common";
 
 export const occupancyOptionSchema = z.enum(["solo", "couple"]);
 export type OccupancyOption = z.infer<typeof occupancyOptionSchema>;
@@ -55,12 +55,32 @@ export const socialEscapeStayWindowSchema = z.object({
 });
 export type SocialEscapeStayWindow = z.infer<typeof socialEscapeStayWindowSchema>;
 
+/**
+ * One illustrative day of a Social Escape itinerary, shaped for the shared
+ * `ItineraryTimeline`. `badge` is one of Group / Optional / Free time. No
+ * timings, venues or activities are invented here — every line comes from the
+ * owner's supplied content. The departure page always shows the honest
+ * "Illustrative itinerary" banner while no day plan is confirmed.
+ */
+export const socialEscapeItineraryDaySchema = z.object({
+  day: z.number().int().positive(),
+  title: nonEmpty,
+  description: nonEmpty,
+  badge: nonEmpty.optional(),
+  items: z.array(nonEmpty).optional(),
+});
+export type SocialEscapeItineraryDay = z.infer<typeof socialEscapeItineraryDaySchema>;
+
 export const socialEscapeDepartureSchema = z.object({
   id: nonEmpty,
+  /** Product name shown to guests, e.g. "The Social Escape — Solo & Couples Experience". */
+  name: nonEmpty,
   eventSlug: nonEmpty,
   dates: z.object({ start: isoDate, end: isoDate }),
   /** Human-readable event dates, e.g. "19 & 26 March 2027". */
   displayDates: nonEmpty,
+  /** The one allowed price basis. A price may still be UNSET (fromPrice null). */
+  priceBasis: z.literal(PRICE_BASIS).default(PRICE_BASIS),
   /** Owner-filled arrival/departure windows. Empty = confirmed on enquiry. */
   stayWindows: z.array(socialEscapeStayWindowSchema).default([]),
   /** e.g. "Second Release". A label only — never a scarcity claim. */
@@ -73,6 +93,9 @@ export const socialEscapeDepartureSchema = z.object({
   paymentSchedule: z.array(nonEmpty).optional(),
   cancellationStatement: nonEmpty.default(CANCELLATION_STATEMENT),
   onGroundTeamStatement: nonEmpty,
+  /** Illustrative day-by-day. Required to publish; rendered with the timeline. */
+  itinerary: z.array(socialEscapeItineraryDaySchema).default([]),
+  /** Optional link to a stored itinerary id. */
   itineraryId: nonEmpty.optional(),
   fromPrice: fromPriceSchema.nullable().default(null),
   /** Owner-set. A departure is only publishable when true AND valid. */
@@ -82,18 +105,24 @@ export type SocialEscapeDeparture = z.infer<typeof socialEscapeDepartureSchema>;
 
 /**
  * Required fields that must all be present for a departure to be publishable.
- * A departure missing any of these stays off the site (routes can show a neutral
- * "coming soon"), even if `published` is true.
+ * Deliberately does NOT require stay windows, hosts or a group size — a
+ * departure is publishable from the owner's confirmed content alone, with the
+ * price left as "Price on request" when no verified amount exists. A departure
+ * missing any of these stays off the site, even if `published` is true.
  */
 export const SOCIAL_ESCAPE_REQUIRED_FIELDS = [
+  "name",
   "eventSlug",
   "dates",
   "displayDates",
+  "releaseLabel",
+  "priceBasis",
   "transferOptions",
   "occupancyOptions",
   "ticketPolicy",
   "cancellationStatement",
   "onGroundTeamStatement",
+  "itinerary",
 ] as const;
 
 export type PublishableResult =

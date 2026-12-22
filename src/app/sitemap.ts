@@ -5,6 +5,8 @@ import { excursions } from "@/data/excursions";
 import { destinations } from "@/data/destinations";
 import { isBespokeLandingSlug } from "@/data/festivalPackages";
 import { isEventUpcoming } from "@/lib/eventUtils";
+import { features } from "@/config/features";
+import { getPublishableDepartures } from "@/data/socialEscape";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://www.syrentravel.com";
@@ -108,6 +110,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
+  // The Social Escape is a separate path, published only while its flag is on.
+  const socialEscapeEntries: MetadataRoute.Sitemap = features.socialEscape
+    ? [
+        {
+          url: `${base}/social-escape`,
+          lastModified: now,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+        },
+        ...Array.from(new Set(getPublishableDepartures().map((d) => d.eventSlug))).map((eventSlug) => ({
+          url: `${base}/social-escape/${eventSlug}`,
+          lastModified: now,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+        })),
+      ]
+    : [];
+
   return [
     ...staticEntries,
     ...pyramidsEventsEntries,
@@ -116,5 +136,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...excursionEntries,
     ...destinationEntries,
     ...generatedFestivalEntries,
+    ...socialEscapeEntries,
   ];
 }

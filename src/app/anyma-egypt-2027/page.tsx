@@ -4,6 +4,7 @@ import FestivalLanding from "@/components/sections/festival/FestivalLanding";
 import ShowDateSelector from "@/components/sections/festival/ShowDateSelector";
 import { getFestivalImage, getFestivalImageUrl, getOfficialEventUrl } from "@/lib/festivalMeta";
 import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
+import { features } from "@/config/features";
 import { events } from "@/data/events";
 
 const PATH = "/anyma-egypt-2027";
@@ -142,6 +143,9 @@ export default function AnymaEgypt2027Page() {
       }}
       related={[
         { href: "/events/anyma-pyramids", label: "Anyma Pyramids event details" },
+        ...(features.socialEscape
+          ? [{ href: "/social-escape", label: "The Social Escape — solo & couples" }]
+          : []),
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
         { href: "/egypt-festival-travel-guide", label: "Egypt festival travel guide" },
         { href: "/where-to-stay-cairo-giza-festivals", label: "Where to stay for the festival" },

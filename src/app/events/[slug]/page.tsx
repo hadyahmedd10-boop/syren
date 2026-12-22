@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ArrowRight, Calendar, Check, MapPin, Ticket } from "lucide-react";
 import SafeImage from "@/components/ui/SafeImage";
 import Image from "next/image";
 import Link from "next/link";
@@ -208,6 +209,14 @@ export default async function EventDetailPage({ params }: Props) {
                 <span className="syren-pill bg-surface-2/80 border border-border text-text-primary/90">{event.minAge}</span>
               )}
             </div>
+            {isEventUpcoming(event) && !event.excludeFromPackages && (
+              <Link
+                href={getLandingPathForEventSlug(event.slug)}
+                className="syren-btn mt-5 inline-flex"
+              >
+                View travel packages
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -225,21 +234,21 @@ export default async function EventDetailPage({ params }: Props) {
               <div className="rounded-2xl border border-accent-gold/40 bg-surface/30 p-6 divide-y divide-border/30">
                 <div className="pb-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>ðŸ“…</span>
+                    <Calendar size={18} className="text-accent-gold-ink" aria-hidden />
                     <span className="font-serif">Date & Time</span>
                   </div>
                   <div className="mt-2">
                     {(event.displayDate ?? event.date) && <div className="font-serif text-xl text-text-primary">{event.displayDate ?? event.date}</div>}
                     <div className="text-sm text-text-secondary">
                       {event.time && <span>{event.time}</span>}
-                      {event.time && event.duration && <span> Â· </span>}
+                      {event.time && event.duration && <span> &middot; </span>}
                       {event.duration && <span>{event.duration}</span>}
                     </div>
                   </div>
                 </div>
                 <div className="py-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>ðŸ“</span>
+                    <MapPin size={18} className="text-accent-gold-ink" aria-hidden />
                     <span className="font-serif">Location</span>
                   </div>
                   <div className="mt-2">
@@ -249,7 +258,7 @@ export default async function EventDetailPage({ params }: Props) {
                 </div>
                 <div className="pt-4">
                   <div className="flex items-center gap-2 text-text-primary">
-                    <span aria-hidden>ðŸŽŸï¸</span>
+                    <Ticket size={18} className="text-accent-gold-ink" aria-hidden />
                     <span className="font-serif">Tickets & Packages</span>
                   </div>
                   <div className="mt-3 flex flex-col gap-2.5">
@@ -441,8 +450,9 @@ export default async function EventDetailPage({ params }: Props) {
               <p className="text-text-secondary mb-6">{event.curatedPackage.description}</p>
               <ul className="grid md:grid-cols-2 gap-3 mb-6">
                 {event.curatedPackage.inclusions.map((inc) => (
-                  <li key={inc} className="text-text-secondary">
-                    âœ“ {inc}
+                  <li key={inc} className="flex items-start gap-2 text-text-secondary">
+                    <Check size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
+                    <span>{inc}</span>
                   </li>
                 ))}
               </ul>
@@ -451,31 +461,31 @@ export default async function EventDetailPage({ params }: Props) {
               <BookingTrigger
                 title={event.slug === "exit-festival" ? "Exit at the Pyramids Package" : event.title}
                 slug={event.slug}
-                buttonLabel={event.slug === "exit-festival" ? "Reserve Your Exit Package â†’" : "Reserve Now â†’"}
+                buttonLabel={event.slug === "exit-festival" ? "Reserve Your Exit Package →" : "Reserve Now →"}
               />
               {event.slug === "exit-festival" && (
                 <Link href="/experiences/exit-at-the-pyramids" className="syren-btn-secondary w-full md:w-auto text-center">
-                  View Full Package Details â†’
+                  View Full Package Details <ArrowRight size={16} className="ml-1 inline" aria-hidden />
                 </Link>
               )}
               {event.slug === "exit-festival" && (
                 <Link href="/exit-festival-egypt" className="text-accent-gold-ink text-sm hover:underline text-center md:text-left">
-                  View Full Experience Guide â†’
+                  View Full Experience Guide <ArrowRight size={16} className="ml-1 inline" aria-hidden />
                 </Link>
               )}
               {event.slug === "exit-festival" && (
                 <div className="mt-4 flex flex-col gap-2">
                   <a href="/experiences/exit-cairo-festival-hurghada" className="text-accent-gold-ink text-sm hover:underline">
-                    â†’ Cairo + Festival + Red Sea (9 nights)
+                    <ArrowRight size={16} className="mr-1 inline" aria-hidden /> Cairo + Festival + Red Sea (9 nights)
                   </a>
                   <a href="/experiences/exit-festival-pyramids-only" className="text-accent-gold-ink text-sm hover:underline">
-                    â†’ Festival Only — Pyramids Hotel & Transfers (4 nights)
+                    <ArrowRight size={16} className="mr-1 inline" aria-hidden /> Festival Only — Pyramids Hotel & Transfers (4 nights)
                   </a>
                 </div>
               )}
               {event.slug !== "exit-festival" && (
                 <Link href="/experiences" className="syren-btn-secondary w-full md:w-auto">
-                  Explore Experiences â†’
+                  Explore Experiences <ArrowRight size={16} className="ml-1 inline" aria-hidden />
                 </Link>
               )}
             </div>
@@ -500,7 +510,7 @@ export default async function EventDetailPage({ params }: Props) {
       </section>
       <div className="container-x mx-auto max-w-7xl px-6 py-4">
         <Link href="/events" className="text-sm text-accent-gold-ink hover:underline">
-          â† Back to Events
+          <ArrowRight size={16} className="mr-1 inline rotate-180" aria-hidden /> Back to Events
         </Link>
       </div>
     </main>

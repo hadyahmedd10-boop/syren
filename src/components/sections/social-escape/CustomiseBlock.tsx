@@ -9,7 +9,7 @@ type Props = {
   /** Page path used for analytics attribution. */
   page: string;
   eventTitle?: string;
-  /** Human-readable event dates, e.g. "19 & 26 March 2027". */
+  /** Human-readable show dates, e.g. "19 & 26 March 2027". */
   dates?: string;
   heading?: string;
   body?: string;
@@ -18,6 +18,10 @@ type Props = {
 
 type Occupancy = "solo" | "couple";
 type Transfer = "group" | "private";
+
+/** What a guest can ask us to customise. Carried into the WhatsApp message. */
+const CUSTOMISATION_LIST =
+  "dates, hotel, budget, extra nights, private experiences, optional excursions, occupancy, special requests";
 
 const OCCUPANCY_CHOICES: { value: Occupancy; label: string }[] = [
   { value: "solo", label: "Solo traveller" },
@@ -67,7 +71,7 @@ export default function CustomiseBlock({
   eventTitle,
   dates,
   heading = "Customise Your Experience",
-  body = "Tell us how you like to travel and we will shape the departure around you. Solo travellers and couples only.",
+  body = "Want to customise your experience? Speak directly with our travel team and let us create a trip that suits you.",
   className = "",
 }: Props) {
   const [occupancy, setOccupancy] = useState<Occupancy | "">("");
@@ -80,6 +84,7 @@ export default function CustomiseBlock({
     productLine: "social",
     occupancy: occupancy || undefined,
     transfer: transfer || undefined,
+    customisation: CUSTOMISATION_LIST,
   });
 
   return (
@@ -144,10 +149,10 @@ export default function CustomiseBlock({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackSiteEvent("whatsapp_click", page)}
+            onClick={() => trackSiteEvent("whatsapp_click", page, "social")}
             className="syren-btn mt-6 inline-flex justify-center"
           >
-            Customise on WhatsApp
+            Customise Your Experience
           </a>
         </div>
       </div>

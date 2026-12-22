@@ -14,7 +14,7 @@ live site.
 | Single WhatsApp config | COMPLETE | `src/config/whatsapp.ts`; number exists in exactly one place. |
 | `waLink()` + `buildWhatsAppUrl(context)` | COMPLETE | Context-aware, encoded links. |
 | Inline WhatsApp link migration | COMPLETE | All 15 files migrated with no intent change; `src/lib/whatsapp.ts` removed. |
-| `features.socialEscape` flag | COMPLETE | Default OFF; `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE=true` to enable. |
+| `features.socialEscape` flag | COMPLETE | **Default ON in code** (`envFlagDefaultOn()`); `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE=false` is the kill switch. |
 | `siteConfig` | COMPLETE | Brand, contact, legal, social, analytics IDs. Owner-only fields are `null` (hidden until supplied). |
 | Analytics IDs single source | COMPLETE | GA4 `G-119ZX0583F` + Clarity `vt8xkvfec3`, read from `siteConfig` (env-overridable). |
 | Data models + Zod schemas | COMPLETE | `travelOption`, `hotel`, `itinerary`/`itineraryDay`/`itineraryItem`, `review`, `teamMember`, `socialEscapeDeparture`. |
@@ -32,12 +32,14 @@ states, transfer capture. Commit `415053a`.
 `FestivalLanding` + `PackageSections` (packages, itinerary, comparison, add-ons,
 customise CTA, getting there, booking steps, FAQ, related, sources).
 
-## Phase 4 — Social Escape (flagged) — COMPLETE (OFF in production)
+## Phase 4 — Social Escape — COMPLETE (LIVE)
 
 `/social-escape` hub + `/social-escape/[eventSlug]` departure page, gated by
 `checkSocialEscapeDeparture()`. `CustomiseBlock` ("Customise Your Experience")
 opens WhatsApp through `buildWhatsAppUrl`. Share-able `stayWindows` data field
-added. Navbar link appears only when the flag is on.
+supported. Navbar + footer links appear when the flag is on (default ON). First
+departure published: **The Social Escape — Solo & Couples Experience** for
+ANYMA — ÆDEN MILLENNIUM.
 
 ## Phase 5 — Components — COMPLETE
 
@@ -79,13 +81,26 @@ pre-existing lint errors remain (see below) — they are not regressions.
 ## Known non-code blockers (owner input)
 
 - Which package the **USD 650** from-price applies to, and the **single-supplement
-  amount** (until then every price stays "Price on request").
-- **Social Escape departure data** (`stayWindows`, ticket policy, on-ground
-  statement) — flag stays OFF until at least one departure passes the gate.
+  amount**. FIX PASS 2 left the "applies to" field blank → treated as **UNSET**,
+  so every price stays **"Price on request"**.
+- The single-supplement amount is **not published** (owner input blank).
 - Confirmed **hotel names**, **room categories**, **team photos**, **payment and
   cancellation policies**, **company legal details**.
 
 All tracked, with what/why/where/format/who, in `docs/HANDOVER.md`.
+
+## FIX PASS 2 — COMPLETE
+
+| Item | Status | Notes |
+|---|---|---|
+| Section 1 — remove "Book travel package" from event **listing** cards | COMPLETE | Card is a single link; buttons kept **inside** event pages + sticky bar. |
+| Section 2 — scrub symbols/placeholders/link text | COMPLETE | Headless audit (390/1440 px): `flags: []` on all six routes. Before/after in `docs/SCRUB.md`. |
+| Section 3 — Events catalogue server-rendered + data-driven metadata | COMPLETE | Upcoming/past lists in server HTML; title year range from data. |
+| Section 4 — Anyma/Starlight/Zamna content defects | COMPLETE | Add-ons → "Available on request, quoted separately"; single Concert tickets row; itinerary `verified` flag; data-driven "Last updated". |
+| Section 5 — poster dates | REPORTED ONLY | Zamna & Shakira mismatches listed in `docs/HANDOVER.md` §7 — **no date changed**. |
+| Section 6 — Social Escape shipped | COMPLETE | Flag default ON; departure published; PathChooser, nav/footer, enquiry capture, SEO + structured data. |
+| Section 7 — live verification | COMPLETE | See the report table in the final reply + `/api/version`. |
+| Section 8 — report | COMPLETE | This file + `docs/HANDOVER.md` + `docs/SCRUB.md`. |
 
 ## Pre-existing issues (not regressions)
 

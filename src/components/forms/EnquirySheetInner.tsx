@@ -22,11 +22,13 @@ import {
   EXTRA_NIGHTS_CHOICES,
   HOTEL_CHOICES,
   HOTEL_HELPER_TEXT,
+  OCCUPANCY_CHOICES,
   PACKAGE_CHOICES,
   TICKET_CHOICES,
   TRANSFER_CHOICES,
   TRANSFER_HELPER_TEXT,
   buildWhatsAppMessage,
+  occupancyLabel,
   transferLabel,
 } from "@/lib/enquiry";
 import {
@@ -138,6 +140,7 @@ export default function EnquirySheetInner({
   const [tickets, setTickets] = useState("");
   const [extraNights, setExtraNights] = useState("");
   const [transfer, setTransfer] = useState("");
+  const [occupancy, setOccupancy] = useState("");
   const [addOns, setAddOns] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
 
@@ -209,6 +212,7 @@ export default function EnquirySheetInner({
         tickets,
         extraNights,
         transfer: transfer ? transferLabel(transfer) : undefined,
+        occupancy: occupancy ? occupancyLabel(occupancy) : undefined,
         addOns: addOnLabels,
         notes: composedNotes,
         name,
@@ -222,6 +226,7 @@ export default function EnquirySheetInner({
       tickets,
       extraNights,
       transfer,
+      occupancy,
       addOnLabels,
       composedNotes,
       name,
@@ -312,6 +317,7 @@ export default function EnquirySheetInner({
         if (typeof d.tickets === "string") setTickets(d.tickets);
         if (typeof d.extraNights === "string") setExtraNights(d.extraNights);
         if (typeof d.transfer === "string") setTransfer(d.transfer);
+        if (typeof d.occupancy === "string") setOccupancy(d.occupancy);
         if (Array.isArray(d.addOns)) setAddOns(d.addOns as string[]);
         if (typeof d.notes === "string") setNotes(d.notes);
         if (typeof d.destinations === "string") setDestinations(d.destinations);
@@ -347,6 +353,7 @@ export default function EnquirySheetInner({
           tickets,
           extraNights,
           transfer,
+          occupancy,
           addOns,
           notes,
           destinations,
@@ -371,6 +378,7 @@ export default function EnquirySheetInner({
     tickets,
     extraNights,
     transfer,
+    occupancy,
     addOns,
     notes,
     destinations,
@@ -471,6 +479,7 @@ export default function EnquirySheetInner({
       tickets: tickets || undefined,
       extra_nights: extraNights || undefined,
       transfer: transferLabel(transfer) || undefined,
+      occupancy: occupancyLabel(occupancy) || undefined,
       add_ons: addOnLabels.length ? addOnLabels : undefined,
       notes: composedNotes || undefined,
     },
@@ -863,6 +872,32 @@ export default function EnquirySheetInner({
 
                   <div>
                     <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-white/60">
+                      Solo or couple
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {OCCUPANCY_CHOICES.map((c) => (
+                        <Chip
+                          key={c.value}
+                          active={occupancy === c.value}
+                          onClick={() => {
+                            setOccupancy((cur) => (cur === c.value ? "" : c.value));
+                            track("occupancy_selected", {
+                              occupancy: c.value,
+                              source: sourceTag ?? "enquiry_sheet",
+                            });
+                          }}
+                        >
+                          {c.label}
+                        </Chip>
+                      ))}
+                    </div>
+                    <p className="mt-2 text-xs text-white/60">
+                      We do not match roommates — solo and couple occupancy only.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="mb-2 text-[11px] uppercase tracking-[0.2em] text-white/60">
                       Airport transfer
                     </p>
                     <div className="flex flex-wrap gap-2">
@@ -870,7 +905,13 @@ export default function EnquirySheetInner({
                         <Chip
                           key={c.value}
                           active={transfer === c.value}
-                          onClick={() => setTransfer((cur) => (cur === c.value ? "" : c.value))}
+                          onClick={() => {
+                            setTransfer((cur) => (cur === c.value ? "" : c.value));
+                            track("transfer_choice_selected", {
+                              transfer: c.value,
+                              source: sourceTag ?? "enquiry_sheet",
+                            });
+                          }}
                         >
                           {c.label}
                         </Chip>

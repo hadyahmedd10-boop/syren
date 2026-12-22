@@ -75,12 +75,13 @@ export default function FestivalItinerary({ packages, page }: Props) {
 
       <ItineraryTimeline
         key={active.id}
-        illustrative
+        illustrative={!active.itineraryVerified}
         days={active.itinerary.map((day) => ({
           day: day.day,
           title: day.title,
           description: day.description,
           badge: day.badge,
+          items: day.items,
           images: day.images?.map((image) => ({ url: image.url, alt: image.alt })),
         }))}
       />
