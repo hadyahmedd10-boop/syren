@@ -4,6 +4,29 @@ Notable changes, grouped by delivery phase. Newest first.
 
 ---
 
+## PASS 4 fix — owner-supplied festival photos + short package intros
+
+### Added
+- Owner-supplied event photos registered in `src/lib/images.ts`
+  (`EVENT_IMAGES`): `anyma-egypt-2027`, `starlight-festival-2027`; and
+  `HERO_IMAGES.festivalTravel`.
+
+### Changed
+- `/anyma-egypt-2027` hero, OG and Twitter image now use the dedicated Anyma
+  photo (was `anyma-pyramids`).
+- `/starlight-festival-egypt` event + `festivalMeta` override point at the new
+  Starlight 2027 photo.
+- `/festival-travel-egypt` hub hero, OG and Twitter image use the new Festival
+  Travel photo (was `home`).
+- Packages-section `summary` shortened to a single exciting line on the Anyma,
+  Zamna, Starlight, Shakira and generated `festival-travel-egypt/[slug]` pages.
+
+### Fixed
+- Dead `public/images/events/exit-festival.png` reference replaced with the
+  `Exit-at-the-Pyramids` asset (registry + `/exit-festival-egypt` OG image).
+
+---
+
 ## PASS 4 — "Group Travel Experience" rename, package cards & inclusions dialog
 
 ### Added
