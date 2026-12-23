@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/zamna-egypt-travel", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/anyma-egypt-2027", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/starlight-festival-egypt", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/shakira-egypt-2027", priority: 0.9, changeFrequency: "weekly" as const },
+    { path: "/solo-travel-egypt-festivals", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/sandbox-festival-egypt", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/things-to-do-cairo", priority: 0.8, changeFrequency: "weekly" as const },
     { path: "/egypt-travel-europe", priority: 0.8, changeFrequency: "weekly" as const },

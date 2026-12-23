@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CUSTOMISE_CTA, CUSTOMISE_NOTE } from "@/data/packageTemplates";
 import { buildWhatsAppUrl } from "@/config/whatsapp";
 import { trackSiteEvent } from "@/lib/site-events";
 import { track } from "@/lib/analytics";
@@ -13,6 +14,8 @@ type Props = {
   dates?: string;
   heading?: string;
   body?: string;
+  /** Optional anchor id (e.g. the first block is the hero's "Customise" target). */
+  id?: string;
   className?: string;
 };
 
@@ -50,7 +53,7 @@ function Chip({
       className={`min-h-[44px] rounded-full border px-4 py-2 text-sm transition-colors ${
         active
           ? "border-accent-gold bg-accent-gold/15 text-accent-gold-ink"
-          : "border-white/20 text-white/80 hover:border-accent-gold/50"
+          : "border-border text-text-secondary hover:border-accent-gold/50 hover:text-text-primary"
       }`}
     >
       {children}
@@ -71,7 +74,8 @@ export default function CustomiseBlock({
   eventTitle,
   dates,
   heading = "Customise Your Experience",
-  body = "Want to customise your experience? Speak directly with our travel team and let us create a trip that suits you.",
+  body = CUSTOMISE_NOTE,
+  id,
   className = "",
 }: Props) {
   const [occupancy, setOccupancy] = useState<Occupancy | "">("");
@@ -138,7 +142,7 @@ export default function CustomiseBlock({
                     }}
                   >
                     {choice.label}
-                    <span className="ml-2 text-xs text-white/50">{choice.helper}</span>
+                    <span className="ml-2 text-xs text-text-secondary">{choice.helper}</span>
                   </Chip>
                 ))}
               </div>
@@ -152,7 +156,7 @@ export default function CustomiseBlock({
             onClick={() => trackSiteEvent("whatsapp_click", page, "social")}
             className="syren-btn mt-6 inline-flex justify-center"
           >
-            Customise Your Experience
+            {CUSTOMISE_CTA}
           </a>
         </div>
       </div>

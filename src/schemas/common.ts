@@ -28,11 +28,13 @@ export const productLineSchema = z.enum(["private", "social", "custom"]);
 export type ProductLine = z.infer<typeof productLineSchema>;
 
 /**
- * The single published price basis. Everything quoted is per person, based on
- * two guests sharing one room. A single supplement may apply and is never
- * published unless the owner supplies the amount.
+ * The single published price basis. Private packages are quoted per person;
+ * the owner has not yet confirmed whether that is a 2-sharing basis, so no
+ * "2 sharing" or "single supplement" wording is published on private packages
+ * (see `priceBasisConfirmed`). A single supplement is never published unless
+ * the owner supplies the amount.
  */
-export const PRICE_BASIS = "per person, 2 sharing" as const;
+export const PRICE_BASIS = "per person" as const;
 
 export const fromPriceSchema = z.object({
   amount: z.number().positive(),
@@ -64,17 +66,13 @@ export type TravelOption = z.infer<typeof travelOptionSchema>;
 
 /**
  * Formats a verified price for display, or returns the honest fallback.
- * Never renders an unverified amount.
+ * Never renders an unverified amount. Display form: "Starting from USD 650 per person".
  */
 export function formatFromPrice(
   price: FromPrice | null | undefined,
   fallback = "Price on request"
 ): string {
   if (!price || !price.verified || !price.amount) return fallback;
-  const formatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: price.currency,
-    maximumFractionDigits: 0,
-  }).format(price.amount);
-  return `From ${formatted} ${price.basis}`;
+  const amount = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(price.amount);
+  return `Starting from ${price.currency} ${amount} ${price.basis}`;
 }

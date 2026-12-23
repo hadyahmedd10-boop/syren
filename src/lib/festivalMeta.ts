@@ -33,16 +33,16 @@ export function getFestivalImageUrl(eventSlug: string): string {
 /**
  * Optional DISTINCT image per package tier.
  *
- * Every tier of one event currently shares a single event photo, which reads as
- * a duplicate on the package grid. Rather than reuse the same photo three times
- * (and never substitute stock or AI imagery), a tier image is rendered only when
- * the owner supplies a real, tier-specific photo here. Until then the image slot
- * on the package card is hidden. See docs/HANDOVER.md → photography.
+ * A tier image is used only when the owner supplies a real, tier-specific photo
+ * here. When none is supplied the card falls back to the EVENT image (§2.4), so
+ * every package card still carries a real photo of that event — never stock or
+ * AI imagery. Tier-specific crops and a subtle tier-tinted scrim (applied by the
+ * card) keep the three cards from reading as a duplicate.
  */
 const FESTIVAL_TIER_IMAGE_BY_EVENT_SLUG: Record<string, Partial<Record<string, string>>> = {};
 
 export function getFestivalTierImage(eventSlug: string, tier: string): string | null {
-  return FESTIVAL_TIER_IMAGE_BY_EVENT_SLUG[eventSlug]?.[tier] ?? null;
+  return FESTIVAL_TIER_IMAGE_BY_EVENT_SLUG[eventSlug]?.[tier] ?? getFestivalImageUrl(eventSlug);
 }
 
 /** Image for a generated festival page — the event's own hero, with a fallback. */

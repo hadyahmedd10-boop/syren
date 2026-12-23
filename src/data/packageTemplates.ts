@@ -91,6 +91,13 @@ export interface FestivalPackage {
   priceFrom: number | null;
   currency: "USD";
   priceNote: string;
+  /**
+   * True only when the owner has confirmed the basis of `priceFrom` (e.g.
+   * whether it is a 2-sharing price and what a single supplement would be).
+   * While false the card never publishes "2 sharing" or "single supplement"
+   * wording. See docs/HANDOVER.md.
+   */
+  priceBasisConfirmed: boolean;
   deposit: string | null;
   status: PackageStatus;
   ctaLabel: string;
@@ -115,6 +122,8 @@ export interface TierOverride {
   stayWindows?: StayWindow[];
   hotelOptions?: HotelOption[];
   priceFrom?: number | null;
+  /** Owner confirmation that the price basis (incl. any 2-sharing basis) is settled. */
+  priceBasisConfirmed?: boolean;
   deposit?: string | null;
   status?: PackageStatus;
   extraIncludes?: PackageInclusion[];
@@ -154,6 +163,12 @@ export const PACKAGE_NOTES: string[] = [
   "Extending your stay is available. Ask us for a quote.",
   "Hotel details and prices are shared when you enquire.",
 ];
+
+/**
+ * The one line shown beneath every published price (§2 OWNER INPUT). It does
+ * not state a sharing basis — the owner has not confirmed that yet.
+ */
+export const PRICE_CONFIRMED_LINE = "Final price confirmed in writing before payment";
 
 /** Gold-bordered customise note, shown under the itinerary above the FAQ. */
 export const CUSTOMISE_NOTE =
@@ -792,6 +807,7 @@ function buildPackage(event: Event, tier: PackageTier, override?: TierOverride):
     priceFrom: override?.priceFrom ?? null,
     currency: "USD",
     priceNote: "Price on request",
+    priceBasisConfirmed: override?.priceBasisConfirmed ?? false,
     deposit: override?.deposit ?? null,
     status: isFull ? "enquire" : override?.status ?? "enquire",
     ctaLabel: "Start planning my trip",

@@ -78,6 +78,12 @@ export interface Event {
    * "Last updated" line on the event's travel page so it is never hand-typed.
    */
   lastReviewed?: string;
+  /**
+   * True when the published show date still needs verification against an
+   * official source (e.g. the poster may differ). Surfaced to the owner in
+   * docs/HANDOVER.md; never shown as a public claim.
+   */
+  needsVerification?: boolean;
   seoTitle: string;
   seoDescription: string;
   curatedPackage: {
@@ -120,6 +126,14 @@ export const events: Event[] = [
     galleryImages: [EVENT_IMAGES["zamna-giza"]],
     isFeatured: true,
     isPopular: true,
+    travelOptions: [
+      {
+        productLine: "social",
+        departureId: "social-escape-zamna-giza-10th-anniversary",
+        status: "ask",
+        fromPrice: null,
+      },
+    ],
     seoTitle: "Zamna Giza | 10th Anniversary World Tour at Pyramids",
     seoDescription:
       "Come for Zamna. Experience Egypt. Zamna returns to the Pyramids of Giza for its third edition in Egypt, celebrating its 10th Anniversary World Tour.",
@@ -285,10 +299,21 @@ export const events: Event[] = [
     time: "20:00",
     lineup: ["Shakira", "Opening Act"],
     ticketUrl: "https://ticketegypt.venflare.com/events/6f9c1782-c4d5-4f9a-b2b1-29372e2bdda9",
-    heroImage: EVENT_IMAGES["shakira-live-performance"] ?? "/images/placeholder.jpg",
+    heroImage: EVENT_IMAGES["shakira-live-performance"],
     galleryImages: [EVENT_IMAGES["shakira-live-performance"]],
     isFeatured: true,
     isPopular: true,
+    // The poster may read 07 April; Syren's event card shows 2 April, so the
+    // published date needs owner verification. See docs/HANDOVER.md.
+    needsVerification: true,
+    travelOptions: [
+      {
+        productLine: "social",
+        departureId: "social-escape-shakira-live-performance",
+        status: "ask",
+        fromPrice: null,
+      },
+    ],
     seoTitle: "Shakira Live in Egypt | Premium Access",
     seoDescription:
       "Enjoy Shakira live with Syren’s premium tickets and concierge travel planning.",
@@ -914,6 +939,14 @@ export const events: Event[] = [
     galleryImages: [EVENT_IMAGES["exit-festival"] ?? "/images/placeholder.jpg"],
     isFeatured: true,
     isPopular: true,
+    travelOptions: [
+      {
+        productLine: "social",
+        departureId: "social-escape-starlight-festival-2027",
+        status: "ask",
+        fromPrice: null,
+      },
+    ],
     seoTitle: "Starlight Festival 2027 | Pyramids of Giza",
     seoDescription:
       "Starlight Festival at the Great Pyramids of Giza, November 5–6, 2027. Book luxury travel packages with Syren Egypt.",

@@ -188,7 +188,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
               </h2>
               <p className="mt-2 max-w-2xl text-text-secondary">
                 Hotels near the Pyramids, private airport transfers and a 24/7 WhatsApp concierge for
-                Anyma, the Starlight Festival and Zamna.
+                Anyma, the Starlight Festival, Zamna and Shakira.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -203,6 +203,9 @@ export default async function EventsPage({ searchParams }: { searchParams: Searc
               </Link>
               <Link href="/zamna-egypt-travel" className="syren-btn-secondary">
                 Zamna
+              </Link>
+              <Link href="/shakira-egypt-2027" className="syren-btn-secondary">
+                Shakira
               </Link>
             </div>
           </div>

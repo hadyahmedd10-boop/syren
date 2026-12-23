@@ -59,10 +59,10 @@ export default function PathChooser({
           {
             id: "social",
             icon: Users,
-            title: "Travel Together — The Social Escape",
+            title: "The Social Escape",
             badge: "Second Release" as string | undefined,
             body: "Solo travellers and couples who would like company around the show — a small-group departure with our team on the ground.",
-            href: "/social-escape",
+            href: eventSlug ? `/social-escape/${eventSlug}` : "/social-escape",
             external: false,
             cta: "Explore The Social Escape",
           },
@@ -133,14 +133,21 @@ export default function PathChooser({
                 target="_blank"
                 rel="noopener noreferrer"
                 className={classes}
-                onClick={() =>
+                onClick={() => {
                   track("path_choose", {
                     path: path.id,
                     product_line: path.id,
                     source: page,
                     event_slug: eventSlug,
-                  })
-                }
+                  });
+                  if (path.id === "social") {
+                    track("social_escape_card_click", {
+                      product_line: "social",
+                      source: page,
+                      event_slug: eventSlug,
+                    });
+                  }
+                }}
               >
                 {inner}
               </a>
@@ -149,14 +156,21 @@ export default function PathChooser({
                 key={path.id}
                 href={path.href}
                 className={classes}
-                onClick={() =>
+                onClick={() => {
                   track("path_choose", {
                     path: path.id,
                     product_line: path.id,
                     source: page,
                     event_slug: eventSlug,
-                  })
-                }
+                  });
+                  if (path.id === "social") {
+                    track("social_escape_card_click", {
+                      product_line: "social",
+                      source: page,
+                      event_slug: eventSlug,
+                    });
+                  }
+                }}
               >
                 {inner}
               </Link>

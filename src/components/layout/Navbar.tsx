@@ -58,13 +58,24 @@ const itemVariants: Variants = {
   open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
 };
 
+const FESTIVAL_LINKS: { href: string; label: string }[] = [
+  { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
+  { href: "/anyma-egypt-2027", label: "Anyma Egypt 2027" },
+  { href: "/starlight-festival-egypt", label: "Starlight Festival" },
+  { href: "/zamna-egypt-travel", label: "Zamna Egypt" },
+  { href: "/shakira-egypt-2027", label: "Shakira Egypt 2027" },
+  { href: "/pyramids-events", label: "Events by the Pyramids" },
+];
+
 export default function Navbar() { 
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [isMobileMapOpen, setIsMobileMapOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isFestivalOpen, setIsFestivalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const festivalRef = useRef<HTMLDivElement>(null);
   const isClient = typeof document !== "undefined" && !!document.body;
 
   const logoHref = "/#hero";
@@ -91,6 +102,9 @@ export default function Navbar() {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsMapOpen(false);
       }
+      if (festivalRef.current && !festivalRef.current.contains(event.target as Node)) {
+        setIsFestivalOpen(false);
+      }
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
@@ -101,6 +115,7 @@ export default function Navbar() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsMenuOpen(false);
     setIsMapOpen(false);
+    setIsFestivalOpen(false);
     setIsMobileMapOpen(false);
   }, [pathname]);
 
@@ -211,6 +226,40 @@ const toggleMenu = () => {
            </div>
            <Link href="/experiences" className={`${pathname?.startsWith("/experiences") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Experiences</Link> 
            <Link href="/events" className={`${pathname?.startsWith("/events") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Events</Link> 
+           <div className="relative" ref={festivalRef}>
+             <button
+               onClick={() => setIsFestivalOpen(!isFestivalOpen)}
+               aria-expanded={isFestivalOpen}
+               aria-haspopup="true"
+               className="flex items-center gap-1.5 hover:text-accent-gold-ink transition-colors"
+             >
+               Festival Travel
+               <ChevronDown size={14} className={`transition-transform duration-300 ${isFestivalOpen ? 'rotate-180' : ''}`} />
+             </button>
+
+             <AnimatePresence>
+               {isFestivalOpen && (
+                 <motion.div
+                   initial={{ opacity: 0, y: 10 }}
+                   animate={{ opacity: 1, y: 0 }}
+                   exit={{ opacity: 0, y: 10 }}
+                   className="absolute top-full left-0 mt-4 w-60 bg-background/95 backdrop-blur-xl border border-border rounded-2xl overflow-hidden shadow-xl z-50 text-text-primary"
+                 >
+                   <div className="p-2">
+                     {FESTIVAL_LINKS.map((item) => (
+                       <Link
+                         key={item.href}
+                         href={item.href}
+                         className="block px-4 py-3 rounded-lg text-sm font-medium hover:bg-accent-gold/10 hover:text-accent-gold-ink transition-colors"
+                       >
+                         {item.label}
+                       </Link>
+                     ))}
+                   </div>
+                 </motion.div>
+               )}
+             </AnimatePresence>
+           </div>
            {features.socialEscape && (
              <Link href="/social-escape" className={`${pathname?.startsWith("/social-escape") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>The Social Escape</Link>
            )}
@@ -325,6 +374,20 @@ const toggleMenu = () => {
                 <Link href="/events" className={`font-serif text-3xl ${pathname?.startsWith("/events") ? "text-accent-gold-ink" : "text-text-primary"} hover:text-accent-gold-ink transition-colors block`}>
                   Events
                 </Link>
+              </motion.div>
+              <motion.div variants={itemVariants}>
+                <span className="font-serif text-3xl text-text-primary block">Festival Travel</span>
+                <div className="flex flex-col gap-3 mt-4 pl-4 border-l border-border ml-1.5">
+                  {FESTIVAL_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="block font-serif text-lg text-text-primary/80 hover:text-accent-gold-ink transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </motion.div>
               {features.socialEscape && (
                 <motion.div variants={itemVariants}>

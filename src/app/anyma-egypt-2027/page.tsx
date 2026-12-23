@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FestivalLanding from "@/components/sections/festival/FestivalLanding";
-import ShowDateSelector from "@/components/sections/festival/ShowDateSelector";
 import { getFestivalImage, getFestivalImageUrl, getOfficialEventUrl } from "@/lib/festivalMeta";
 import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { features } from "@/config/features";
 import { events } from "@/data/events";
 
 const PATH = "/anyma-egypt-2027";
-const TITLE = "Anyma Egypt 2027 Packages: Hotel and Transfers | Syren";
+const TITLE = "Anyma Egypt 2027 Travel Packages from USD 650 | Syren";
 const DESCRIPTION =
-  "Anyma at the Pyramids of Giza, 19 and 26 March 2027. Packages with a hotel with breakfast and private airport and concert transfers. Request a quote.";
+  "Hotel, private transfers and a 24/7 concierge for Anyma at the Pyramids. Essentials from USD 650, Signature from USD 850. Confirmed in writing before payment.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -70,20 +69,9 @@ export default function AnymaEgypt2027Page() {
           : []),
         { label: "Syren stay windows", value: "17 or 24 March arrivals — 3 nights with Essentials and Signature" },
       ]}
-      showDateSelector={
-        <ShowDateSelector
-          eventTitle="Anyma — ÆDEN MILLENNIUM"
-          eventSlug="anyma-pyramids"
-          page={PATH}
-          heading="19 or 26 March?"
-          body="Anyma plays two nights at the Pyramids of Giza, 19 and 26 March 2027. Choose the show date you want and we will build your hotel, private transfers and full itinerary around it."
-          dates={[
-            { value: "2027-03-19", label: "19 March 2027" },
-            { value: "2027-03-26", label: "26 March 2027" },
-          ]}
-        />
-      }
       packagesEventSlug="anyma-pyramids"
+      showDateHeading="19 or 26 March?"
+      showDateBody="Anyma plays two nights at the Pyramids of Giza, 19 and 26 March 2027. Choose the show date you want and we will build your hotel, private transfers and full itinerary around it."
       packagesHeading="Anyma travel packages"
       packagesIntro="Three tiers built around one show date. Essentials covers your hotel with breakfast, airport and concert transfers and a 24/7 concierge; Signature adds a guided Pyramids of Giza day with a licensed Egyptologist; and Egypt, the full experience is built around you. Choose your show date and we confirm hotel, transfers and inclusions in writing before any payment."
       whereToStay={

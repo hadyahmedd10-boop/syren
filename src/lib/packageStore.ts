@@ -135,6 +135,7 @@ function buildCustomPackage(id: string, override: StoredPackage): FestivalPackag
     excludes: PACKAGE_EXCLUDES,
     hotelOptions: [],
     priceFrom: override.priceFrom ?? null,
+    priceBasisConfirmed: false,
     currency: "USD",
     priceNote: "Price on request",
     deposit: override.deposit ?? null,

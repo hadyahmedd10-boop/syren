@@ -1,0 +1,45 @@
+❌ Contrast failures:
+
+URL                     MODE   W     PASS      Y      STATE            RATIO   NEED  SEL                       FG → BG                                 TEXT
+/social-escape          light  390   page      1911   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape          light  390   page      1911   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape          light  390   page      2011   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape          light  390   page      2063   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape          light  1440  page      2047   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape          light  1440  page      2047   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape          light  1440  page      2153   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape          light  1440  page      2153   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  390   page      1566   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  390   page      1566   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  390   page      1667   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  390   page      1719   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  390   page      4209   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  390   page      4209   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  390   page      4310   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  390   page      4362   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  390   page      5757   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  390   page      5757   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  390   page      5858   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  390   page      5910   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  390   page      8781   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  390   page      8781   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  390   page      8882   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  390   page      8934   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  1440  page      1540   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  1440  page      1540   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  1440  page      1646   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  1440  page      1646   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  1440  page      4029   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  1440  page      4029   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  1440  page      4135   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  1440  page      4135   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  1440  page      5591   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  1440  page      5591   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  1440  page      5697   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  1440  page      5697   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+/social-escape/anyma-py light  1440  page      8775   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Solo traveller
+/social-escape/anyma-py light  1440  page      8775   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) A couple
+/social-escape/anyma-py light  1440  page      8881   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Group transferArrive by 12:00
+/social-escape/anyma-py light  1440  page      8881   default          1.08:1  4.5:1 button.min-h-[44px]       rgb(253, 253, 251) → rgb(247, 244, 234) Private airport transferAt an extra charge
+
+40 failure(s).

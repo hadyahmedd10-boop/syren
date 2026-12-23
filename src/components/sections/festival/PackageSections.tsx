@@ -1,17 +1,20 @@
 import Link from "next/link";
-import FestivalPackageCard from "./FestivalPackageCard";
+import FestivalPackagesGrid from "./FestivalPackagesGrid";
 import FestivalItinerary from "./FestivalItinerary";
 import PackageComparisonTable from "./PackageComparisonTable";
 import FestivalEnquiryCta from "./FestivalEnquiryCta";
+import FestivalTestimonials from "./FestivalTestimonials";
 import WhatsAppPreferences from "@/components/forms/WhatsAppPreferences";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
 import VehicleSelector from "@/components/ui/VehicleSelector";
 import {
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
+  FULL_EXPERIENCE,
   PACKAGE_ADDONS,
   PACKAGE_NOT_INCLUDED,
   PACKAGE_NOTES,
+  TIER_TEMPLATES,
   formatPackagePrice,
   packageComparison,
 } from "@/data/festivalPackages";
@@ -20,15 +23,27 @@ import { getMergedPackagesByEventSlug } from "@/lib/packageStore";
 import { getOfficialEventUrl } from "@/lib/festivalMeta";
 import { LAST_REVIEWED_LABEL, type Faq } from "@/lib/festivalSeo";
 
+type ShowOption = { value: string; label: string };
+
 type Props = {
   eventSlug: string;
   page: string;
   packagesHeading?: string;
   packagesIntro?: string;
+  /** Lead paragraph under the Packages heading — the event's one-line promise. */
+  summary?: string;
   /** Rendered in place of the tier cards when the event has no packages. */
   emptyNotice?: React.ReactNode;
+  /** The selectable show nights — two or more renders the toggle (§2.2). */
+  showOptions?: ShowOption[];
+  showDateHeading?: string;
+  showDateBody?: string;
+  /** Event details block — key facts, official link, coordinator line, windows. */
+  eventDetails?: React.ReactNode;
   whereToStay: React.ReactNode;
   whereToStayHeading?: string;
+  /** "Planning from the US or UK" block. */
+  planning?: React.ReactNode;
   howToGetThere: React.ReactNode;
   bookingSteps: string[];
   faqs: Faq[];
@@ -50,20 +65,29 @@ type Props = {
 /**
  * The one shared package page body.
  *
- * Every event package page renders this below its hero, About/key-facts and
- * lineup, in a fixed order: travel packages (tier cards), itinerary (tabs per
- * tier), comparison table, optional add-ons, the customise note and WhatsApp
- * CTA, getting there, how booking works, the FAQ, related links and the
- * sources/last-updated footer.
+ * Renders below the hero + PathChooser in a fixed, data-driven order (§2.1):
+ *  1. Packages (with the show-night toggle)
+ *  2. Package comparison
+ *  3. Itinerary
+ *  4. Testimonials
+ *  5. Event details
+ *  6. Where to stay / planning / transfers / add-ons / not included
+ *  7. How booking works, FAQ, final CTA, keep-planning links, last updated
  */
 export default function PackageSections({
   eventSlug,
   page,
   packagesHeading = "Travel packages",
   packagesIntro,
+  summary,
   emptyNotice,
+  showOptions,
+  showDateHeading,
+  showDateBody,
+  eventDetails,
   whereToStay,
   whereToStayHeading = "Where to stay",
+  planning,
   howToGetThere,
   bookingSteps,
   faqs,
@@ -84,6 +108,12 @@ export default function PackageSections({
     region,
     comparisonNights ? `${comparisonNights} nights` : undefined
   );
+  // Only offer the show-night toggle when the event genuinely has two show
+  // nights to choose between (§2.2). A single date or a single range hides it.
+  const distinctShowNights = Array.from(
+    new Set(packages.flatMap((pkg) => pkg.stayWindows.map((w) => w.showDate)))
+  );
+  const toggleOptions = distinctShowNights.length > 1 ? showOptions : undefined;
   const showDates = Array.from(
     new Set(packages.flatMap((pkg) => pkg.stayWindows.map((w) => w.showDate)))
   );
@@ -91,21 +121,45 @@ export default function PackageSections({
   const officialEventUrl = getOfficialEventUrl(eventSlug);
   const showStarlightClause = eventSlug === "starlight-festival-2027";
 
+  const byTier = Object.fromEntries(packages.map((pkg) => [pkg.tier, pkg]));
+  const tierMeta = {
+    essentials: {
+      label: TIER_TEMPLATES.essentials.label,
+      price: byTier.essentials ? formatPackagePrice(byTier.essentials) : undefined,
+    },
+    signature: {
+      label: TIER_TEMPLATES.signature.label,
+      price: byTier.signature ? formatPackagePrice(byTier.signature) : undefined,
+    },
+    full: {
+      label: FULL_EXPERIENCE.name,
+      price: "Custom quote",
+    },
+  };
+
   return (
     <>
-      {/* 1. Travel packages */}
+      {/* 1. Travel packages (with the show-night toggle) */}
       <section id="packages" className="section border-t border-border bg-background scroll-mt-24">
         <div className="container-x mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">{packagesHeading}</h2>
+          {summary && (
+            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-text-secondary">{summary}</p>
+          )}
           {packagesIntro && (
             <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">{packagesIntro}</p>
           )}
 
           {hasPackages ? (
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {packages.map((pkg) => (
-                <FestivalPackageCard key={pkg.id} pkg={pkg} page={page} />
-              ))}
+            <div className="mt-8">
+              <FestivalPackagesGrid
+                packages={packages}
+                page={page}
+                eventSlug={eventSlug}
+                showOptions={toggleOptions}
+                showHeading={showDateHeading}
+                showBody={showDateBody}
+              />
             </div>
           ) : (
             emptyNotice && (
@@ -122,15 +176,39 @@ export default function PackageSections({
               ))}
             </ul>
           )}
-
-          <div className="mt-10">
-            <h3 className="font-serif text-2xl text-text-primary">{whereToStayHeading}</h3>
-            <div className="mt-3 space-y-3 leading-relaxed text-text-secondary">{whereToStay}</div>
-          </div>
         </div>
       </section>
 
-      {/* 2. Itinerary (tabs per tier) */}
+      {/* 2. Comparison */}
+      {hasPackages && (
+        <section id="comparison" className="section border-t border-border bg-surface/20 scroll-mt-24">
+          <div className="container-x mx-auto max-w-6xl">
+            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
+              Compare the packages
+            </h2>
+            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
+              Every inclusion is confirmed in writing before any payment.
+            </p>
+            <div className="mt-8">
+              <PackageComparisonTable
+                groups={comparison}
+                tiers={tierMeta}
+                showSignature={showSignature}
+                showFull={showFull}
+                eventSlug={eventSlug}
+                page={page}
+              />
+            </div>
+            <p className="mt-4 text-sm text-text-secondary">
+              {priceOnRequest
+                ? "Package inclusions are confirmed in writing before any payment. \u201cPrice on request\u201d means we quote you directly once your hotel and dates are confirmed."
+                : "Package inclusions are confirmed in writing before any payment."}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* 3. Itinerary (tabs per tier) */}
       {hasPackages && (
         <section id="itinerary" className="section border-t border-border bg-background scroll-mt-24">
           <div className="container-x mx-auto max-w-6xl">
@@ -149,47 +227,57 @@ export default function PackageSections({
         </section>
       )}
 
-      {/* 3. Comparison table */}
-      {hasPackages && (
-        <section id="comparison" className="section border-t border-border bg-surface/20 scroll-mt-24">
-          <div className="container-x mx-auto max-w-6xl">
-            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-              Compare the packages
-            </h2>
-            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-              Every inclusion is confirmed in writing before any payment.
-            </p>
-            <div className="mt-8">
-              <PackageComparisonTable
-                groups={comparison}
-                showSignature={showSignature}
-                showFull={showFull}
-              />
-            </div>
-            <p className="mt-4 text-sm text-text-secondary">
-              {priceOnRequest
-                ? "Package inclusions are confirmed in writing before any payment. \u201cPrice on request\u201d means we quote you directly once your hotel and dates are confirmed."
-                : "Package inclusions are confirmed in writing before any payment."}
-            </p>
+      {/* 4. Testimonials — real, verbatim reviews only */}
+      <FestivalTestimonials
+        eventSlug={eventSlug}
+        eventName={packages[0]?.name}
+        productLine="private"
+      />
 
-            <div className="mt-8 rounded-2xl border border-border bg-background p-5">
-              <h3 className="font-serif text-lg text-text-primary">Not included</h3>
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
-                {PACKAGE_NOT_INCLUDED.map((item) => (
-                  <li key={item} className="flex items-center gap-2">
-                    <span aria-hidden className="text-text-secondary/50">
-                      —
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+      {/* 5. Event details */}
+      {eventDetails && (
+        <section id="event-details" className="section border-t border-border bg-background scroll-mt-24">
+          <div className="container-x mx-auto max-w-4xl space-y-6">
+            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Event details</h2>
+            {eventDetails}
           </div>
         </section>
       )}
 
-      {/* Optional add-ons */}
+      {/* 6. Where to stay */}
+      <section id="where-to-stay" className="section border-t border-border bg-surface/20 scroll-mt-24">
+        <div className="container-x mx-auto max-w-4xl">
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">{whereToStayHeading}</h2>
+          <div className="mt-3 space-y-3 leading-relaxed text-text-secondary">{whereToStay}</div>
+        </div>
+      </section>
+
+      {/* 7. Planning from the US or UK */}
+      {planning && (
+        <section className="section border-t border-border bg-background">
+          <div className="container-x mx-auto max-w-4xl">{planning}</div>
+        </section>
+      )}
+
+      {/* 8. Getting there and your transfers */}
+      <section className="section border-t border-border bg-surface/20">
+        <div className="container-x mx-auto max-w-4xl">
+          <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
+            Getting there and your transfers
+          </h2>
+          <div className="mt-4 grid gap-2 text-sm text-text-secondary">
+            <p>Arrival — private airport pickup with meet and greet.</p>
+            <p>Event nights — private festival transfers (hotel to venue and back).</p>
+            <p>Departure — private airport drop-off.</p>
+          </div>
+          <div className="mt-5">
+            <VehicleSelector variant="compact" />
+          </div>
+          <div className="mt-5 space-y-3 leading-relaxed text-text-secondary">{howToGetThere}</div>
+        </div>
+      </section>
+
+      {/* 9. Optional add-ons */}
       {hasPackages && (
         <section id="addons" className="section border-t border-border bg-background scroll-mt-24">
           <div className="container-x mx-auto max-w-6xl">
@@ -253,6 +341,25 @@ export default function PackageSections({
         </section>
       )}
 
+      {/* 10. Not included */}
+      {hasPackages && (
+        <section className="border-t border-border bg-surface/20">
+          <div className="container-x mx-auto max-w-6xl py-10">
+            <h2 className="font-serif text-2xl text-text-primary">Not included</h2>
+            <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">
+              {PACKAGE_NOT_INCLUDED.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span aria-hidden className="text-text-secondary/50">
+                    —
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Customise note + WhatsApp CTA */}
       <section className="border-t border-border bg-background">
         <div className="container-x mx-auto max-w-6xl py-12">
@@ -274,26 +381,8 @@ export default function PackageSections({
         </div>
       </section>
 
-      {/* Getting there — transfers strip + how to get there */}
-      <section className="section border-t border-border bg-surface/20">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
-            Getting there and your transfers
-          </h2>
-          <div className="mt-4 grid gap-2 text-sm text-text-secondary">
-            <p>Arrival — private airport pickup with meet and greet.</p>
-            <p>Event nights — private festival transfers (hotel to venue and back).</p>
-            <p>Departure — private airport drop-off.</p>
-          </div>
-          <div className="mt-5">
-            <VehicleSelector variant="compact" />
-          </div>
-          <div className="mt-5 space-y-3 leading-relaxed text-text-secondary">{howToGetThere}</div>
-        </div>
-      </section>
-
       {/* How booking works */}
-      <section className="section border-t border-border bg-background">
+      <section id="booking" className="section border-t border-border bg-background scroll-mt-24">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-2xl text-text-primary md:text-3xl">How booking works</h2>
           <ol className="mt-4 space-y-3">
@@ -310,7 +399,7 @@ export default function PackageSections({
       </section>
 
       {/* FAQ — mirrors the FAQPage JSON-LD on the page */}
-      <section className="section border-t border-border bg-background">
+      <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
             Frequently asked questions

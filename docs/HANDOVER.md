@@ -32,21 +32,27 @@ improves the page but is not required.
 
 ## 2. Launch blockers (cannot publish without these)
 
-1. **USD 650 package + single supplement** — still unresolved. **OWNER INPUT
-   in FIX PASS 2 left the "applies to" field blank**, so this is treated as
-   **UNSET**: every package and the Social Escape show **"Price on request"**,
-   and this remains a launch blocker for showing any price. (Item 1 & 2 above.)
+1. **Private-package price basis** — the owner supplied the price *amounts*
+   (Essentials from USD 650, Signature from USD 850) but **not the basis**.
+   `priceBasisConfirmed` is therefore `false` on every private package, and the
+   cards show "Starting from USD 650 per person" + "Final price confirmed in
+   writing before payment" with **no** "2 sharing" / "single supplement" wording.
+   Confirm the basis (per person, 2 sharing) and the single-supplement amount to
+   turn the wording on. See §10.
 2. **Single-supplement amount** — **not published** (owner input blank → "do not
    publish"). The Social Escape states only "a single supplement may apply".
-3. **Legal entity details** — footer/legal pages show only what is supplied.
+3. **Social Escape price** — **not supplied**, so every Social Escape departure
+   reads **"Price on request"**. Confirm a price (and its basis) to publish it.
+4. **Legal entity details** — footer/legal pages show only what is supplied.
    (Item 8 above.)
-4. **Payment & cancellation policy text** — needed before any payment step is
+5. **Payment & cancellation policy text** — needed before any payment step is
    presented. (Item 7 above.)
 
 > Note: the **Social Escape departure is no longer a blocker.** It publishes by
 > design from the official show dates with "Arrival and departure dates
 > confirmed when you enquire"; stay windows, hosts and group size are **not**
-> required. See §5.
+> required. It is available for **all four** events that have a travel page
+> (Anyma, Zamna, Starlight, Shakira). See §5.
 
 ---
 
@@ -113,10 +119,16 @@ required** for it to publish.
 
 ## 6. Unverified claims removed / not made
 
-- No prices (every price is "Price on request").
+- Prices are shown **only** where the owner verified them (Essentials from
+  USD 650, Signature from USD 850 on Anyma, Zamna, Starlight and Shakira). Egypt
+  the full experience and fully custom trips stay "On request"; the Social
+  Escape stays "Price on request". **No** "2 sharing" / "single supplement"
+  wording is shown on private packages while `priceBasisConfirmed` is `false`.
 - No hotel names, room types, ratings or availability.
 - No group sizes, host names, refund terms or policies.
 - No "top rated" / ranking claims.
+- No invented reviews, star ratings or review counts — testimonials come only
+  from `src/data/reviews.ts` (real, verbatim, permitted).
 - Removed an invented **"Free cancellation up to 30 days"** bullet from the
   experience booking panel.
 - Social Escape: "our team on the ground" (no individual host), 18+, solo/couple
@@ -134,6 +146,10 @@ organiser and confirm which is correct.
 |---|---|---|---|
 | **Zamna Giza | 10th Anniversary World Tour** | `May 21–23, 2027` (3 nights) | **"21st & 22nd May 2027"** (poster) | Owner must verify against the organiser |
 | **Shakira Live Performance** | `April 2, 2027` | **"April 07"** (poster) | Owner must verify against the organiser |
+
+The **Shakira** event carries `needsVerification: true` in the data. The Shakira
+travel page shows the card date (2 April 2027) and nothing else; flip the flag to
+`false` once the organiser's date is confirmed.
 
 ---
 
@@ -160,3 +176,37 @@ and INP** before scaling traffic:
 - `/anyma-egypt-2027`
 
 Results to be pasted here once the owner runs the audit on the live URLs.
+
+---
+
+## 10. PASS 3 — owner inputs still required
+
+| # | What | Why | Where | Format | Who |
+|---|---|---|---|---|---|
+| 1 | **Price basis confirmation** for the private packages | Amounts are verified (650 / 850) but the basis is not; `priceBasisConfirmed:false` means no "2 sharing" / "single supplement" wording is shown. | `src/data/festivalPackages.ts` (`PACKAGE_OVERRIDES`) | Confirm "per person, 2 sharing" + single-supplement amount in USD | Owner |
+| 2 | **Social Escape price** (+ basis) | Every departure shows "Price on request" until a price is supplied. | `fromPrice` in `src/data/socialEscape.ts` | Amount in USD + basis | Owner |
+| 3 | **Real festival reviews** | Testimonials show only real, permitted reviews. Supply each in the format below and it is appended to `src/data/reviews.ts`. | `src/data/reviews.ts` | see the format below | Owner |
+| 4 | **Shakira date** | Card says 2 April 2027; poster may read 07 April. `needsVerification:true` is set. | `src/data/events.ts` | Confirmed date | Owner |
+| 5 | **Hotel names & photos**, **real photography**, **itinerary verification** | See §1 (items 4–5), §4 and §8. | — | — | Owner |
+
+### Festival review format
+
+Supply each festival review with **all** of the following; a missing field means
+the review is **not** published (nothing is invented or reformatted):
+
+1. **First name** (first name only — the name the reviewer consented to show).
+2. **Country** (optional; plain text, no flag emoji).
+3. **Event** (the event name the review is about, and the event slug if known).
+4. **Month** of travel (e.g. `2027-03`) — optional; omitted if not supplied.
+5. **Verbatim quote** — the review **exactly as written**. We never rewrite,
+   trim to change meaning or embellish.
+6. **Source** and **source link or screenshot** — `Trustpilot` | `WhatsApp` |
+   `Email` | `Instagram`; include the URL when one exists.
+7. **Written permission** to publish (a `true`/`false` the owner confirms).
+8. **Photo** (optional) — only with its own written permission; otherwise a
+   neutral monogram is shown.
+
+Each entry becomes an object in `src/data/reviews.ts` with `permission` and
+`verified` set; a review renders only when `permission && verified && quote`. A
+review of a private tour is labelled "Private tour", never presented as festival
+travel.

@@ -6,25 +6,35 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { features } from "@/config/features";
 import { getPublishableDepartures } from "@/data/socialEscape";
 import { events } from "@/data/events";
+import { getFestivalImageUrl } from "@/lib/festivalMeta";
 import CustomiseBlock from "@/components/sections/social-escape/CustomiseBlock";
 import SocialEscapeView from "@/components/sections/social-escape/SocialEscapeView";
+import SocialEscapeHubCard from "@/components/sections/social-escape/SocialEscapeHubCard";
+
+const HUB_TITLE = "Solo & Couples Festival Trips to Egypt | The Social Escape";
+const HUB_DESCRIPTION =
+  "The Social Escape: small-group trips around Egypt's biggest events for solo travellers and couples. Your own room, hotel and transfers handled — 18+.";
+const FALLBACK_IMAGE = "/images/hero/luxury.jpg";
 
 export function generateMetadata(): Metadata {
+  const departures = getPublishableDepartures();
+  const image = departures[0] ? getFestivalImageUrl(departures[0].eventSlug) : FALLBACK_IMAGE;
+
   const base: Metadata = {
-    title: { absolute: "The Social Escape | Syren Egypt" },
-    description:
-      "The Social Escape: small-group departures around Egypt's biggest events for solo travellers and couples. Solo or couple occupancy only, 18+. Enquire on WhatsApp.",
+    title: { absolute: HUB_TITLE },
+    description: HUB_DESCRIPTION,
     alternates: { canonical: "/social-escape" },
     openGraph: {
-      title: "The Social Escape | Syren Egypt",
-      description:
-        "Small-group departures around Egypt's biggest events for solo travellers and couples. Solo or couple occupancy only, 18+.",
+      title: HUB_TITLE,
+      description: HUB_DESCRIPTION,
       url: "/social-escape",
+      images: [{ url: image, width: 1200, height: 630, alt: "The Social Escape" }],
     },
     twitter: {
-      title: "The Social Escape | Syren Egypt",
-      description:
-        "Small-group departures around Egypt's biggest events for solo travellers and couples. Solo or couple occupancy only, 18+.",
+      card: "summary_large_image",
+      title: HUB_TITLE,
+      description: HUB_DESCRIPTION,
+      images: [image],
     },
   };
   // While the feature is switched off, keep the route out of the index.
@@ -38,8 +48,8 @@ export const dynamic = "force-static";
  *
  * Gated by `features.socialEscape`. When the flag is OFF the page is a neutral
  * notice with no claims, no dates and noindex. When ON it lists the departures
- * that pass the required-fields gate; if none pass, it shows the same neutral
- * notice rather than an empty or misleading list.
+ * that pass the required-fields gate as image cards; if none pass, it shows the
+ * same neutral notice rather than an empty or misleading list.
  */
 export default function SocialEscapeHubPage() {
   if (!features.socialEscape) return <ComingSoon />;
@@ -47,14 +57,19 @@ export default function SocialEscapeHubPage() {
   const departures = getPublishableDepartures();
   if (departures.length === 0) return <ComingSoon />;
 
+  const heroImage = getFestivalImageUrl(departures[0].eventSlug);
+
   return (
     <main className="min-h-screen bg-background">
       <SocialEscapeView page="/social-escape" />
+
       <HeroShell
+        backgroundImage={heroImage}
         eyebrow="Second Release"
         title="The Social Escape"
-        subtitle="Travel alone. Arrive together. Solo travellers and couples who would like company around the show — a small-group departure with our team on the ground."
-        heightClassName="min-h-[52vh] md:min-h-[60vh]"
+        subtitle="Travel alone. Arrive together. Small-group departures around Egypt's biggest events for solo travellers and couples — your own room, a ready-made plan and people to share the night with."
+        altText="The Social Escape — Syren"
+        heightClassName="min-h-[58vh] md:min-h-[66vh]"
       />
       <Breadcrumbs
         items={[
@@ -63,50 +78,44 @@ export default function SocialEscapeHubPage() {
         ]}
       />
 
+      {/* Departures */}
       <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <div className="rounded-2xl border border-border bg-surface/30 p-6">
-            <ul className="space-y-2 text-sm text-text-secondary">
-              <li>• Solo (one person, one room) and couple occupancy only — no room-sharing with strangers.</li>
-              <li>• Age 18+.</li>
-              <li>• A small-group trip around the show, with our team on the ground — no host travels with the group.</li>
-              <li>• Concert ticket included, subject to tier availability.</li>
-              <li>• Refunds: confirmed in writing before payment.</li>
-            </ul>
-          </div>
+        <div className="container-x mx-auto max-w-5xl">
+          <h2 className="font-serif text-3xl text-text-primary">Departures</h2>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
+            A small-group trip built around the show, for solo travellers and couples. Solo or
+            couple occupancy only, 18+, with our team on the ground. Price on request.
+          </p>
 
-          <h2 className="mt-10 font-serif text-2xl text-text-primary">Departures</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {departures.map((departure) => {
               const event = events.find((item) => item.slug === departure.eventSlug);
+              const title = event?.title ?? departure.eventSlug;
+              const alt = event
+                ? `${event.title}, ${event.displayDate ?? event.date}, ${event.city}`
+                : title;
               return (
-                <Link
+                <SocialEscapeHubCard
                   key={departure.id}
                   href={`/social-escape/${departure.eventSlug}`}
-                  className="syren-card syren-card-hover flex flex-col p-6"
-                >
-                  {departure.releaseLabel && (
-                    <span className="mb-2 inline-flex w-fit rounded-full border border-accent-gold/40 bg-accent-gold/10 px-3 py-1 text-[10px] uppercase tracking-wider text-accent-gold-ink">
-                      {departure.releaseLabel}
-                    </span>
-                  )}
-                  <h3 className="font-serif text-xl text-text-primary">
-                    {event?.title ?? departure.eventSlug}
-                  </h3>
-                  <p className="mt-1 text-sm text-text-secondary">{departure.displayDates}</p>
-                  <span className="mt-4 text-sm font-medium text-accent-gold-ink">
-                    View departure &rarr;
-                  </span>
-                </Link>
+                  imageUrl={getFestivalImageUrl(departure.eventSlug)}
+                  alt={alt}
+                  title={title}
+                  dates={departure.displayDates}
+                  releaseLabel={departure.releaseLabel}
+                  eventSlug={departure.eventSlug}
+                  source="/social-escape"
+                />
               );
             })}
           </div>
         </div>
       </section>
 
+      {/* How it works */}
       <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-2xl text-text-primary">How it works</h2>
+          <h2 className="font-serif text-3xl text-text-primary">How it works</h2>
           <ol className="mt-4 space-y-3 text-sm text-text-secondary">
             <li>1. Enquire on WhatsApp with your show night, solo or couple, and transfer choice.</li>
             <li>2. Your concierge replies with the hotel, room and inclusions in writing.</li>
@@ -117,9 +126,10 @@ export default function SocialEscapeHubPage() {
 
       <CustomiseBlock page="/social-escape" />
 
-      <section className="section border-t border-border bg-background">
+      {/* Final CTA */}
+      <section className="section border-t border-accent-gold/30 bg-[var(--royal-blue-deep)] on-dark">
         <div className="container-x mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-2xl text-text-primary">Ready when you are</h2>
+          <h2 className="font-serif text-3xl text-text-primary">Ready when you are</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">
             Tell us how you like to travel and we will shape the departure around you. Solo
             travellers and couples only, 18+.

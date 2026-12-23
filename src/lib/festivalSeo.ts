@@ -211,3 +211,47 @@ export function eventJsonLd(input: EventJsonLdInput) {
 
   return jsonLd;
 }
+
+export type ProductJsonLdInput = {
+  name: string;
+  description: string;
+  path: string;
+  image: string;
+  /** The lowest verified tier price. Offers are emitted only for a real price. */
+  lowPrice: number;
+  /** The highest verified tier price, when more than one tier is published. */
+  highPrice?: number;
+  currency: string;
+  /** Number of published tiers, for the AggregateOffer. */
+  offerCount: number;
+};
+
+/**
+ * Product schema with an AggregateOffer, used on the package pages.
+ *
+ * Emitted only for owner-verified prices (§5.3): a page whose tiers all read
+ * "Price on request" passes no `lowPrice` and must not call this helper. The
+ * numbers mirror the "Starting from USD …" figures rendered on the page.
+ */
+export function productJsonLd(input: ProductJsonLdInput) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: input.name,
+    description: input.description,
+    image: input.image.startsWith("http") ? input.image : `${SITE_URL}${input.image}`,
+    url: `${SITE_URL}${input.path}`,
+    brand: { "@type": "Brand", name: "Syren Travel" },
+    offers: {
+      "@type": "AggregateOffer",
+      url: `${SITE_URL}${input.path}`,
+      priceCurrency: input.currency,
+      lowPrice: String(input.lowPrice),
+      ...(input.highPrice && input.highPrice !== input.lowPrice
+        ? { highPrice: String(input.highPrice) }
+        : {}),
+      offerCount: input.offerCount,
+      availability: "https://schema.org/InStock",
+    },
+  };
+}

@@ -6,9 +6,9 @@ import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { events } from "@/data/events";
 
 const PATH = "/zamna-egypt-travel";
-const TITLE = "Zamna Giza 2027 Packages: Hotel and Transfers | Syren";
+const TITLE = "Zamna Egypt 2027 Travel Packages from USD 650 | Syren";
 const DESCRIPTION =
-  "Zamna at the Pyramids of Giza, 21–23 May 2027. Packages with a hotel with breakfast and private airport and concert transfers. Request a quote.";
+  "Hotel, private transfers and a 24/7 concierge for Zamna at the Pyramids. Essentials from USD 650, Signature from USD 850. Confirmed in writing before payment.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

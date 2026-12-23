@@ -1,10 +1,13 @@
 /**
  * "The Social Escape" departures.
  *
- * The first live departure is the ANYMA — ÆDEN MILLENNIUM trip. Every line
- * below comes from the owner's supplied content; nothing is invented. The
- * departure reaches the site only when it passes `checkSocialEscapeDeparture`
- * (required fields + schema + `published`).
+ * One departure is generated for every event that ships a travel page, from the
+ * event's own data (name, dates, venue) plus the shared Social Escape terms in
+ * `SHARED_TERMS`. Nothing is invented per event: the hotel terms, ticket policy,
+ * transfer options and itinerary shape are shared, and only the event's own name,
+ * dates and venue are substituted. Each generated departure reaches the site only
+ * when it passes `checkSocialEscapeDeparture` (required fields + schema +
+ * `published`).
  *
  * The Social Escape is gated behind `features.socialEscape` and is a separate
  * path — it never appears as a fourth package tier.
@@ -14,87 +17,146 @@ import { PRICE_BASIS } from "@/schemas/common";
 import {
   checkSocialEscapeDeparture,
   type SocialEscapeDeparture,
+  type SocialEscapeItineraryDay,
 } from "@/schemas/socialEscape";
+import { deriveEventEndIso } from "@/data/packageTemplates";
+import { events, type Event } from "@/data/events";
 
-/** Owner-supplied departures. */
-export const socialEscapeDepartures: SocialEscapeDeparture[] = [
-  {
-    id: "social-escape-anyma-aden-millennium-2027",
-    name: "The Social Escape — Solo & Couples Experience",
-    eventSlug: "anyma-pyramids",
-    dates: { start: "2027-03-19", end: "2027-03-26" },
-    displayDates: "19 & 26 March 2027",
+/**
+ * The events that ship a Social Escape departure. Keep this list aligned with
+ * the events that have a travel page; adding a slug here publishes a departure.
+ */
+const SOCIAL_ESCAPE_EVENT_SLUGS = [
+  "anyma-pyramids",
+  "zamna-giza-10th-anniversary",
+  "starlight-festival-2027",
+  "shakira-live-performance",
+] as const;
+
+/**
+ * Stable departure ids. The ANYMA departure id is referenced by that event's
+ * `travelOptions` in `src/data/events.ts`, so it must not change.
+ */
+const DEPARTURE_ID_BY_SLUG: Record<string, string> = {
+  "anyma-pyramids": "social-escape-anyma-aden-millennium-2027",
+};
+
+/**
+ * Departure end dates that cannot be derived from the display date. ANYMA has
+ * two standalone show nights ("March 19 & 26, 2027"), so the owner's supplied
+ * departure end date is pinned here rather than derived.
+ */
+const DEPARTURE_END_BY_SLUG: Record<string, string> = {
+  "anyma-pyramids": "2027-03-26",
+};
+
+/** The shared Social Escape terms — identical for every departure. */
+const SHARED_TERMS = {
+  name: "The Social Escape — Solo & Couples Experience",
+  releaseLabel: "Second Release",
+  singleSupplementNote:
+    "Prices are per person based on 2 sharing one room; a single supplement may apply. We do not match roommates — there is no room-sharing with strangers.",
+  ticketPolicy:
+    "Concert ticket included, subject to tier availability. Late bookings may carry an extra ticket charge.",
+  cancellationStatement: "Confirmed in writing before payment.",
+  onGroundTeamStatement:
+    "Our team on the ground looks after you throughout your stay. No host or group leader travels with the group.",
+} as const;
+
+/**
+ * The shared illustrative itinerary. Every day is built from the experience
+ * types already stated by the owner (arrival and transfer, welcome gathering,
+ * guided Cairo and Giza highlight, free day, show night, optional farewell,
+ * departure). The show night sits at the centre of the trip; only its date,
+ * event name and venue change between events.
+ */
+function buildItinerary(event: Event): SocialEscapeItineraryDay[] {
+  return [
+    {
+      day: 1,
+      title: "Arrival and transfer",
+      description:
+        "We meet you on arrival and take you to your hotel. Choose the group transfer (arrive by 12:00) or a private airport transfer at an extra charge.",
+      badge: "Group",
+      items: ["Travellers arrange their own flights — Syren does not sell flights."],
+    },
+    {
+      day: 2,
+      title: "Welcome gathering",
+      description:
+        "An optional welcome gathering to meet the others travelling on this departure. Nothing is compulsory — come along only if you want to.",
+      badge: "Optional",
+    },
+    {
+      day: 3,
+      title: "Guided Cairo and Giza highlight",
+      description:
+        "A guided highlight of Cairo and Giza with our team on the ground, so the show stays the centre of the trip.",
+      badge: "Group",
+    },
+    {
+      day: 4,
+      title: "Show night",
+      description: `The centre of the trip: ${event.displayDate ?? event.date} — ${event.title} at ${event.location}. Our team on the ground is on hand if you need anything.`,
+      badge: "Show night",
+    },
+    {
+      day: 5,
+      title: "Free day",
+      description:
+        "A day at your own pace. Free time is always protected — join an optional moment only if you want to.",
+      badge: "Free time",
+    },
+    {
+      day: 6,
+      title: "Optional farewell",
+      description: "An optional farewell moment with the group before you head home.",
+      badge: "Optional",
+    },
+    {
+      day: 7,
+      title: "Departure",
+      description:
+        "Check out and transfer to the airport for your flight home. Arrival and departure dates are confirmed when you enquire.",
+      badge: "Group",
+    },
+  ];
+}
+
+/** Build one departure from an event plus the shared terms. */
+function buildSocialEscapeDeparture(event: Event): SocialEscapeDeparture {
+  const end = deriveEventEndIso(event) ?? DEPARTURE_END_BY_SLUG[event.slug] ?? event.date;
+  return {
+    id: DEPARTURE_ID_BY_SLUG[event.slug] ?? `social-escape-${event.slug}`,
+    name: SHARED_TERMS.name,
+    eventSlug: event.slug,
+    dates: { start: event.date, end },
+    displayDates: event.displayDate ?? event.date,
     priceBasis: PRICE_BASIS,
     stayWindows: [],
-    releaseLabel: "Second Release",
+    releaseLabel: SHARED_TERMS.releaseLabel,
     transferOptions: {
       group: { arrivalBy: "12:00" },
       private: { extraCharge: true },
     },
     occupancyOptions: ["solo", "couple"],
-    singleSupplementNote:
-      "Prices are per person based on 2 sharing one room; a single supplement may apply. We do not match roommates — there is no room-sharing with strangers.",
-    ticketPolicy:
-      "Concert ticket included, subject to tier availability. Late bookings may carry an extra ticket charge.",
+    singleSupplementNote: SHARED_TERMS.singleSupplementNote,
+    ticketPolicy: SHARED_TERMS.ticketPolicy,
     ageMin: 18,
-    cancellationStatement: "Confirmed in writing before payment.",
-    onGroundTeamStatement:
-      "Our team on the ground looks after you throughout your stay. No host or group leader travels with the group.",
+    cancellationStatement: SHARED_TERMS.cancellationStatement,
+    onGroundTeamStatement: SHARED_TERMS.onGroundTeamStatement,
+    itinerary: buildItinerary(event),
     fromPrice: null,
     published: true,
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrival and transfer",
-        description:
-          "We meet you on arrival and take you to your hotel. Choose the group transfer (arrive by 12:00) or a private airport transfer at an extra charge.",
-        badge: "Group",
-        items: ["Travellers arrange their own flights — Syren does not sell flights."],
-      },
-      {
-        day: 2,
-        title: "Welcome gathering",
-        description:
-          "An optional welcome gathering to meet the others travelling on this departure. Nothing is compulsory.",
-        badge: "Optional",
-      },
-      {
-        day: 3,
-        title: "Guided highlight",
-        description:
-          "A guided highlight of your stay around the show, with our team on the ground.",
-        badge: "Group",
-      },
-      {
-        day: 4,
-        title: "Free day",
-        description:
-          "A day at your own pace. Free time is always protected — join an optional moment only if you want to.",
-        badge: "Free time",
-      },
-      {
-        day: 5,
-        title: "Show night",
-        description:
-          "Your chosen show night: 19 or 26 March 2027, ANYMA — ÆDEN MILLENNIUM at the Great Pyramids of Giza. Nobody travels with you as a host — our team on the ground is on hand if you need anything.",
-        badge: "Group",
-      },
-      {
-        day: 6,
-        title: "Farewell",
-        description: "An optional farewell moment with the group before you head home.",
-        badge: "Optional",
-      },
-      {
-        day: 7,
-        title: "Departure",
-        description:
-          "Check out and transfer to the airport for your flight home. Arrival and departure dates are confirmed when you enquire.",
-        badge: "Group",
-      },
-    ],
-  },
-];
+  };
+}
+
+/** Generated departures — one for every event that has a travel page. */
+export const socialEscapeDepartures: SocialEscapeDeparture[] = SOCIAL_ESCAPE_EVENT_SLUGS.map(
+  (slug) => events.find((event) => event.slug === slug)
+)
+  .filter((event): event is Event => Boolean(event))
+  .map(buildSocialEscapeDeparture);
 
 /** Departures that pass validation and are marked published, ready to render. */
 export function getPublishableDepartures(): SocialEscapeDeparture[] {

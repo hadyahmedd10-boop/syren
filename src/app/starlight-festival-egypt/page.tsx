@@ -6,9 +6,9 @@ import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { events } from "@/data/events";
 
 const PATH = "/starlight-festival-egypt";
-const TITLE = "Starlight Festival 2027 Packages: Hotel & Transfers | Syren";
+const TITLE = "Starlight Festival 2027 Travel Packages from USD 650 | Syren";
 const DESCRIPTION =
-  "Starlight Festival at the Pyramids of Giza, 5-6 November 2027. Hotel with breakfast and private airport and concert transfers. Request a quote.";
+  "Hotel, private transfers and a concierge for Starlight Festival at the Pyramids. Essentials from USD 650, Signature from USD 850. Confirmed in writing before payment.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
