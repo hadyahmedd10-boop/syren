@@ -40,8 +40,8 @@ export default function Footer() {
             <li><Link href="/starlight-festival-egypt" className="hover:text-accent-gold-ink transition-colors">Starlight Festival</Link></li> 
             <li><Link href="/zamna-egypt-travel" className="hover:text-accent-gold-ink transition-colors">Zamna Egypt</Link></li> 
             <li><Link href="/shakira-egypt-2027" className="hover:text-accent-gold-ink transition-colors">Shakira Egypt 2027</Link></li> 
-            {features.socialEscape && (
-              <li><Link href="/social-escape" className="hover:text-accent-gold-ink transition-colors">The Social Escape</Link></li>
+            {features.groupTravel && (
+              <li><Link href="/group-travel-experience" className="hover:text-accent-gold-ink transition-colors">Group Travel Experience</Link></li>
             )}
             <li><Link href="/solo-travel-egypt-festivals" className="hover:text-accent-gold-ink transition-colors">Solo &amp; couples trips</Link></li>
             <li><Link href="/pyramids-events" className="hover:text-accent-gold-ink transition-colors">Events by the Pyramids</Link></li> 

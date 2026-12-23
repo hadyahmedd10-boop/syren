@@ -60,7 +60,7 @@ export default function StarlightFestivalEgyptPage() {
       ]}
       packagesEventSlug="starlight-festival-2027"
       packagesHeading="Starlight Festival travel packages"
-      packagesIntro="Our Starlight packages run four nights, arriving 4 November and departing 8 November 2027, covering both show nights. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
+      packagesIntro="Three ways to do Starlight. Pick yours — everything is confirmed in writing before you pay."
       whereToStay={
         <>
           <p>

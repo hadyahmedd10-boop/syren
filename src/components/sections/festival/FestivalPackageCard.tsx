@@ -18,6 +18,7 @@ import { getFestivalTierImage } from "@/lib/festivalMeta";
 import { waLink } from "@/config/whatsapp";
 import { track } from "@/lib/analytics";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
+import PackageInclusionsDialog from "./PackageInclusionsDialog";
 import {
   trackFestivalPackageView,
   trackWaitlistOpen,
@@ -98,8 +99,14 @@ export default function FestivalPackageCard({
   const waHref = waLink(whatsappMessage);
   const isFlexibleStay = pkg.stayWindows.some((w) => w.flexible);
 
-  // 4–6 confirmed key inclusions with check icons.
-  const keyIncludes = pkg.includes.filter((item) => item.confirmed).slice(0, 6);
+  // The event name (without the tier label) for the inclusions dialog header,
+  // plus the nights label and the show night the dialog's enquiry carries.
+  const eventName =
+    tierLabel && pkg.name.endsWith(tierLabel)
+      ? pkg.name.slice(0, pkg.name.length - tierLabel.length).trim() || pkg.name
+      : pkg.name;
+  const nightsLabel = `${activeWindow?.nights ?? pkg.nights} nights`;
+  const dialogShowDates = activeWindow ? [activeWindow.showDate] : undefined;
 
   useEffect(() => {
     trackFestivalPackageView({ page, packageId: pkg.id, status: pkg.status });
@@ -143,9 +150,6 @@ export default function FestivalPackageCard({
           <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>
           <p className="mt-2 font-serif text-lg italic text-accent-gold-ink">
             {FULL_EXPERIENCE.tagline}
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-            {FULL_EXPERIENCE.body}
           </p>
 
           <ul className="mt-4 flex flex-wrap gap-2">
@@ -209,6 +213,20 @@ export default function FestivalPackageCard({
             <div className="mt-5 flex items-baseline border-t border-border pt-4">
               <span className="font-serif text-lg text-accent-gold-ink">Custom quote</span>
             </div>
+
+            <div className="mt-4 flex justify-center">
+              <PackageInclusionsDialog
+                eventName={eventName}
+                eventSlug={pkg.eventSlug}
+                tier={pkg.tier}
+                tierLabel={tierLabel}
+                region={pkg.region}
+                nightsLabel={nightsLabel}
+                packageId={pkg.id}
+                page={page}
+                showDates={dialogShowDates}
+              />
+            </div>
           </div>
         </div>
       </article>
@@ -247,17 +265,6 @@ export default function FestivalPackageCard({
       <div className="flex flex-1 flex-col p-5 text-left">
         <h3 className="font-serif text-xl text-text-primary">{pkg.name}</h3>
         <p className="mt-2 text-sm leading-relaxed text-text-secondary">{cardCopy.tagline}</p>
-
-        {keyIncludes.length > 0 && (
-          <ul className="mt-4 space-y-2 text-sm text-text-secondary">
-            {keyIncludes.map((item) => (
-              <li key={item.text} className="flex gap-2">
-                <Check size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
-                <span>{item.text}</span>
-              </li>
-            ))}
-          </ul>
-        )}
 
         {pkg.stayWindows.length > 0 && (
           <div className="mt-4">
@@ -359,7 +366,7 @@ export default function FestivalPackageCard({
             {isEnded && (
               <div className="space-y-3">
                 <p className="rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm text-text-secondary">
-                  This edition has ended.
+                  This event has ended.
                 </p>
                 <Link
                   href={landingPath}
@@ -376,6 +383,20 @@ export default function FestivalPackageCard({
             >
               Read the full {tierLabel} guide →
             </Link>
+
+            <div className="mt-4 flex justify-center">
+              <PackageInclusionsDialog
+                eventName={eventName}
+                eventSlug={pkg.eventSlug}
+                tier={pkg.tier}
+                tierLabel={tierLabel}
+                region={pkg.region}
+                nightsLabel={nightsLabel}
+                packageId={pkg.id}
+                page={page}
+                showDates={dialogShowDates}
+              />
+            </div>
           </div>
         </div>
       </div>

@@ -179,7 +179,7 @@ const toggleMenu = () => {
         <Logo className="text-2xl" onClick={handleLogoClick} href={logoHref} /> 
  
          {/* LINKS */} 
-         <div className="flex gap-10 text-sm tracking-wide"> 
+         <div className="flex gap-5 text-sm tracking-wide lg:gap-8 xl:gap-10"> 
            <div className="relative" ref={dropdownRef}>
              <button 
                onClick={() => setIsMapOpen(!isMapOpen)}
@@ -260,8 +260,8 @@ const toggleMenu = () => {
                )}
              </AnimatePresence>
            </div>
-           {features.socialEscape && (
-             <Link href="/social-escape" className={`${pathname?.startsWith("/social-escape") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>The Social Escape</Link>
+           {features.groupTravel && (
+             <Link href="/group-travel-experience" className={`${pathname?.startsWith("/group-travel-experience") ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Group Travel Experience</Link>
            )}
            <Link href="/partner" className={`${pathname === "/partner" ? "text-accent-gold-ink" : ""} hover:text-accent-gold-ink transition-colors`}>Partner Program</Link> 
           
@@ -389,10 +389,10 @@ const toggleMenu = () => {
                   ))}
                 </div>
               </motion.div>
-              {features.socialEscape && (
+              {features.groupTravel && (
                 <motion.div variants={itemVariants}>
-                  <Link href="/social-escape" className={`font-serif text-3xl ${pathname?.startsWith("/social-escape") ? "text-accent-gold-ink" : "text-text-primary"} hover:text-accent-gold-ink transition-colors block`}>
-                    The Social Escape
+                  <Link href="/group-travel-experience" className={`font-serif text-3xl ${pathname?.startsWith("/group-travel-experience") ? "text-accent-gold-ink" : "text-text-primary"} hover:text-accent-gold-ink transition-colors block`}>
+                    Group Travel Experience
                   </Link>
                 </motion.div>
               )}

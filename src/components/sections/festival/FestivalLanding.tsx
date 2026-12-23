@@ -290,9 +290,9 @@ export default function FestivalLanding({
       {/* 1. Choose Your Way to Experience Egypt — the first section after the hero. */}
       <PathChooser eventTitle={h1} eventSlug={packagesEventSlug} privateHref="#packages" page={path} />
 
-      {/* The shared package body in the fixed §2.1 order: packages, comparison,
-          itinerary, testimonials, event details, stay/planning/transfers,
-          add-ons, not included, booking, FAQ, CTA, related, last updated. */}
+      {/* The shared package body in the fixed §2.1 order: packages, itinerary,
+          testimonials, event details, stay/planning/transfers, add-ons, not
+          included, booking, FAQ, CTA, related, last updated. */}
       <PackageSections
         eventSlug={packagesEventSlug}
         page={path}

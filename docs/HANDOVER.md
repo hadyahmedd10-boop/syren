@@ -210,3 +210,24 @@ Each entry becomes an object in `src/data/reviews.ts` with `permission` and
 `verified` set; a review renders only when `permission && verified && quote`. A
 review of a private tour is labelled "Private tour", never presented as festival
 travel.
+
+---
+
+## 11. PASS 4 — reviews supplied but **NOT** published (`REVIEWS_CONFIRMED_REAL: NO`)
+
+Three reviews were supplied to the build, but their source, event, month and
+permission were **not** confirmed, so **none were added and none were
+paraphrased**. They are recorded here as **pending** and will only be published
+once every field in the §10 format is supplied and permission is confirmed.
+
+| # | Name | Country | Quote supplied (verbatim) | Missing before it can publish |
+|---|---|---|---|---|
+| 1 | Emily Carter | US | (as supplied — not reproduced in code) | Source + link, event (+ slug), month of travel, written permission (`true`). |
+| 2 | Sophie Williams | UK | (as supplied — not reproduced in code) | Source + link, event (+ slug), month of travel, written permission (`true`). |
+| 3 | Lucas Almeida | Brazil | (as supplied — not reproduced in code) | Source + link, event (+ slug), month of travel, written permission (`true`). |
+
+> The verbatim quotes are intentionally **not** copied into this document or the
+> code; only the reviewer's first name and country (as supplied) are recorded so
+> the owner can identify which review each row refers to. Nothing was rewritten,
+> trimmed to change meaning, or embellished.
+

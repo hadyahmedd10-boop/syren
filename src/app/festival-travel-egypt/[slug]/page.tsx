@@ -151,7 +151,7 @@ export default async function GeneratedFestivalPage({ params }: Props) {
       ]}
       packagesEventSlug={event.slug}
       packagesHeading={`${name} travel packages`}
-      packagesIntro="A tier for every trip: Essentials covers your hotel, airport and concert transfers and a concierge, Signature adds a guided Pyramids of Giza day for Giza events, and Egypt, the full experience is built around you. Hotel names, prices and deposits are confirmed in writing for your dates."
+      packagesIntro={`Three ways to do ${name}. Pick yours — everything is confirmed in writing before you pay.`}
       whereToStay={
         <>
           <p>

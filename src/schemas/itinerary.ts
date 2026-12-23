@@ -50,7 +50,7 @@ export const itineraryDaySchema = z.object({
 });
 export type ItineraryDay = z.infer<typeof itineraryDaySchema>;
 
-export const itineraryTierSchema = z.enum(["essentials", "signature", "full", "social"]);
+export const itineraryTierSchema = z.enum(["essentials", "signature", "full", "group"]);
 export type ItineraryTier = z.infer<typeof itineraryTierSchema>;
 
 export const itinerarySchema = z.object({

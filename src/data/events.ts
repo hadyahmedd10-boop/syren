@@ -71,7 +71,7 @@ export interface Event {
   bookingStatus?: BookingStatus;
   /** Pin this event to the top of featured lists (after the soonest event). */
   pinned?: boolean;
-  /** Travel options for this event: private packages and/or a Social Escape departure. */
+  /** Travel options for this event: private packages and/or a Group Travel Experience departure. */
   travelOptions?: TravelOption[];
   /**
    * ISO date (YYYY-MM-DD) the owner last reviewed the event's facts. Drives the
@@ -128,8 +128,8 @@ export const events: Event[] = [
     isPopular: true,
     travelOptions: [
       {
-        productLine: "social",
-        departureId: "social-escape-zamna-giza-10th-anniversary",
+        productLine: "group",
+        departureId: "group-travel-experience-zamna-giza-10th-anniversary",
         status: "ask",
         fromPrice: null,
       },
@@ -308,8 +308,8 @@ export const events: Event[] = [
     needsVerification: true,
     travelOptions: [
       {
-        productLine: "social",
-        departureId: "social-escape-shakira-live-performance",
+        productLine: "group",
+        departureId: "group-travel-experience-shakira-live-performance",
         status: "ask",
         fromPrice: null,
       },
@@ -941,8 +941,8 @@ export const events: Event[] = [
     isPopular: true,
     travelOptions: [
       {
-        productLine: "social",
-        departureId: "social-escape-starlight-festival-2027",
+        productLine: "group",
+        departureId: "group-travel-experience-starlight-festival-2027",
         status: "ask",
         fromPrice: null,
       },
@@ -1086,8 +1086,8 @@ export const events: Event[] = [
     isPopular: true,
     travelOptions: [
       {
-        productLine: "social",
-        departureId: "social-escape-anyma-aden-millennium-2027",
+        productLine: "group",
+        departureId: "group-travel-experience-anyma-aden-millennium-2027",
         status: "ask",
         fromPrice: null,
       },

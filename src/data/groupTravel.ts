@@ -1,32 +1,32 @@
 /**
- * "The Social Escape" departures.
+ * "Group Travel Experience" departures.
  *
  * One departure is generated for every event that ships a travel page, from the
- * event's own data (name, dates, venue) plus the shared Social Escape terms in
+ * event's own data (name, dates, venue) plus the shared Group Travel Experience terms in
  * `SHARED_TERMS`. Nothing is invented per event: the hotel terms, ticket policy,
  * transfer options and itinerary shape are shared, and only the event's own name,
  * dates and venue are substituted. Each generated departure reaches the site only
- * when it passes `checkSocialEscapeDeparture` (required fields + schema +
+ * when it passes `checkGroupTravelDeparture` (required fields + schema +
  * `published`).
  *
- * The Social Escape is gated behind `features.socialEscape` and is a separate
+ * Group Travel Experience is gated behind `features.groupTravel` and is a separate
  * path — it never appears as a fourth package tier.
  */
 
 import { PRICE_BASIS } from "@/schemas/common";
 import {
-  checkSocialEscapeDeparture,
-  type SocialEscapeDeparture,
-  type SocialEscapeItineraryDay,
-} from "@/schemas/socialEscape";
+  checkGroupTravelDeparture,
+  type GroupTravelDeparture,
+  type GroupTravelItineraryDay,
+} from "@/schemas/groupTravel";
 import { deriveEventEndIso } from "@/data/packageTemplates";
 import { events, type Event } from "@/data/events";
 
 /**
- * The events that ship a Social Escape departure. Keep this list aligned with
+ * The events that ship a Group Travel Experience departure. Keep this list aligned with
  * the events that have a travel page; adding a slug here publishes a departure.
  */
-const SOCIAL_ESCAPE_EVENT_SLUGS = [
+const GROUP_TRAVEL_EVENT_SLUGS = [
   "anyma-pyramids",
   "zamna-giza-10th-anniversary",
   "starlight-festival-2027",
@@ -38,7 +38,7 @@ const SOCIAL_ESCAPE_EVENT_SLUGS = [
  * `travelOptions` in `src/data/events.ts`, so it must not change.
  */
 const DEPARTURE_ID_BY_SLUG: Record<string, string> = {
-  "anyma-pyramids": "social-escape-anyma-aden-millennium-2027",
+  "anyma-pyramids": "group-travel-experience-anyma-aden-millennium-2027",
 };
 
 /**
@@ -50,9 +50,9 @@ const DEPARTURE_END_BY_SLUG: Record<string, string> = {
   "anyma-pyramids": "2027-03-26",
 };
 
-/** The shared Social Escape terms — identical for every departure. */
+/** The shared Group Travel Experience terms — identical for every departure. */
 const SHARED_TERMS = {
-  name: "The Social Escape — Solo & Couples Experience",
+  name: "Group Travel Experience — Solo & Couples Experience",
   releaseLabel: "Second Release",
   singleSupplementNote:
     "Prices are per person based on 2 sharing one room; a single supplement may apply. We do not match roommates — there is no room-sharing with strangers.",
@@ -70,7 +70,7 @@ const SHARED_TERMS = {
  * departure). The show night sits at the centre of the trip; only its date,
  * event name and venue change between events.
  */
-function buildItinerary(event: Event): SocialEscapeItineraryDay[] {
+function buildItinerary(event: Event): GroupTravelItineraryDay[] {
   return [
     {
       day: 1,
@@ -124,10 +124,10 @@ function buildItinerary(event: Event): SocialEscapeItineraryDay[] {
 }
 
 /** Build one departure from an event plus the shared terms. */
-function buildSocialEscapeDeparture(event: Event): SocialEscapeDeparture {
+function buildGroupTravelDeparture(event: Event): GroupTravelDeparture {
   const end = deriveEventEndIso(event) ?? DEPARTURE_END_BY_SLUG[event.slug] ?? event.date;
   return {
-    id: DEPARTURE_ID_BY_SLUG[event.slug] ?? `social-escape-${event.slug}`,
+    id: DEPARTURE_ID_BY_SLUG[event.slug] ?? `group-travel-experience-${event.slug}`,
     name: SHARED_TERMS.name,
     eventSlug: event.slug,
     dates: { start: event.date, end },
@@ -152,21 +152,21 @@ function buildSocialEscapeDeparture(event: Event): SocialEscapeDeparture {
 }
 
 /** Generated departures — one for every event that has a travel page. */
-export const socialEscapeDepartures: SocialEscapeDeparture[] = SOCIAL_ESCAPE_EVENT_SLUGS.map(
+export const groupTravelDepartures: GroupTravelDeparture[] = GROUP_TRAVEL_EVENT_SLUGS.map(
   (slug) => events.find((event) => event.slug === slug)
 )
   .filter((event): event is Event => Boolean(event))
-  .map(buildSocialEscapeDeparture);
+  .map(buildGroupTravelDeparture);
 
 /** Departures that pass validation and are marked published, ready to render. */
-export function getPublishableDepartures(): SocialEscapeDeparture[] {
-  return socialEscapeDepartures.flatMap((input) => {
-    const result = checkSocialEscapeDeparture(input);
+export function getPublishableDepartures(): GroupTravelDeparture[] {
+  return groupTravelDepartures.flatMap((input) => {
+    const result = checkGroupTravelDeparture(input);
     return result.ok ? [result.departure] : [];
   });
 }
 
 /** Publishable departures for one event slug. */
-export function getDeparturesForEvent(eventSlug: string): SocialEscapeDeparture[] {
+export function getDeparturesForEvent(eventSlug: string): GroupTravelDeparture[] {
   return getPublishableDepartures().filter((departure) => departure.eventSlug === eventSlug);
 }

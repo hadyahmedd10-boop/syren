@@ -17,7 +17,7 @@ import {
   type Faq,
 } from "@/lib/festivalSeo";
 import { events } from "@/data/events";
-import { getPastEvents, getUpcomingEvents } from "@/lib/eventUtils";
+import { getUpcomingEvents } from "@/lib/eventUtils";
 import {
   FULL_EXPERIENCE,
   TIER_ORDER,
@@ -25,12 +25,10 @@ import {
   formatPackagePrice,
   getLandingPathForEventSlug,
   getPackagesByEventSlug,
-  packageComparison,
   packageFaqs,
   tierIncludes,
 } from "@/data/festivalPackages";
 import { CONCERT_TICKETS_LINE } from "@/config/claims";
-import PackageComparisonTable from "@/components/sections/festival/PackageComparisonTable";
 
 const PATH = "/festival-travel-egypt";
 const TITLE = "Egypt Festival Packages 2027 | Pyramids Events | Syren";
@@ -104,7 +102,7 @@ const faqs: Faq[] = [
   {
     question: "How many nights should I book for a festival at the Pyramids?",
     answer:
-      "It depends on the event. Our packages are built around each edition's own show nights, with arrival a little before and a day to recover after, so you are never rushing to the airport. Tell us your event and we will confirm the exact window.",
+      "It depends on the event. Our packages are built around each event's own show nights, with arrival a little before and a day to recover after, so you are never rushing to the airport. Tell us your event and we will confirm the exact window.",
   },
 ];
 
@@ -120,9 +118,6 @@ export default function FestivalTravelEgyptPage() {
   const upcoming = getUpcomingEvents(events)
     .filter((event) => !event.excludeFromPackages)
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-  const ended = getPastEvents(events).sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
 
   // Shared, region-neutral package FAQs, merged with the hub's own questions so
   // the rendered list and the FAQPage JSON-LD stay in sync.
@@ -270,10 +265,6 @@ export default function FestivalTravelEgyptPage() {
             you. Only confirmed inclusions are listed, and anything still being agreed with suppliers
             is confirmed in writing per package.
           </p>
-          <div className="mt-8">
-            <PackageComparisonTable groups={packageComparison("other", "Per event")} />
-          </div>
-
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {TIER_ORDER.map((tier) => {
               const includes = tierIncludes(tier, "giza").filter((item) => item.confirmed);
@@ -286,14 +277,9 @@ export default function FestivalTravelEgyptPage() {
                     {TIER_TEMPLATES[tier].label}
                   </h3>
                   {tier === "full" ? (
-                    <>
-                      <p className="mt-2 text-sm italic text-accent-gold-ink">
-                        {FULL_EXPERIENCE.tagline}
-                      </p>
-                      <p className="mt-3 text-sm leading-relaxed text-text-secondary">
-                        {FULL_EXPERIENCE.body}
-                      </p>
-                    </>
+                    <p className="mt-2 text-sm italic text-accent-gold-ink">
+                      {FULL_EXPERIENCE.tagline}
+                    </p>
                   ) : (
                     <ul className="mt-4 space-y-2 text-sm text-text-secondary">
                       {includes.map((item) => (
@@ -462,40 +448,6 @@ export default function FestivalTravelEgyptPage() {
           </div>
         </div>
       </section>
-
-      {/* Ended editions */}
-      {ended.length > 0 && (
-        <section className="section border-t border-border bg-background">
-          <div className="container-x mx-auto max-w-4xl">
-            <details className="group border-t border-border">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
-                <span className="font-serif text-2xl text-text-primary transition-colors group-hover:text-accent-gold-ink">
-                  Ended editions ({ended.length})
-                </span>
-                <span
-                  className="shrink-0 text-xl leading-none text-text-secondary transition-transform duration-300 group-open:rotate-45 group-hover:text-accent-gold-ink"
-                  aria-hidden
-                >
-                  +
-                </span>
-              </summary>
-              <ul className="pb-5">
-                {ended.map((event) => (
-                  <li
-                    key={event.slug}
-                    className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border py-3 last:border-0"
-                  >
-                    <span className="text-text-primary">{event.title}</span>
-                    <span className="text-sm text-text-secondary">
-                      {event.displayDate ?? event.date}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </div>
-        </section>
-      )}
 
       {/* FAQ */}
       <section className="section border-t border-border bg-background">

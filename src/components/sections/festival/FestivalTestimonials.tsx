@@ -11,8 +11,8 @@ type Props = {
   eventSlug?: string;
   /** Shown in analytics only. */
   eventName?: string;
-  /** "private" for a package page, "social" for a Social Escape departure. */
-  productLine?: "private" | "social";
+  /** "private" for a package page, "group" for a Group Travel Experience departure. */
+  productLine?: "private" | "group";
   heading?: string;
   id?: string;
   className?: string;
@@ -98,7 +98,7 @@ function ReviewCard({ review }: { review: FestivalReview }) {
 }
 
 /**
- * Real traveller reviews for a festival package page or a Social Escape
+ * Real traveller reviews for a festival package page or a Group Travel Experience
  * departure (§3). Fed by `src/data/reviews.ts` — real, verbatim, permitted
  * reviews only. No rating, count, name or photo is ever invented; a photo shows
  * only with permission, otherwise a neutral monogram. No auto-rotation and fully

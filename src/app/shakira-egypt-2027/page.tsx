@@ -61,7 +61,7 @@ export default function ShakiraEgypt2027Page() {
       ]}
       packagesEventSlug="shakira-live-performance"
       packagesHeading="Shakira travel packages"
-      packagesIntro="Three tiers built around the show night. Essentials covers your hotel with breakfast, airport and concert transfers and a 24/7 concierge; Signature adds a guided Pyramids of Giza day with a licensed Egyptologist; and Egypt, the full experience is built around you. We confirm hotel, transfers and inclusions in writing before any payment."
+      packagesIntro="Three ways to do Shakira. Pick yours — everything is confirmed in writing before you pay."
       whereToStay={
         <>
           <p>
@@ -116,11 +116,11 @@ export default function ShakiraEgypt2027Page() {
       }}
       related={[
         { href: "/events/shakira-live-performance", label: "Shakira event details" },
-        ...(features.socialEscape
+        ...(features.groupTravel
           ? [
               {
-                href: "/social-escape/shakira-live-performance",
-                label: "The Social Escape — solo & couples",
+                href: "/group-travel-experience/shakira-live-performance",
+                label: "Group Travel Experience — solo & couples",
               },
             ]
           : []),

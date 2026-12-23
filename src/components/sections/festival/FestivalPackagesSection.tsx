@@ -8,7 +8,7 @@ type Props = {
   page: string;
   heading?: string;
   intro?: string;
-  /** Landing page that carries the full itinerary and comparison. */
+  /** Landing page that carries the full itinerary. */
   guideHref?: string;
   guideLabel?: string;
   /** Rendered instead of the grid when the festival has no published packages. */
@@ -18,7 +18,7 @@ type Props = {
 /**
  * The compact "Travel packages" block used on the event detail page
  * (/events/[slug]). It shows the tier cards only and links to the full travel
- * guide, where the itinerary and comparison live — no duplicate blocks here.
+ * guide, where the full itinerary lives — no duplicate blocks here.
  */
 export default function FestivalPackagesSection({
   eventSlug,
@@ -26,7 +26,7 @@ export default function FestivalPackagesSection({
   heading = "Travel packages",
   intro,
   guideHref,
-  guideLabel = "See itinerary and comparison",
+  guideLabel = "See the full itinerary",
   emptyNotice,
 }: Props) {
   const packages = getPackagesByEventSlug(eventSlug);

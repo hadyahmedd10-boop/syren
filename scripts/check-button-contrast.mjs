@@ -113,6 +113,12 @@ function check(themeName, vars) {
   const secondaryBorder = over(parseColor(vars["--btn-secondary-border"]), base);
   const focusRing = parseColor(vars["--focus-ring"]);
   const primaryBorder = parseColor(vars["--btn-primary-border"]);
+  // §6 additions — the "What's included" text trigger and the inclusions dialog.
+  const textBtnFg = parseColor(vars["--btn-text-fg"]);
+  const textBtnFgHover = parseColor(vars["--btn-text-fg-hover"]);
+  const dialogHeaderBg = parseColor(vars["--dialog-header-bg"]);
+  const dialogHeaderFg = parseColor(vars["--dialog-header-fg"]);
+  const dialogHairline = over(parseColor(vars["--dialog-hairline"]), dialogHeaderBg);
 
   // Text pairs must clear 4.5:1; graphical pairs 3:1.
   const pairs = [
@@ -123,6 +129,10 @@ function check(themeName, vars) {
     ["secondary btn border on background", secondaryBorder, base, GRAPHIC_MIN],
     ["focus ring on background", focusRing, base, GRAPHIC_MIN],
     ["primary btn border on background", primaryBorder, base, GRAPHIC_MIN],
+    ["inclusions trigger text on background", textBtnFg, base, TEXT_MIN],
+    ["inclusions trigger text on background (hover)", textBtnFgHover, base, TEXT_MIN],
+    ["dialog header text on header band", dialogHeaderFg, dialogHeaderBg, TEXT_MIN],
+    ["dialog header hairline on header band", dialogHairline, dialogHeaderBg, GRAPHIC_MIN],
   ];
 
   const failures = [];

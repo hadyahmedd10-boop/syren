@@ -10,4 +10,4 @@ export * from "@/schemas/hotel";
 export * from "@/schemas/itinerary";
 export * from "@/schemas/review";
 export * from "@/schemas/team";
-export * from "@/schemas/socialEscape";
+export * from "@/schemas/groupTravel";

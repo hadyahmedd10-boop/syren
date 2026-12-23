@@ -282,8 +282,7 @@ export const TIER_TEMPLATES: Record<
 > = {
   essentials: {
     label: "Essentials",
-    tagline:
-      "Here for the party. We arrange the hotel and every private transfer, so you just show up and dance.",
+    tagline: "Hotel and private transfers handled. You just show up and dance.",
     points: [
       "Hotel stay with breakfast",
       "Private airport pickups and drop-offs",
@@ -292,8 +291,7 @@ export const TIER_TEMPLATES: Record<
   },
   signature: {
     label: "Signature",
-    tagline:
-      "The party, plus the Pyramids. Everything in Essentials, with a guided day at the Pyramids of Giza and the Sphinx.",
+    tagline: "Everything in Essentials, plus a guided Pyramids and Sphinx day.",
     points: [
       "Everything in Essentials",
       "Guided Pyramids and Sphinx day with a licensed Egyptologist",
@@ -336,9 +334,10 @@ const NO: ComparisonCell = "no";
 const OPTIONAL: ComparisonCell = "optional";
 
 /**
- * The grouped "What's included" comparison, shared by every event page. The
- * ticket row carries the one shared concert-tickets line; Signature and Full
- * Experience columns are always present and the table decides what to render.
+ * The grouped inclusion data, shared by every event page. It feeds the package
+ * "What's included" dialog (§6) rather than a comparison table. The ticket row
+ * carries the one shared concert-tickets line; Signature and Full Experience
+ * columns are always present and the consumer decides what to render.
  */
 export function packageComparison(
   _region: PackageRegion,

@@ -30,24 +30,24 @@ export function waLink(message?: string): string {
 /** Default concierge link (no guest context). */
 export const WHATSAPP_LINK = waLink(WHATSAPP_MESSAGE);
 
-export type WhatsAppProductLine = "private" | "social" | "custom";
+export type WhatsAppProductLine = "private" | "group" | "custom";
 export type WhatsAppOccupancy = "solo" | "couple";
 export type WhatsAppTransfer = "private" | "group";
 
 /**
  * Context carried into a prefilled WhatsApp message. Every field is optional and
  * only the fields supplied are included, so the same helper serves the enquiry
- * form, the Social Escape customise block, the PathChooser and the transfer
+ * form, the Group Travel Experience customise block, the PathChooser and the transfer
  * request. Nothing here is invented — empty fields are simply omitted.
  */
 export type WhatsAppContext = {
-  /** What the guest is asking about, e.g. "The Social Escape". */
+  /** What the guest is asking about, e.g. "Group Travel Experience". */
   intent?: string;
   /** Event name, e.g. "ANYMA — ÆDEN MILLENNIUM". */
   event?: string;
   /** Formatted dates, e.g. "21–23 May 2027". */
   dates?: string;
-  /** private | social | custom */
+  /** private | group | custom */
   productLine?: WhatsAppProductLine;
   /** solo | couple */
   occupancy?: WhatsAppOccupancy;
@@ -65,7 +65,7 @@ export type WhatsAppContext = {
 
 const PRODUCT_LINE_LABEL: Record<WhatsAppProductLine, string> = {
   private: "a private trip",
-  social: "The Social Escape (small-group)",
+  group: "Group Travel Experience (small-group)",
   custom: "a fully custom trip",
 };
 

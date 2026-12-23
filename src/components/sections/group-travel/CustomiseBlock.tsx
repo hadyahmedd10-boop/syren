@@ -62,7 +62,7 @@ function Chip({
 }
 
 /**
- * "Customise Your Experience" — the reusable Social Escape block.
+ * "Customise Your Experience" — the reusable Group Travel Experience block.
  *
  * Rendered after the hero, after the itinerary, after the rooms and in the final
  * CTA. It captures the guest's occupancy and transfer choice and opens WhatsApp
@@ -82,10 +82,10 @@ export default function CustomiseBlock({
   const [transfer, setTransfer] = useState<Transfer | "">("");
 
   const href = buildWhatsAppUrl({
-    intent: "The Social Escape",
+    intent: "Group Travel Experience",
     event: eventTitle,
     dates,
-    productLine: "social",
+    productLine: "group",
     occupancy: occupancy || undefined,
     transfer: transfer || undefined,
     customisation: CUSTOMISATION_LIST,
@@ -112,7 +112,7 @@ export default function CustomiseBlock({
                       setOccupancy((cur) => (cur === choice.value ? "" : choice.value));
                       track("occupancy_selected", {
                         occupancy: choice.value,
-                        product_line: "social",
+                        product_line: "group",
                         source: page,
                       });
                     }}
@@ -136,7 +136,7 @@ export default function CustomiseBlock({
                       setTransfer((cur) => (cur === choice.value ? "" : choice.value));
                       track("transfer_choice_selected", {
                         transfer: choice.value,
-                        product_line: "social",
+                        product_line: "group",
                         source: page,
                       });
                     }}
@@ -153,7 +153,7 @@ export default function CustomiseBlock({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackSiteEvent("whatsapp_click", page, "social")}
+            onClick={() => trackSiteEvent("whatsapp_click", page, "group")}
             className="syren-btn mt-6 inline-flex justify-center"
           >
             {CUSTOMISE_CTA}

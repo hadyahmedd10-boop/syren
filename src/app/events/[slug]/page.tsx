@@ -329,7 +329,7 @@ export default async function EventDetailPage({ params }: Props) {
         heading="Travel packages"
         intro={`Syren festival travel packages for ${event.title} — private airport transfers, a 24/7 WhatsApp concierge and hotel stays near the venue. Inclusions are confirmed in writing before any payment.`}
         guideHref={getLandingPathForEventSlug(event.slug)}
-        guideLabel="See itinerary and comparison"
+        guideLabel="See the full itinerary"
       />
 
       {/* Package FAQs — mirrors the FAQPage JSON-LD below */}

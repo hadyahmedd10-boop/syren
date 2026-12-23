@@ -24,7 +24,7 @@ export const httpUrl = z
   .refine((value) => /^https?:\/\//i.test(value), "must be an http(s) URL");
 
 /** Which product family an option belongs to. */
-export const productLineSchema = z.enum(["private", "social", "custom"]);
+export const productLineSchema = z.enum(["private", "group", "custom"]);
 export type ProductLine = z.infer<typeof productLineSchema>;
 
 /**
@@ -51,12 +51,12 @@ export type FromPrice = z.infer<typeof fromPriceSchema>;
 export const bookingStatusSchema = z.enum(["open", "limited", "waitlist", "ask", "sold_out"]);
 export type BookingStatus = z.infer<typeof bookingStatusSchema>;
 
-/** A travel option for an event: a private package or a Social Escape departure. */
+/** A travel option for an event: a private package or a Group Travel Experience departure. */
 export const travelOptionSchema = z.object({
   productLine: productLineSchema,
   /** Links to a Package id (private/custom). */
   packageId: nonEmpty.optional(),
-  /** Links to a SocialEscapeDeparture id (social). */
+  /** Links to a GroupTravelDeparture id (group). */
   departureId: nonEmpty.optional(),
   status: bookingStatusSchema.default("ask"),
   fromPrice: fromPriceSchema.nullable().default(null),

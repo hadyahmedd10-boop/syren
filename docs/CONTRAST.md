@@ -77,3 +77,32 @@ Buttons placed over photos sit inside `.on-dark` (or a scrim), where
 `--on-image-fg` is white on a `--on-image-scrim` (`rgba(0,0,0,0.55)` light /
 `0.6` dark), so they pass on any image. The hero secondary button adds its own
 dark scrim (`.on-dark .syren-btn-secondary`) for the same reason.
+
+## PASS 4 §6 — "What's included" trigger + inclusions dialog
+
+The package card's inclusion bullet list was replaced by a small text-style
+button **"What's included"** that opens a native `<dialog>` (centred dialog on
+desktop, bottom sheet on mobile). Both new controls are driven by semantic
+tokens defined for **both** themes and were added to the build gate
+(`scripts/check-button-contrast.mjs`):
+
+| Token | Light (`:root`) | Dark (`.dark`) |
+| --- | --- | --- |
+| `--btn-text-fg` (trigger, default) | `#5E4E1A` | `#C9A84C` |
+| `--btn-text-fg-hover` | `#1a1410` | `#E4C766` |
+| `--dialog-header-bg` | `#0A2540` | `#0A2540` |
+| `--dialog-header-fg` | `#FFFFFF` | `#FFFFFF` |
+| `--dialog-hairline` | `rgba(201,168,76,0.7)` | `rgba(201,168,76,0.7)` |
+
+New gate pairs (all pass):
+
+| Pair | Light | Dark | Threshold |
+| --- | --- | --- | --- |
+| inclusions trigger text on background | 7.67:1 | 8.66:1 | ≥ 4.5 |
+| inclusions trigger text on background (hover) | 17.18:1 | 11.94:1 | ≥ 4.5 |
+| dialog header text on header band | 15.54:1 | 15.54:1 | ≥ 4.5 |
+| dialog header hairline on header band | 3.99:1 | 3.99:1 | ≥ 3 |
+
+On a fixed dark band (`.on-dark`, e.g. the Full Experience card) the trigger
+falls back to `--accent-gold-ink`, which maps to the brand gold there.
+

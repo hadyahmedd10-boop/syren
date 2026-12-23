@@ -24,7 +24,7 @@ type FestivalEventProps = {
   /** Event slug for attribution, e.g. "anyma-pyramids". Falls back to `festival`. */
   eventSlug?: string;
   /** Product line this interaction belongs to. Festival pages are "private". */
-  productLine?: "private" | "social" | "custom";
+  productLine?: "private" | "group" | "custom";
   /** Extra GA4 params (festival, tier, ...). */
   [key: string]: string | number | boolean | undefined;
 };

@@ -67,11 +67,18 @@
   --focus-ring: #1F4FBF;             /* royal blue, >=3:1 on ivory */
   --on-image-fg: #FFFFFF;            /* text/links placed on a photo */
   --on-image-scrim: rgba(0,0,0,0.55);
+  /* Text-style control (the package "What's included" trigger) and the
+     inclusions dialog header band (§6). */
+  --btn-text-fg: #5E4E1A;            /* text-safe gold ink on ivory */
+  --btn-text-fg-hover: #1a1410;
+  --dialog-header-bg: #0A2540;       /* deep royal blue header band */
+  --dialog-header-fg: #FFFFFF;
+  --dialog-hairline: rgba(201,168,76,0.7);
 
   /* legacy/supporting tokens kept for compatibility */
   --foreground: var(--text-primary);
   --surface-2: rgba(10,10,10,0.035);
-  --royal-blue-deep: #0A2540;   /* deep-ocean dark surface (§4 Social Escape) */
+  --royal-blue-deep: #0A2540;   /* deep-ocean dark surface (Group Travel Experience) */
   --royal-blue: #1F4FBF;        /* royal-blue accent, panels / icons / hover */
   --royal-blue-light: #5B86E5;  /* lighter accent for dark-mode surfaces */
   --shadow: 0 20px 70px rgba(0,0,0,0.10);
@@ -124,6 +131,13 @@
   --focus-ring: #5B86E5;             /* lighter royal blue, >=3:1 on near-black */
   --on-image-fg: #FFFFFF;
   --on-image-scrim: rgba(0,0,0,0.6);
+  /* Text-style control (the package "What's included" trigger) and the
+     inclusions dialog header band (§6). */
+  --btn-text-fg: #C9A84C;            /* brand gold clears AA on near-black */
+  --btn-text-fg-hover: #E4C766;
+  --dialog-header-bg: #0A2540;
+  --dialog-header-fg: #FFFFFF;
+  --dialog-hairline: rgba(201,168,76,0.7);
 
   /* legacy/supporting tokens kept for compatibility */
   --foreground: var(--text-primary);
@@ -462,6 +476,13 @@ a:not(.syren-btn):not(.syren-btn-primary):not(.syren-btn-secondary):not(.btn-sec
 .on-dark .btn-secondary:hover {
   background-color: rgba(0, 0, 0, 0.5);
   border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* The text-style control on a fixed dark band (e.g. the Full Experience card)
+   must use the brand gold, which the local `.on-dark` token maps to gold. */
+.on-dark .syren-text-btn,
+.on-dark .syren-text-btn:hover {
+  color: var(--accent-gold-ink);
 }
 
 /* Primary button text is dark-on-gold in BOTH themes (see the semantic

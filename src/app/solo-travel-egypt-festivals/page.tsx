@@ -11,15 +11,15 @@ import {
   faqJsonLd,
   type Faq,
 } from "@/lib/festivalSeo";
-import { getPublishableDepartures } from "@/data/socialEscape";
+import { getPublishableDepartures } from "@/data/groupTravel";
 import { events } from "@/data/events";
 import { buildWhatsAppUrl } from "@/config/whatsapp";
 
 const PATH = "/solo-travel-egypt-festivals";
-const TITLE = "Solo Travel to Egypt's Festivals | The Social Escape";
-const H1 = "Solo travel to Egypt's festivals: how The Social Escape works";
+const TITLE = "Solo Travel to Egypt's Festivals | Group Travel Experience";
+const H1 = "Solo travel to Egypt's festivals: how Group Travel Experience works";
 const DESCRIPTION =
-  "How The Social Escape works: a small-group Egypt festival trip for solo travellers and couples, your own room, a ready-made plan and a WhatsApp concierge.";
+  "How Group Travel Experience works: a small-group Egypt festival trip for solo travellers and couples, your own room, a ready-made plan and a WhatsApp concierge.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -68,7 +68,7 @@ const faqs: Faq[] = [
   {
     question: "Will I be the only solo traveller?",
     answer:
-      "The Social Escape is designed for solo travellers and couples, and the group is small. There is no fixed group size to claim here: we confirm who is on your departure when you enquire, so you know before you book.",
+      "Group Travel Experience is designed for solo travellers and couples, and the group is small. There is no fixed group size to claim here: we confirm who is on your departure when you enquire, so you know before you book.",
   },
   {
     question: "Are flights included?",
@@ -102,14 +102,14 @@ const BOOKING_STEPS = [
 export default function SoloTravelEgyptFestivalsPage() {
   const departures = getPublishableDepartures();
   const whatsappHref = buildWhatsAppUrl({
-    intent: "The Social Escape",
-    productLine: "social",
+    intent: "Group Travel Experience",
+    productLine: "group",
   });
 
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: "The Social Escape", path: "/social-escape" },
+      { name: "Group Travel Experience", path: "/group-travel-experience" },
       { name: "Solo travel to Egypt's festivals", path: PATH },
     ]),
     faqJsonLd(faqs),
@@ -125,18 +125,18 @@ export default function SoloTravelEgyptFestivalsPage() {
     <main className="min-h-screen bg-background">
       <HeroShell
         backgroundImage={HERO_IMAGES.home.src}
-        eyebrow="The Social Escape"
+        eyebrow="Group Travel Experience"
         title={H1}
         subtitle="A small-group trip around a festival for solo travellers and couples — your own room, a ready-made plan and people to share the night with."
-        altText="Solo travel to Egypt's festivals — The Social Escape by Syren"
+        altText="Solo travel to Egypt's festivals — Group Travel Experience by Syren"
         heightClassName="min-h-[58vh] md:min-h-[68vh]"
       >
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href={whatsappHref} className="syren-btn">
             Enquire on WhatsApp
           </Link>
-          <Link href="/social-escape" className="syren-btn-secondary">
-            See The Social Escape
+          <Link href="/group-travel-experience" className="syren-btn-secondary">
+            See the Group Travel Experience
           </Link>
         </div>
       </HeroShell>
@@ -144,7 +144,7 @@ export default function SoloTravelEgyptFestivalsPage() {
       <Breadcrumbs
         items={[
           { name: "Home", path: "/" },
-          { name: "The Social Escape", path: "/social-escape" },
+          { name: "Group Travel Experience", path: "/group-travel-experience" },
           { name: "Solo travel to Egypt's festivals", path: PATH },
         ]}
       />
@@ -153,20 +153,20 @@ export default function SoloTravelEgyptFestivalsPage() {
       <section className="section border-t border-border bg-background">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            What The Social Escape is
+            What Group Travel Experience is
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-            The Social Escape is a small-group trip built around a festival, made for solo
+            Group Travel Experience is a small-group trip built around a festival, made for solo
             travellers and couples. You get your own room, a ready-made plan and people to share
             the night with — a way to experience an Egypt festival without doing it entirely alone.
             Our team handles the hotel, the transfers and the concert ticket, and stays on the
             ground throughout your stay.
           </p>
           <Link
-            href="/social-escape"
+            href="/group-travel-experience"
             className="mt-4 inline-block text-accent-gold-ink underline underline-offset-2"
           >
-            Explore The Social Escape
+            Explore Group Travel Experience
           </Link>
         </div>
       </section>
@@ -253,7 +253,7 @@ export default function SoloTravelEgyptFestivalsPage() {
       <section className="section border-t border-border bg-surface/30">
         <div className="container-x mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            Social Escape departures
+            Group travel departures
           </h2>
           <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
             Each departure is built around a single event. Details such as your hotel, room and
@@ -266,7 +266,7 @@ export default function SoloTravelEgyptFestivalsPage() {
                 return (
                   <Link
                     key={departure.id}
-                    href={`/social-escape/${departure.eventSlug}`}
+                    href={`/group-travel-experience/${departure.eventSlug}`}
                     className="syren-card syren-card-hover flex flex-col p-6"
                   >
                     {departure.releaseLabel && (
@@ -298,7 +298,7 @@ export default function SoloTravelEgyptFestivalsPage() {
       <section className="section border-t border-border bg-background">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            Solo travel and The Social Escape FAQs
+            Solo travel and Group Travel Experience FAQs
           </h2>
           <div className="mt-4 border-t border-border">
             {faqs.map((faq) => (
@@ -336,8 +336,8 @@ export default function SoloTravelEgyptFestivalsPage() {
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-2xl text-text-primary">Keep planning</h2>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/social-escape" className="syren-btn-secondary">
-              The Social Escape
+            <Link href="/group-travel-experience" className="syren-btn-secondary">
+              Group Travel Experience
             </Link>
             <Link href="/is-egypt-safe" className="syren-btn-secondary">
               Is Egypt safe?
@@ -354,7 +354,7 @@ export default function SoloTravelEgyptFestivalsPage() {
           </div>
 
           <h2 className="mt-10 font-serif text-2xl text-text-primary">
-            Ready to join The Social Escape?
+            Ready to join Group Travel Experience?
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary">
             Tell us which event interests you, whether you are travelling solo or as a couple, and

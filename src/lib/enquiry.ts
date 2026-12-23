@@ -51,7 +51,7 @@ export function transferLabel(value: string): string {
 }
 
 /**
- * Occupancy choice for The Social Escape. Solo (one person, one room) or couple
+ * Occupancy choice for Group Travel Experience. Solo (one person, one room) or couple
  * only — Syren does not offer room-sharing with strangers. Captured on the
  * enquiry and carried into the WhatsApp message.
  */

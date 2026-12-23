@@ -1,7 +1,7 @@
 /**
- * "The Social Escape — Solo & Couples Experience" departure model.
+ * "Group Travel Experience — Solo & Couples Experience" departure model.
  *
- * The Social Escape is a small-group, fixed-departure trip around an event for
+ * Group Travel Experience is a small-group, fixed-departure trip around an event for
  * solo travellers and couples. It is a SEPARATE path — never a fourth package
  * tier. The three private packages (Essentials, Signature, Egypt the full
  * experience) are untouched.
@@ -30,7 +30,7 @@ export type TransferOption = z.infer<typeof transferOptionSchema>;
 /** The one cancellable statement we are allowed to publish today. */
 export const CANCELLATION_STATEMENT = "Confirmed in writing before payment.";
 
-export const socialEscapeTransferOptionsSchema = z.object({
+export const groupTravelTransferOptionsSchema = z.object({
   group: z.object({
     /** Group transfer: arrive by 12:00 on the arrival day. */
     arrivalBy: nonEmpty.default("12:00"),
@@ -48,32 +48,32 @@ export const socialEscapeTransferOptionsSchema = z.object({
  * empty, the page shows "Arrival and departure dates confirmed when you enquire".
  * Never copy the private package stay windows into this field.
  */
-export const socialEscapeStayWindowSchema = z.object({
+export const groupTravelStayWindowSchema = z.object({
   checkIn: isoDate,
   checkOut: isoDate,
   nights: z.number().int().positive(),
 });
-export type SocialEscapeStayWindow = z.infer<typeof socialEscapeStayWindowSchema>;
+export type GroupTravelStayWindow = z.infer<typeof groupTravelStayWindowSchema>;
 
 /**
- * One illustrative day of a Social Escape itinerary, shaped for the shared
+ * One illustrative day of a Group Travel Experience itinerary, shaped for the shared
  * `ItineraryTimeline`. `badge` is one of Group / Optional / Free time. No
  * timings, venues or activities are invented here — every line comes from the
  * owner's supplied content. The departure page always shows the honest
  * "Illustrative itinerary" banner while no day plan is confirmed.
  */
-export const socialEscapeItineraryDaySchema = z.object({
+export const groupTravelItineraryDaySchema = z.object({
   day: z.number().int().positive(),
   title: nonEmpty,
   description: nonEmpty,
   badge: nonEmpty.optional(),
   items: z.array(nonEmpty).optional(),
 });
-export type SocialEscapeItineraryDay = z.infer<typeof socialEscapeItineraryDaySchema>;
+export type GroupTravelItineraryDay = z.infer<typeof groupTravelItineraryDaySchema>;
 
-export const socialEscapeDepartureSchema = z.object({
+export const groupTravelDepartureSchema = z.object({
   id: nonEmpty,
-  /** Product name shown to guests, e.g. "The Social Escape — Solo & Couples Experience". */
+  /** Product name shown to guests, e.g. "Group Travel Experience — Solo & Couples Experience". */
   name: nonEmpty,
   eventSlug: nonEmpty,
   dates: z.object({ start: isoDate, end: isoDate }),
@@ -82,10 +82,10 @@ export const socialEscapeDepartureSchema = z.object({
   /** The one allowed price basis. A price may still be UNSET (fromPrice null). */
   priceBasis: z.literal(PRICE_BASIS).default(PRICE_BASIS),
   /** Owner-filled arrival/departure windows. Empty = confirmed on enquiry. */
-  stayWindows: z.array(socialEscapeStayWindowSchema).default([]),
+  stayWindows: z.array(groupTravelStayWindowSchema).default([]),
   /** e.g. "Second Release". A label only — never a scarcity claim. */
   releaseLabel: nonEmpty.optional(),
-  transferOptions: socialEscapeTransferOptionsSchema,
+  transferOptions: groupTravelTransferOptionsSchema,
   occupancyOptions: z.array(occupancyOptionSchema).min(1),
   singleSupplementNote: nonEmpty.optional(),
   ticketPolicy: nonEmpty,
@@ -94,14 +94,14 @@ export const socialEscapeDepartureSchema = z.object({
   cancellationStatement: nonEmpty.default(CANCELLATION_STATEMENT),
   onGroundTeamStatement: nonEmpty,
   /** Illustrative day-by-day. Required to publish; rendered with the timeline. */
-  itinerary: z.array(socialEscapeItineraryDaySchema).default([]),
+  itinerary: z.array(groupTravelItineraryDaySchema).default([]),
   /** Optional link to a stored itinerary id. */
   itineraryId: nonEmpty.optional(),
   fromPrice: fromPriceSchema.nullable().default(null),
   /** Owner-set. A departure is only publishable when true AND valid. */
   published: z.boolean().default(false),
 });
-export type SocialEscapeDeparture = z.infer<typeof socialEscapeDepartureSchema>;
+export type GroupTravelDeparture = z.infer<typeof groupTravelDepartureSchema>;
 
 /**
  * Required fields that must all be present for a departure to be publishable.
@@ -110,7 +110,7 @@ export type SocialEscapeDeparture = z.infer<typeof socialEscapeDepartureSchema>;
  * price left as "Price on request" when no verified amount exists. A departure
  * missing any of these stays off the site, even if `published` is true.
  */
-export const SOCIAL_ESCAPE_REQUIRED_FIELDS = [
+export const GROUP_TRAVEL_REQUIRED_FIELDS = [
   "name",
   "eventSlug",
   "dates",
@@ -126,7 +126,7 @@ export const SOCIAL_ESCAPE_REQUIRED_FIELDS = [
 ] as const;
 
 export type PublishableResult =
-  | { ok: true; departure: SocialEscapeDeparture }
+  | { ok: true; departure: GroupTravelDeparture }
   | { ok: false; errors: string[] };
 
 /**
@@ -134,8 +134,8 @@ export type PublishableResult =
  * confirms it is marked `published`. Returns the parsed departure or the list of
  * reasons it cannot be published. Never throws.
  */
-export function checkSocialEscapeDeparture(input: unknown): PublishableResult {
-  const parsed = socialEscapeDepartureSchema.safeParse(input);
+export function checkGroupTravelDeparture(input: unknown): PublishableResult {
+  const parsed = groupTravelDepartureSchema.safeParse(input);
   if (!parsed.success) {
     return { ok: false, errors: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`) };
   }
@@ -143,7 +143,7 @@ export function checkSocialEscapeDeparture(input: unknown): PublishableResult {
   const departure = parsed.data;
   const errors: string[] = [];
 
-  for (const field of SOCIAL_ESCAPE_REQUIRED_FIELDS) {
+  for (const field of GROUP_TRAVEL_REQUIRED_FIELDS) {
     const value = departure[field];
     const missing =
       value === undefined ||

@@ -17,11 +17,11 @@ type Props = {
 };
 
 /**
- * One departure card on the Social Escape hub (§4.1). A client component purely
- * so the card can fire the `social_escape_card_click` GA4 event (§5.6); the
+ * One departure card on the Group Travel Experience hub (§4.1). A client component purely
+ * so the card can fire the `group_travel_card_click` GA4 event (§5.6); the
  * markup renders identically on the server.
  */
-export default function SocialEscapeHubCard({
+export default function GroupTravelHubCard({
   href,
   imageUrl,
   alt,
@@ -35,8 +35,8 @@ export default function SocialEscapeHubCard({
     <Link
       href={href}
       onClick={() =>
-        track("social_escape_card_click", {
-          product_line: "social",
+        track("group_travel_card_click", {
+          product_line: "group",
           source,
           event_slug: eventSlug,
         })
@@ -60,7 +60,7 @@ export default function SocialEscapeHubCard({
           Solo and couples, 18+
         </p>
         <span className="mt-auto pt-4 text-sm font-medium text-accent-gold-ink">
-          View this departure &rarr;
+          View this event &rarr;
         </span>
       </div>
     </Link>

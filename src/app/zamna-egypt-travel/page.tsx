@@ -60,7 +60,7 @@ export default function ZamnaEgyptTravelPage() {
       ]}
       packagesEventSlug="zamna-giza-10th-anniversary"
       packagesHeading="Zamna travel packages"
-      packagesIntro="Zamna returns to the Pyramids of Giza on 21–23 May 2027. Our packages run six nights, arriving 20 May and departing 26 May. Choose the package that fits how you want to travel and we will send confirmed inclusions and a written quote for your dates."
+      packagesIntro="Three ways to do Zamna. Pick yours — everything is confirmed in writing before you pay."
       extraSections={
         <div className="space-y-6">
           <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
@@ -88,35 +88,6 @@ export default function ZamnaEgyptTravelPage() {
             <Link href="#packages" className="syren-btn-secondary mt-5">
               See the packages
             </Link>
-          </div>
-
-          <div className="rounded-2xl border border-border bg-surface/40 p-6">
-            <h2 className="font-serif text-2xl text-text-primary">Past editions</h2>
-            <div className="mt-4 space-y-5">
-              <div className="border-b border-border pb-5">
-                <h3 className="font-medium text-text-primary">April 2025 — Giza Plateau debut</h3>
-                <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                  Zamna&apos;s first Egyptian edition brought electronic music to the Great Pyramids of
-                  Giza, establishing the Pyramids as a festival backdrop.
-                </p>
-              </div>
-              <div className="border-b border-border pb-5">
-                <h3 className="font-medium text-text-primary">April 2026 — second Giza edition</h3>
-                <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                  Zamna returned to the Giza Plateau for a second edition, with multi-day programming
-                  and daytime experiences across Cairo and Giza.
-                </p>
-              </div>
-              <div>
-                <h3 className="font-medium text-text-primary">
-                  November 2026 — South Sinai, Sharm El-Sheikh region
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-text-secondary">
-                  Zamna moved to Khoroum Valley in South Sinai for a three-day desert edition, 20–22
-                  November 2026, near Sharm El-Sheikh. This edition has now ended.
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       }

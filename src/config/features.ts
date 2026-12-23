@@ -16,17 +16,17 @@ function envFlagDefaultOn(name: string): boolean {
 
 export const features = {
   /**
-   * "The Social Escape" — solo & couples small-group departures around an event.
+   * "Group Travel Experience" — solo & couples small-group departures around an event.
    *
    * ON by default. Set NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE=false to switch it OFF.
    * When OFF:
-   *   - no "The Social Escape" navigation entry is shown;
-   *   - /social-escape routes render a neutral notice and return noindex;
+   *   - no "Group Travel Experience" navigation entry is shown;
+   *   - /group-travel-experience routes render a neutral notice and return noindex;
    *   - every path chooser offers Private and Custom only.
    *
-   * The Social Escape is a SEPARATE path — never a fourth package tier.
+   * Group Travel Experience is a SEPARATE path — never a fourth package tier.
    */
-  socialEscape: envFlagDefaultOn("NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE"),
+  groupTravel: envFlagDefaultOn("NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE"),
 } as const;
 
 export type FeatureFlags = typeof features;

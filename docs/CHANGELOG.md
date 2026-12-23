@@ -4,6 +4,46 @@ Notable changes, grouped by delivery phase. Newest first.
 
 ---
 
+## PASS 4 — "Group Travel Experience" rename, package cards & inclusions dialog
+
+### Added
+- `src/app/group-travel-experience/page.tsx` and
+  `src/app/group-travel-experience/[eventSlug]/page.tsx` — the renamed hub and
+  departure pages.
+- `src/components/sections/festival/PackageInclusionsDialog.tsx` — the native
+  `<dialog>` opened by the package card's **"What's included"** button (grouped
+  checklist, "Not in this package", concert-ticket line, footnote, primary +
+  WhatsApp actions). GA4 `inclusions_opened`.
+- `src/data/groupTravel.ts`, `src/schemas/groupTravel.ts`,
+  `src/components/sections/group-travel/*` — renamed from the Social Escape set.
+- Semantic tokens `--btn-text-fg`, `--btn-text-fg-hover`, `--dialog-header-bg`,
+  `--dialog-header-fg`, `--dialog-hairline` and the `.syren-text-btn` class in
+  `src/app/globals.css`.
+
+### Changed
+- Renamed "The Social Escape" → **"Group Travel Experience"** everywhere
+  user-facing (nav, footer, metadata, analytics); routes moved to
+  `/group-travel-experience`; GA4 `product_line` `"social"` → `"group"`. The env
+  flag `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE` is unchanged.
+- Package cards slimmed (§6): inclusion bullet list replaced by the **"What's
+  included"** dialog; short intro (≤20 words) and taglines (≤14 words).
+- `scripts/check-button-contrast.mjs` extended with the new trigger + dialog
+  token pairs.
+
+### Removed
+- "Compare the packages" section website-wide, the `PackageComparisonTable`
+  component and its `comparison_tab_changed` analytics (§4). Underlying
+  inclusion data is retained to feed the inclusions dialog.
+- "Ended editions" sections on package pages (§5); the `/events` archive is
+  untouched.
+- The Full Experience long paragraph (§3).
+
+### Verification
+- `npm run build` — 136 pages, TypeScript clean, button-contrast gate green in
+  light **and** dark.
+
+---
+
 ## Phase 1 — Data model & foundations
 
 Date: 2026-12-22

@@ -129,6 +129,23 @@ packages (`priceBasisConfirmed:false`), the Social Escape price, real festival
 reviews in the required format, Shakira date verification, hotel names/photos,
 photography and itinerary verification — all tracked in `docs/HANDOVER.md`.
 
+## PASS 4 — COMPLETE
+
+Global rename **"The Social Escape" → "Group Travel Experience"**, package-card
+slimming, and removal of the comparison table and "past editions" sections.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| OWNER | Reviews NOT added | COMPLETE | `REVIEWS_CONFIRMED_REAL: NO` — the three supplied reviews are listed in `docs/HANDOVER.md` §11 as awaiting source / event / month / permission. Nothing invented or paraphrased. |
+| §1 | Rename + routes | COMPLETE | User-facing "The Social Escape" → "Group Travel Experience" (nav, footer, metadata, analytics). Routes moved to `/group-travel-experience` + `/group-travel-experience/[eventSlug]`; permanent **301** redirects from `/social-escape` and `/social-escape/:slug` in `next.config.ts`. Code identifiers / data keys renamed; GA4 `product_line` `"social"` → `"group"`; env var name `NEXT_PUBLIC_FEATURE_SOCIAL_ESCAPE` kept. |
+| §2 | Hub copy | COMPLETE | Heading "Departures" → "Upcoming events"; card CTA "View this departure" → "View this event". Departure title `"{Event} Group Trip for Solo & Couples \| Syren"`; hub title `"Group Travel Experience for Solo & Couples \| Syren"`. |
+| §3 | Short package copy | COMPLETE | One-sentence intro (≤20 words); card taglines ≤14 words; no card paragraphs; Full Experience long paragraph removed (3-step strip + "Journeys for inspiration" kept). |
+| §4 | Remove "Compare the packages" | COMPLETE | Section + `PackageComparisonTable` component + `comparison_tab_changed` analytics removed website-wide; no dead anchors. Underlying inclusion data kept (feeds §6). Footnote moved into the Packages section + the inclusions dialog. |
+| §5 | Remove "past editions" on package pages | COMPLETE | The "Ended editions" section removed from `/festival-travel-egypt` and package pages; no heading with "edition" remains on those pages. `/events` Past Events Archive untouched. |
+| §6 | Package cards + "What's included" dialog | COMPLETE | Inclusion bullet list removed; image, tier, tagline, chips, price, CTAs kept; equal-height cards with price + CTAs bottom-aligned at 360/390/768/1024/1440. New text-style **"What's included"** button (info icon, theme tokens, focus ring) opens a native `<dialog>` — centred on desktop, bottom sheet on mobile — with a grouped "Included" checklist, "Not in this package", the shared concert-ticket line, the footnote, and "Start planning my trip" (primary) + "Ask on WhatsApp" actions. GA4 `inclusions_opened` (`event_slug`, `tier`, `product_line: "private"`). Controls added to the contrast gate (`docs/CONTRAST.md`). |
+| §7 | Testimonials | COMPLETE | Flag NO → testimonial sections unchanged; the three reviews recorded as pending in `docs/HANDOVER.md` §11. |
+| §8 | Verify & report | COMPLETE | Live HTML + light/dark screenshots (390/1440) of the eight required URLs; 10-check table in the final reply; commit from `/api/version`. |
+
 ## Pre-existing issues (not regressions)
 
 - `npx eslint` reports ~46 errors / 43 warnings across the project (unused vars,

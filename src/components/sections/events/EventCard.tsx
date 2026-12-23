@@ -47,7 +47,7 @@ export default function EventCard({ event, label }: { event: Event; label?: stri
 
   const travelOptions = event.travelOptions ?? [];
   const hasPrivate = travelOptions.some((o) => o.productLine === "private");
-  const hasSocial = travelOptions.some((o) => o.productLine === "social");
+  const hasSocial = travelOptions.some((o) => o.productLine === "group");
   const verifiedPrice = travelOptions
     .map((o) => o.fromPrice)
     .find((p) => p && p.verified && p.amount);
@@ -100,16 +100,16 @@ export default function EventCard({ event, label }: { event: Event; label?: stri
             {event.displayDate ?? event.date}
           </div>
 
-          {(hasPrivate || (hasSocial && features.socialEscape)) && (
+          {(hasPrivate || (hasSocial && features.groupTravel)) && (
             <div className="mt-3 flex flex-wrap gap-2">
               {hasPrivate && (
                 <span className="rounded-full border border-border px-2.5 py-1 text-[11px] uppercase tracking-wide text-text-secondary">
                   Private packages
                 </span>
               )}
-              {hasSocial && features.socialEscape && (
+              {hasSocial && features.groupTravel && (
                 <span className="rounded-full border border-accent-gold/40 px-2.5 py-1 text-[11px] uppercase tracking-wide text-accent-gold-ink">
-                  Social Escape available
+                  Group travel available
                 </span>
               )}
             </div>

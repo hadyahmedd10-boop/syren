@@ -24,7 +24,7 @@ type Props = {
  * "Choose Your Way to Experience Egypt" — the single path chooser used on the
  * /events hub and on every event travel page.
  *
- * The Social Escape card appears only when `features.socialEscape` is on, so a
+ * Group Travel Experience card appears only when `features.groupTravel` is on, so a
  * public page never advertises a path that is not yet live. Nothing here invents
  * prices, dates or availability.
  */
@@ -54,17 +54,17 @@ export default function PathChooser({
       external: false,
       cta: "See the packages",
     },
-    ...(features.socialEscape
+    ...(features.groupTravel
       ? [
           {
-            id: "social",
+            id: "group",
             icon: Users,
-            title: "The Social Escape",
+            title: "Travel Together — Group Travel Experience",
             badge: "Second Release" as string | undefined,
             body: "Solo travellers and couples who would like company around the show — a small-group departure with our team on the ground.",
-            href: eventSlug ? `/social-escape/${eventSlug}` : "/social-escape",
+            href: eventSlug ? `/group-travel-experience/${eventSlug}` : "/group-travel-experience",
             external: false,
-            cta: "Explore The Social Escape",
+            cta: "Explore the Group Travel Experience",
           },
         ]
       : []),
@@ -140,9 +140,9 @@ export default function PathChooser({
                     source: page,
                     event_slug: eventSlug,
                   });
-                  if (path.id === "social") {
-                    track("social_escape_card_click", {
-                      product_line: "social",
+                  if (path.id === "group") {
+                    track("group_travel_card_click", {
+                      product_line: "group",
                       source: page,
                       event_slug: eventSlug,
                     });
@@ -163,9 +163,9 @@ export default function PathChooser({
                     source: page,
                     event_slug: eventSlug,
                   });
-                  if (path.id === "social") {
-                    track("social_escape_card_click", {
-                      product_line: "social",
+                  if (path.id === "group") {
+                    track("group_travel_card_click", {
+                      product_line: "group",
                       source: page,
                       event_slug: eventSlug,
                     });

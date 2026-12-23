@@ -11,16 +11,16 @@ import Reveal from "@/components/motion/Reveal";
 import ItineraryTimeline from "@/components/sections/festival/ItineraryTimeline";
 import FestivalTestimonials from "@/components/sections/festival/FestivalTestimonials";
 import JsonLd from "@/components/seo/JsonLd";
-import CustomiseBlock from "@/components/sections/social-escape/CustomiseBlock";
-import SocialEscapeStickyBar from "@/components/sections/social-escape/SocialEscapeStickyBar";
+import CustomiseBlock from "@/components/sections/group-travel/CustomiseBlock";
+import GroupTravelStickyBar from "@/components/sections/group-travel/GroupTravelStickyBar";
 import { buildWhatsAppUrl } from "@/config/whatsapp";
 import { getFestivalImageUrl } from "@/lib/festivalMeta";
 import { faqJsonLd, type Faq } from "@/lib/festivalSeo";
-import type { SocialEscapeDeparture } from "@/schemas/socialEscape";
+import type { GroupTravelDeparture } from "@/schemas/groupTravel";
 import type { Event } from "@/data/events";
 
 type Props = {
-  departure: SocialEscapeDeparture;
+  departure: GroupTravelDeparture;
   event: Event;
   /** Public path of this page, for analytics attribution. */
   page: string;
@@ -84,11 +84,11 @@ const BEFORE_BOOK =
   "Age 18+. Flights are not included — you book your own. Late bookings may carry an extra ticket charge. Arrival and departure dates are confirmed when you enquire. Refunds and cancellation are confirmed in writing before payment.";
 
 /** Build the FAQ from owner facts only. No numbers, price or availability claimed. */
-function buildFaq(departure: SocialEscapeDeparture): Faq[] {
+function buildFaq(departure: GroupTravelDeparture): Faq[] {
   return [
     {
       question: "Who is it for?",
-      answer: "The Social Escape is designed for solo travellers and couples. Age 18+.",
+      answer: "The Group Travel Experience is designed for solo travellers and couples. Age 18+.",
     },
     {
       question: "Do I get my own room?",
@@ -98,7 +98,7 @@ function buildFaq(departure: SocialEscapeDeparture): Faq[] {
     {
       question: "Will I be the only solo traveller?",
       answer:
-        "The Social Escape is designed for solo travellers and couples, and the group is small. We cannot promise numbers — we confirm who is on the departure when you enquire.",
+        "Group Travel Experience is designed for solo travellers and couples, and the group is small. We cannot promise numbers — we confirm who is on the departure when you enquire.",
     },
     {
       question: "Is it safe for solo travellers?",
@@ -135,22 +135,22 @@ function buildFaq(departure: SocialEscapeDeparture): Faq[] {
 }
 
 /**
- * The Social Escape departure page body.
+ * Group Travel Experience departure page body.
  *
  * A server component: it carries only presentation and links. The interactive
  * customise block, the scroll reveal and the sticky mobile bar are client
  * components. All copy is owner-supplied; the only substitutions are the event
  * name and its dates. No host, group size, price or availability is ever claimed.
  */
-export default function SocialEscapeDeparture({ departure, event, page }: Props) {
+export default function GroupTravelDeparture({ departure, event, page }: Props) {
   const heroImage = getFestivalImageUrl(event.slug);
   const eventTitle = event.title;
   const subhead = `A small-group trip around ${eventTitle} for solo travellers and couples. Your own room, a ready-made plan and people to share the night with — whenever you want them.`;
   const enquireHref = buildWhatsAppUrl({
-    intent: "The Social Escape",
+    intent: "Group Travel Experience",
     event: eventTitle,
     dates: departure.displayDates,
-    productLine: "social",
+    productLine: "group",
   });
   const faq = buildFaq(departure);
 
@@ -401,7 +401,7 @@ export default function SocialEscapeDeparture({ departure, event, page }: Props)
       <FestivalTestimonials
         eventSlug={event.slug}
         eventName={eventTitle}
-        productLine="social"
+        productLine="group"
       />
 
       {/* FAQ */}
@@ -459,7 +459,7 @@ export default function SocialEscapeDeparture({ departure, event, page }: Props)
             >
               Enquire on WhatsApp
             </a>
-            <Link href="/social-escape" className="syren-btn-secondary justify-center">
+            <Link href="/group-travel-experience" className="syren-btn-secondary justify-center">
               See all departures
             </Link>
           </div>
@@ -470,12 +470,12 @@ export default function SocialEscapeDeparture({ departure, event, page }: Props)
       <CustomiseBlock page={page} eventTitle={eventTitle} dates={departure.displayDates} />
 
       <div className="container-x mx-auto max-w-4xl py-6">
-        <Link href="/social-escape" className="text-sm text-accent-gold-ink hover:underline">
-          ← Back to The Social Escape
+        <Link href="/group-travel-experience" className="text-sm text-accent-gold-ink hover:underline">
+          ← Back to Group Travel Experience
         </Link>
       </div>
 
-      <SocialEscapeStickyBar eventTitle={eventTitle} dates={departure.displayDates} page={page} />
+      <GroupTravelStickyBar eventTitle={eventTitle} dates={departure.displayDates} page={page} />
 
       <JsonLd data={faqJsonLd(faq)} />
     </div>

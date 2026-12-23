@@ -1,7 +1,6 @@
 import Link from "next/link";
 import FestivalPackagesGrid from "./FestivalPackagesGrid";
 import FestivalItinerary from "./FestivalItinerary";
-import PackageComparisonTable from "./PackageComparisonTable";
 import FestivalEnquiryCta from "./FestivalEnquiryCta";
 import FestivalTestimonials from "./FestivalTestimonials";
 import WhatsAppPreferences from "@/components/forms/WhatsAppPreferences";
@@ -10,13 +9,9 @@ import VehicleSelector from "@/components/ui/VehicleSelector";
 import {
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
-  FULL_EXPERIENCE,
   PACKAGE_ADDONS,
   PACKAGE_NOT_INCLUDED,
   PACKAGE_NOTES,
-  TIER_TEMPLATES,
-  formatPackagePrice,
-  packageComparison,
 } from "@/data/festivalPackages";
 import { CONCERT_TICKETS_LINE, STARLIGHT_TICKETS_CLAUSE } from "@/config/claims";
 import { getMergedPackagesByEventSlug } from "@/lib/packageStore";
@@ -67,12 +62,11 @@ type Props = {
  *
  * Renders below the hero + PathChooser in a fixed, data-driven order (§2.1):
  *  1. Packages (with the show-night toggle)
- *  2. Package comparison
- *  3. Itinerary
- *  4. Testimonials
- *  5. Event details
- *  6. Where to stay / planning / transfers / add-ons / not included
- *  7. How booking works, FAQ, final CTA, keep-planning links, last updated
+ *  2. Itinerary
+ *  3. Testimonials
+ *  4. Event details
+ *  5. Where to stay / planning / transfers / add-ons / not included
+ *  6. How booking works, FAQ, final CTA, keep-planning links, last updated
  */
 export default function PackageSections({
   eventSlug,
@@ -98,16 +92,7 @@ export default function PackageSections({
 }: Props) {
   const packages = getMergedPackagesByEventSlug(eventSlug);
   const hasPackages = packages.length > 0;
-  const region = hasPackages ? packages[0].region : "other";
   const showSignature = packages.some((pkg) => pkg.tier === "signature");
-  const showFull = packages.some((pkg) => pkg.tier === "full");
-  const comparisonNights =
-    packages.find((pkg) => pkg.tier === "essentials")?.nights ??
-    packages.find((pkg) => pkg.tier === "signature")?.nights;
-  const comparison = packageComparison(
-    region,
-    comparisonNights ? `${comparisonNights} nights` : undefined
-  );
   // Only offer the show-night toggle when the event genuinely has two show
   // nights to choose between (§2.2). A single date or a single range hides it.
   const distinctShowNights = Array.from(
@@ -117,25 +102,8 @@ export default function PackageSections({
   const showDates = Array.from(
     new Set(packages.flatMap((pkg) => pkg.stayWindows.map((w) => w.showDate)))
   );
-  const priceOnRequest = packages.every((pkg) => formatPackagePrice(pkg) === "Price on request");
   const officialEventUrl = getOfficialEventUrl(eventSlug);
   const showStarlightClause = eventSlug === "starlight-festival-2027";
-
-  const byTier = Object.fromEntries(packages.map((pkg) => [pkg.tier, pkg]));
-  const tierMeta = {
-    essentials: {
-      label: TIER_TEMPLATES.essentials.label,
-      price: byTier.essentials ? formatPackagePrice(byTier.essentials) : undefined,
-    },
-    signature: {
-      label: TIER_TEMPLATES.signature.label,
-      price: byTier.signature ? formatPackagePrice(byTier.signature) : undefined,
-    },
-    full: {
-      label: FULL_EXPERIENCE.name,
-      price: "Custom quote",
-    },
-  };
 
   return (
     <>
@@ -170,7 +138,13 @@ export default function PackageSections({
           )}
 
           {hasPackages && (
-            <ul className="mt-6 space-y-2 text-sm text-text-secondary">
+            <p className="mt-6 text-sm text-text-secondary">
+              Package inclusions are confirmed in writing before any payment.
+            </p>
+          )}
+
+          {hasPackages && (
+            <ul className="mt-3 space-y-2 text-sm text-text-secondary">
               {PACKAGE_NOTES.map((note) => (
                 <li key={note}>• {note}</li>
               ))}
@@ -179,36 +153,7 @@ export default function PackageSections({
         </div>
       </section>
 
-      {/* 2. Comparison */}
-      {hasPackages && (
-        <section id="comparison" className="section border-t border-border bg-surface/20 scroll-mt-24">
-          <div className="container-x mx-auto max-w-6xl">
-            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-              Compare the packages
-            </h2>
-            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-              Every inclusion is confirmed in writing before any payment.
-            </p>
-            <div className="mt-8">
-              <PackageComparisonTable
-                groups={comparison}
-                tiers={tierMeta}
-                showSignature={showSignature}
-                showFull={showFull}
-                eventSlug={eventSlug}
-                page={page}
-              />
-            </div>
-            <p className="mt-4 text-sm text-text-secondary">
-              {priceOnRequest
-                ? "Package inclusions are confirmed in writing before any payment. \u201cPrice on request\u201d means we quote you directly once your hotel and dates are confirmed."
-                : "Package inclusions are confirmed in writing before any payment."}
-            </p>
-          </div>
-        </section>
-      )}
-
-      {/* 3. Itinerary (tabs per tier) */}
+      {/* 2. Itinerary (tabs per tier) */}
       {hasPackages && (
         <section id="itinerary" className="section border-t border-border bg-background scroll-mt-24">
           <div className="container-x mx-auto max-w-6xl">
@@ -252,14 +197,14 @@ export default function PackageSections({
         </div>
       </section>
 
-      {/* 7. Planning from the US or UK */}
+      {/* 6. Planning from the US or UK */}
       {planning && (
         <section className="section border-t border-border bg-background">
           <div className="container-x mx-auto max-w-4xl">{planning}</div>
         </section>
       )}
 
-      {/* 8. Getting there and your transfers */}
+      {/* 7. Getting there and your transfers */}
       <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
@@ -341,9 +286,9 @@ export default function PackageSections({
         </section>
       )}
 
-      {/* 10. Not included */}
+      {/* 8. Not included */}
       {hasPackages && (
-        <section className="border-t border-border bg-surface/20">
+        <section id="not-included" className="border-t border-border bg-surface/20 scroll-mt-24">
           <div className="container-x mx-auto max-w-6xl py-10">
             <h2 className="font-serif text-2xl text-text-primary">Not included</h2>
             <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-text-secondary">

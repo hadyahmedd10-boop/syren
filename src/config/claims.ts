@@ -28,7 +28,7 @@ export function getServiceClaims(): TrustClaim[] {
 
 /**
  * The one shared line about concert tickets. Used identically on package cards,
- * the comparison table, the add-on note and the FAQ, so the wording never drifts.
+ * the inclusions dialog, the add-on note and the FAQ, so the wording never drifts.
  */
 export const CONCERT_TICKETS_LINE = "We can add your concert tickets to your package.";
 

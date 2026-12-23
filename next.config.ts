@@ -51,6 +51,18 @@ const nextConfig: NextConfig = {
         destination: "/",
         statusCode: 301,
       },
+      // "The Social Escape" was renamed to "Group Travel Experience".
+      // Keep old URLs working with permanent redirects.
+      {
+        source: "/social-escape",
+        destination: "/group-travel-experience",
+        statusCode: 301,
+      },
+      {
+        source: "/social-escape/:slug",
+        destination: "/group-travel-experience/:slug",
+        statusCode: 301,
+      },
     ];
   },
   async headers() {

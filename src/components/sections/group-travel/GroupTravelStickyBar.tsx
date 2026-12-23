@@ -15,13 +15,13 @@ type Props = {
 };
 
 /**
- * Mobile-only sticky bar for a Social Escape departure. It scrolls into view
+ * Mobile-only sticky bar for a Group Travel Experience departure. It scrolls into view
  * only after the hero, so it never covers the first screen, and it stays clear
  * of the floating WhatsApp button (which floats above it). "Enquire on
  * WhatsApp" opens the prefilled concierge message; "Customise" jumps to the
  * on-page customise block.
  */
-export default function SocialEscapeStickyBar({ eventTitle, dates, page }: Props) {
+export default function GroupTravelStickyBar({ eventTitle, dates, page }: Props) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -32,10 +32,10 @@ export default function SocialEscapeStickyBar({ eventTitle, dates, page }: Props
   }, []);
 
   const enquireHref = buildWhatsAppUrl({
-    intent: "The Social Escape",
+    intent: "Group Travel Experience",
     event: eventTitle,
     dates,
-    productLine: "social",
+    productLine: "group",
   });
 
   return (
@@ -50,7 +50,7 @@ export default function SocialEscapeStickyBar({ eventTitle, dates, page }: Props
         <a
           href="#customise"
           className="syren-btn-secondary flex-1 justify-center text-sm"
-          onClick={() => track("social_escape_customise_click", { source: page })}
+          onClick={() => track("group_travel_customise_click", { source: page })}
         >
           Customise
         </a>
@@ -59,7 +59,7 @@ export default function SocialEscapeStickyBar({ eventTitle, dates, page }: Props
           target="_blank"
           rel="noopener noreferrer"
           className="syren-btn flex flex-[1.4] items-center justify-center gap-2 text-sm"
-          onClick={() => track("whatsapp_click", { source: page, product_line: "social" })}
+          onClick={() => track("whatsapp_click", { source: page, product_line: "group" })}
         >
           <MessageCircle size={18} aria-hidden />
           Enquire on WhatsApp

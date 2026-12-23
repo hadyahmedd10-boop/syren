@@ -73,7 +73,7 @@ export default function AnymaEgypt2027Page() {
       showDateHeading="19 or 26 March?"
       showDateBody="Anyma plays two nights at the Pyramids of Giza, 19 and 26 March 2027. Choose the show date you want and we will build your hotel, private transfers and full itinerary around it."
       packagesHeading="Anyma travel packages"
-      packagesIntro="Three tiers built around one show date. Essentials covers your hotel with breakfast, airport and concert transfers and a 24/7 concierge; Signature adds a guided Pyramids of Giza day with a licensed Egyptologist; and Egypt, the full experience is built around you. Choose your show date and we confirm hotel, transfers and inclusions in writing before any payment."
+      packagesIntro="Three ways to do Anyma. Pick yours — everything is confirmed in writing before you pay."
       whereToStay={
         <>
           <p>
@@ -131,8 +131,8 @@ export default function AnymaEgypt2027Page() {
       }}
       related={[
         { href: "/events/anyma-pyramids", label: "Anyma Pyramids event details" },
-        ...(features.socialEscape
-          ? [{ href: "/social-escape", label: "The Social Escape — solo & couples" }]
+        ...(features.groupTravel
+          ? [{ href: "/group-travel-experience", label: "Group Travel Experience — solo & couples" }]
           : []),
         { href: "/festival-travel-egypt", label: "Festival travel Egypt" },
         { href: "/egypt-festival-travel-guide", label: "Egypt festival travel guide" },
