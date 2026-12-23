@@ -125,7 +125,7 @@ export default async function GeneratedFestivalPage({ params }: Props) {
           </Link>
         </>
       }
-      summary={`Syren builds travel packages around ${event.title} on ${when} at ${event.location}. Each package covers a hotel arranged by Syren, private airport and event-night transfers and a 24/7 WhatsApp concierge. Festival tickets are arranged separately and priced by availability.`}
+      summary={`${name} at ${event.location} — ${when}.`}
       keyFacts={[
         { label: "Dates", value: when },
         { label: "Venue", value: event.location },

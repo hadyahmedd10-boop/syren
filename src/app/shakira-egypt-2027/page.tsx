@@ -52,7 +52,7 @@ export default function ShakiraEgypt2027Page() {
           )}
         </>
       }
-      summary="Shakira brings a live performance to the Great Pyramids of Giza on 2 April 2027. Syren builds travel packages around the show, covering Giza stays, private airport and concert transfers and a WhatsApp concierge throughout your trip."
+      summary="Shakira live at the Great Pyramids of Giza — 2 April 2027."
       keyFacts={[
         { label: "Date", value: "2 April 2027 — as shown on Syren's event card" },
         { label: "Venue", value: "Great Pyramids of Giza, Giza" },

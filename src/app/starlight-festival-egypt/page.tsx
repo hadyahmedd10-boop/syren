@@ -51,7 +51,7 @@ export default function StarlightFestivalEgyptPage() {
           )}
         </>
       }
-      summary="Starlight Festival brings two nights of electronic music to the Great Pyramids of Giza on 5 and 6 November 2027. Syren arranges travel packages around the festival, with Giza stays, private airport and venue transfers and a WhatsApp concierge, so you can plan the trip without chasing separate bookings."
+      summary="Two nights of electronic music beneath the Great Pyramids of Giza — 5 & 6 November 2027."
       keyFacts={[
         { label: "Dates", value: "5–6 November 2027 — two nights" },
         { label: "Venue", value: "Great Pyramids of Giza, Giza" },

@@ -8,6 +8,7 @@ import heroAlexandria from "../../public/images/hero/alexandria.jpg.jpg";
 import heroHurghada from "../../public/images/hero/hurghada.jpg.jpg";
 import heroSharmElSheikh from "../../public/images/hero/sharm-el-sheikh.jpg";
 import heroNorthCoast from "../../public/images/hero/north-coast.jpg";
+import heroFestivalTravel from "../../public/images/hero/festival-travel-egypt.jpg.jpg";
 
 // Festival Guide Images
 import heroFestivalGuide from "../../public/images/guides/egypt-festival-travel-guide.jpg.png";
@@ -51,6 +52,7 @@ export const HERO_IMAGES = {
   pyramidsVenues: heroPyramidsVenues,
   whereToStay: heroWhereToStay,
   planFromAbroad: heroPlanFromAbroad,
+  festivalTravel: heroFestivalTravel,
 } as const;
 
 
@@ -118,7 +120,7 @@ const EVENT_IMAGES_BASE: Record<string, StaticImageData | string> = {
   "noart-festival": "/images/events/noart-festival.jpg",
   "the-moment-festival": "/images/events/the-moment-festival.jpg",
   "shakira-live-performance": "/images/events/shakira-live-performance.jpg",
-  "exit-festival": "/images/events/exit-festival.png",
+  "exit-festival": "/images/experiences/Exit-at-the-Pyramids.jpg.jpg",
   "sandbox-festival": "/images/events/sandbox-festival.jpg",
   "al-tannoura-show": "/images/events/al-tannoura-show.jpeg",
   "andrea-bocelli": "/images/events/andrea-bocelli.webp",
@@ -133,6 +135,8 @@ const EVENT_IMAGES_BASE: Record<string, StaticImageData | string> = {
   "longines-global-champions-tour-cairo": "/images/events/Longines-Global-Champions-Tour-Cairo.jpg",
   "recap-festival": "/images/events/recap-festival.png",
   "anyma-pyramids": "/images/events/anyma-pyramids.jpg",
+  "anyma-egypt-2027": "/images/events/anyma-egypt-2027.jpg.jpg",
+  "starlight-festival-2027": "/images/events/starlight-festival-2027.jpg.jpg",
 };
 
 export const EVENT_IMAGES: Record<string, StaticImageData | string> = new Proxy(EVENT_IMAGES_BASE, {

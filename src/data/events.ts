@@ -935,8 +935,8 @@ export const events: Event[] = [
     lineup: ["To be announced"],
     minAge: "21+",
     ticketUrl: "https://tickets.example.com/starlight-festival-2027",
-    heroImage: EVENT_IMAGES["exit-festival"] ?? "/images/placeholder.jpg",
-    galleryImages: [EVENT_IMAGES["exit-festival"] ?? "/images/placeholder.jpg"],
+    heroImage: EVENT_IMAGES["starlight-festival-2027"] ?? "/images/placeholder.jpg",
+    galleryImages: [EVENT_IMAGES["starlight-festival-2027"] ?? "/images/placeholder.jpg"],
     isFeatured: true,
     isPopular: true,
     travelOptions: [

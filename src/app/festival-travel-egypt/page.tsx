@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "website",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGES.festivalTravel.src }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGES.festivalTravel.src],
   },
 };
 
@@ -141,7 +141,7 @@ export default function FestivalTravelEgyptPage() {
     <main className="min-h-screen bg-background">
       <FestivalViewTracking page={PATH} />
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGES.festivalTravel.src}
         eyebrow="Festival Travel"
         title="Egypt Festival Travel Packages"
         subtitle="Every upcoming event on our calendar — hotels arranged by Syren, private airport and venue transfers and a WhatsApp concierge"

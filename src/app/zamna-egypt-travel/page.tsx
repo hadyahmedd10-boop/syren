@@ -51,7 +51,7 @@ export default function ZamnaEgyptTravelPage() {
           )}
         </>
       }
-      summary="Zamna has become one of Egypt's flagship electronic music brands, debuting at the Giza Plateau in April 2025 and returning to Giza in April 2026. The 10th Anniversary World Tour returns to the Pyramids of Giza on 21–23 May 2027. Syren arranges hotels, private transfers and concierge support around the confirmed show dates, with optional Cairo and Giza days around it."
+      summary="Zamna's 10th Anniversary returns to the Pyramids of Giza — 21–23 May 2027. We handle the rest."
       keyFacts={[
         { label: "Show dates", value: "21–23 May 2027, Pyramids of Giza (verified)" },
         { label: "Suggested stay", value: "20–26 May 2027 — six nights" },

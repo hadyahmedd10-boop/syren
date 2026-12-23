@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     url: "https://www.syrentravel.com/exit-festival-egypt",
     images: [
       {
-        url: "/images/events/exit-festival.png",
+        url: "/images/experiences/Exit-at-the-Pyramids.jpg.jpg",
         width: 1200,
         height: 630,
         alt: "Exit Festival Egypt 2026 — Syren Travel Package",

@@ -8,9 +8,7 @@ const FALLBACK = "/images/hero/luxury.jpg";
 export const FESTIVAL_IMAGE_BY_EVENT_SLUG: Record<string, StaticImageData | string> = {
   "anyma-pyramids": EVENT_IMAGES["anyma-pyramids"] ?? FALLBACK,
   "zamna-giza-10th-anniversary": EVENT_IMAGES["zamna-giza"] ?? FALLBACK,
-  // No dedicated Starlight photo yet — use the brand fallback rather than the
-  // Exit Festival image, so each event's og:image stays unique.
-  "starlight-festival-2027": FALLBACK,
+  "starlight-festival-2027": EVENT_IMAGES["starlight-festival-2027"] ?? FALLBACK,
 };
 
 /**

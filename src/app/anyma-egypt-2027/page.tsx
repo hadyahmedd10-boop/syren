@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FestivalLanding from "@/components/sections/festival/FestivalLanding";
-import { getFestivalImage, getFestivalImageUrl, getOfficialEventUrl } from "@/lib/festivalMeta";
+import { getOfficialEventUrl } from "@/lib/festivalMeta";
+import { EVENT_IMAGES } from "@/lib/images";
 import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { features } from "@/config/features";
 import { events } from "@/data/events";
@@ -10,6 +11,10 @@ const PATH = "/anyma-egypt-2027";
 const TITLE = "Anyma Egypt 2027 Travel Packages from USD 650 | Syren";
 const DESCRIPTION =
   "Hotel, private transfers and a 24/7 concierge for Anyma at the Pyramids. Essentials from USD 650, Signature from USD 850. Confirmed in writing before payment.";
+
+// Dedicated hero photo for the Anyma Egypt 2027 page (owner-supplied asset).
+const HERO_IMAGE = EVENT_IMAGES["anyma-egypt-2027"];
+const HERO_IMAGE_URL = typeof HERO_IMAGE === "string" ? HERO_IMAGE : HERO_IMAGE.src;
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -20,13 +25,13 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "website",
-    images: [{ url: getFestivalImageUrl("anyma-pyramids") }],
+    images: [{ url: HERO_IMAGE_URL }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [getFestivalImageUrl("anyma-pyramids")],
+    images: [HERO_IMAGE_URL],
   },
 };
 
@@ -37,7 +42,7 @@ export default function AnymaEgypt2027Page() {
   return (
     <FestivalLanding
       path={PATH}
-      heroImage={getFestivalImage("anyma-pyramids")}
+      heroImage={HERO_IMAGE}
       heroEyebrow="Festival Travel"
       h1="Anyma Egypt 2027"
       heroSubtitle="ÆDEN MILLENNIUM at the Great Pyramids of Giza — 19 & 26 March 2027"
@@ -53,7 +58,7 @@ export default function AnymaEgypt2027Page() {
           )}
         </>
       }
-      summary="ANYMA returns to the Great Pyramids of Giza for two nights of his ÆDEN MILLENNIUM show on 19 and 26 March 2027, with electronic music pioneer Jean-Michel Jarre. Syren builds travel packages around each show date, covering Giza stays, private transfers and a WhatsApp concierge throughout your trip."
+      summary="ANYMA's ÆDEN MILLENNIUM meets the Great Pyramids of Giza — 19 & 26 March 2027."
       keyFacts={[
         { label: "Shows", value: "19 & 26 March 2027 — two nights (verified)" },
         { label: "Venue", value: "Great Pyramids of Giza, Giza" },
@@ -151,7 +156,7 @@ export default function AnymaEgypt2027Page() {
         startDate: "2027-03-19",
         endDate: "2027-03-26",
         path: PATH,
-        image: getFestivalImageUrl("anyma-pyramids"),
+        image: HERO_IMAGE_URL,
         venueName: GIZA_VENUE.name,
         city: GIZA_VENUE.locality,
       })}

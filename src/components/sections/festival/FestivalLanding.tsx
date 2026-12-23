@@ -30,7 +30,7 @@ export type FestivalLandingProps = {
   h1: string;
   heroSubtitle: string;
   heroActions?: React.ReactNode;
-  /** Answer-first summary, 40–60 words. */
+  /** Short, exciting lead paragraph under the packages heading. */
   summary: string;
   keyFacts: KeyFact[];
   packagesEventSlug: string;
