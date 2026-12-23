@@ -144,7 +144,7 @@ slimming, and removal of the comparison table and "past editions" sections.
 | §5 | Remove "past editions" on package pages | COMPLETE | The "Ended editions" section removed from `/festival-travel-egypt` and package pages; no heading with "edition" remains on those pages. `/events` Past Events Archive untouched. |
 | §6 | Package cards + "What's included" dialog | COMPLETE | Inclusion bullet list removed; image, tier, tagline, chips, price, CTAs kept; equal-height cards with price + CTAs bottom-aligned at 360/390/768/1024/1440. New text-style **"What's included"** button (info icon, theme tokens, focus ring) opens a native `<dialog>` — centred on desktop, bottom sheet on mobile — with a grouped "Included" checklist, "Not in this package", the shared concert-ticket line, the footnote, and "Start planning my trip" (primary) + "Ask on WhatsApp" actions. GA4 `inclusions_opened` (`event_slug`, `tier`, `product_line: "private"`). Controls added to the contrast gate (`docs/CONTRAST.md`). |
 | §7 | Testimonials | COMPLETE | Flag NO → testimonial sections unchanged; the three reviews recorded as pending in `docs/HANDOVER.md` §11. |
-| §8 | Verify & report | COMPLETE | Live HTML + light/dark screenshots (390/1440) of the eight required URLs; 10-check table in the final reply; commit from `/api/version`. |
+| §8 | Verify & report | COMPLETE | Deployed to production `main` — `/api/version` = commit `15c5e9a`. Live HTML fetched + light/dark screenshots (390/1440) of the seven URL classes (artifacts in `docs/audit/pass4/`); 10-check table in the final reply. |
 
 ## Pre-existing issues (not regressions)
 

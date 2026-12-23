@@ -41,6 +41,14 @@ Notable changes, grouped by delivery phase. Newest first.
 ### Verification
 - `npm run build` — 136 pages, TypeScript clean, button-contrast gate green in
   light **and** dark.
+- Deployed to production (`main`); `/api/version` reports commit `15c5e9a`.
+  Live HTML fetched for `/anyma-egypt-2027`, `/zamna-egypt-travel`,
+  `/starlight-festival-egypt`, `/shakira-egypt-2027`, `/group-travel-experience`,
+  `/group-travel-experience/anyma-pyramids` and `/events`: no "Social Escape",
+  no "Compare the packages", no "edition" headings on package pages, no stray
+  symbols, and `/social-escape[/:slug]` → **301** `/group-travel-experience[/:slug]`.
+  The inclusions `<dialog>` opened, closed on Esc and returned focus to its
+  trigger. Light/dark screenshots (390/1440) in `docs/audit/pass4/`.
 
 ---
 
