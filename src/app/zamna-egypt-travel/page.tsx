@@ -52,45 +52,9 @@ export default function ZamnaEgyptTravelPage() {
         </>
       }
       summary="Zamna's 10th Anniversary returns to the Pyramids of Giza — 21–23 May 2027. We handle the rest."
-      keyFacts={[
-        { label: "Show dates", value: "21–23 May 2027, Pyramids of Giza (verified)" },
-        { label: "Suggested stay", value: "20–26 May 2027 — six nights" },
-        { label: "Edition", value: "Zamna 10th Anniversary World Tour" },
-        { label: "Packages", value: "Essentials, Signature — price on request" },
-      ]}
       packagesEventSlug="zamna-giza-10th-anniversary"
       packagesHeading="Zamna travel packages"
       packagesIntro="Three ways to do Zamna. Pick yours — everything is confirmed in writing before you pay."
-      extraSections={
-        <div className="space-y-6">
-          <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
-            <h2 className="font-serif text-2xl text-text-primary">
-              Zamna Giza: 21–23 May 2027
-            </h2>
-            <p className="mt-3 leading-relaxed text-text-secondary">
-              Zamna&apos;s 10th Anniversary World Tour returns to the Pyramids of Giza. The confirmed
-              show dates are 21–23 May 2027. We arrange hotels and private transfers around them, and can add
-              the Pyramids, the Grand Egyptian Museum and Old Cairo alongside.
-            </p>
-            <Link href="#packages" className="syren-btn mt-5">
-              Start planning my trip
-            </Link>
-          </div>
-
-          <div className="rounded-2xl border border-accent-gold/40 bg-accent-gold/5 p-6">
-            <h2 className="font-serif text-2xl text-text-primary">Optional Cairo and Giza days</h2>
-            <p className="mt-3 leading-relaxed text-text-secondary">
-              The show nights are 21–23 May 2027. Many guests keep 24–25 May 2027 free for
-              Cairo and Giza, and we arrange those days as optional additions rather than show nights:
-              the Grand Egyptian Museum, the Pyramids of Giza and the Sphinx, Saqqara, Old Cairo and a
-              Khan el-Khalili evening, all as optional add-ons to your stay.
-            </p>
-            <Link href="#packages" className="syren-btn-secondary mt-5">
-              See the packages
-            </Link>
-          </div>
-        </div>
-      }
       whereToStay={
         <>
           <p>
@@ -101,25 +65,6 @@ export default function ZamnaEgyptTravelPage() {
           <p>
             We quote specific hotels once we know your dates and standard rather than publishing
             names we have not confirmed.
-          </p>
-        </>
-      }
-      howToGetThere={
-        <>
-          <p>
-            Fly into Cairo International Airport (CAI), then transfer to Giza — roughly 45 to 90
-            minutes depending on traffic.
-          </p>
-          <p>
-            We arrange private airport pickups and hotel-to-venue transfers for festival guests. See{" "}
-            <Link href="/transfers" className="text-accent-gold-ink underline underline-offset-2">
-              private transfers in Egypt
-            </Link>{" "}
-            for what that covers.
-          </p>
-          <p>
-            Always check the organiser&apos;s official travel instructions for the edition you are
-            attending, as gate times and access routes can change closer to the event.
           </p>
         </>
       }

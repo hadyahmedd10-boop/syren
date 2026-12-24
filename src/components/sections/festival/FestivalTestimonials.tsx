@@ -77,9 +77,6 @@ function ReviewCard({ review }: { review: FestivalReview }) {
           </div>
           {meta && <div className="text-xs text-text-secondary">{meta}</div>}
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="inline-flex items-center rounded-full border border-accent-gold/40 bg-accent-gold/10 px-2 py-0.5 text-[10px] uppercase tracking-wider text-accent-gold-ink">
-              {review.source}
-            </span>
             {review.sourceUrl && (
               <Link
                 href={review.sourceUrl}
@@ -108,7 +105,7 @@ export default function FestivalTestimonials({
   eventSlug,
   eventName,
   productLine = "private",
-  heading = "What travellers say",
+  heading = "Traveller feedback",
   id = "testimonials",
   className = "",
 }: Props) {
@@ -143,11 +140,6 @@ export default function FestivalTestimonials({
 
   if (items.length === 0) return null;
 
-  // Honest fallback: the event itself has no qualifying review, so we show the
-  // best real reviews we have, labelled for what they are, and invite the
-  // traveller to add theirs.
-  const hasSameEvent = eventSlug ? items.some((r) => r.eventSlug === eventSlug) : false;
-
   return (
     <section
       id={id}
@@ -157,8 +149,16 @@ export default function FestivalTestimonials({
       <div className="container-x mx-auto max-w-6xl">
         <h2 className="font-serif text-3xl text-text-primary md:text-4xl">{heading}</h2>
         <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-          Real reviews from travellers we have looked after. We publish them here and on Trustpilot
-          exactly as they were written.
+          Feedback from travellers we have looked after.{" "}
+          <Link
+            href={TRUSTPILOT_PROFILE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent-gold-ink underline underline-offset-2"
+          >
+            Read our reviews on Trustpilot
+          </Link>
+          .
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -166,21 +166,6 @@ export default function FestivalTestimonials({
             <ReviewCard key={review.id} review={review} />
           ))}
         </div>
-
-        {!hasSameEvent && (
-          <p className="mt-6 text-sm text-text-secondary">
-            Travelled with Syren?{" "}
-            <Link
-              href={TRUSTPILOT_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-gold-ink underline underline-offset-2"
-            >
-              Tell us about your trip
-            </Link>
-            .
-          </p>
-        )}
       </div>
     </section>
   );

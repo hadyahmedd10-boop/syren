@@ -165,6 +165,29 @@ while the flag is `false`**.
   loaded via `src/lib/packageStore.ts` (`contentDayToItineraryDay()`).
 - Currently **all tiers are `false`** — banner shown, as intended.
 
+### 8.1 One line per itinerary (set `verified` when the day plan is confirmed)
+
+The banner stays **"Illustrative itinerary. Final plan confirmed in writing."**
+until the owner confirms the plan. Per itinerary, set
+`"verified": true` for that package id in `src/data/itineraryOverrides.json`
+(field: `verified`, on the `packages["<event-slug>-<tier>"]` record). The flag is
+applied to the package's `itineraryVerified` by `applyOverride()` in
+`src/lib/packageStore.ts`.
+
+| Itinerary (package id) | Day-plan file |
+|---|---|
+| Anyma · Essentials (`anyma-pyramids-essentials`) | `content/festival-packages/anyma-pyramids/essentials.itinerary.json` |
+| Anyma · Signature (`anyma-pyramids-signature`) | `content/festival-packages/anyma-pyramids/signature.itinerary.json` |
+| Zamna Giza · Essentials (`zamna-giza-10th-anniversary-essentials`) | `content/festival-packages/zamna-giza-2027/essentials.itinerary.json` |
+| Zamna Giza · Signature (`zamna-giza-10th-anniversary-signature`) | `content/festival-packages/zamna-giza-2027/signature.itinerary.json` |
+| Starlight · Essentials (`starlight-festival-2027-essentials`) | `content/festival-packages/starlight-festival-2027/essentials.itinerary.json` |
+| Starlight · Signature (`starlight-festival-2027-signature`) | `content/festival-packages/starlight-festival-2027/signature.itinerary.json` |
+| Shakira · Essentials (`shakira-live-performance-essentials`) | generated — `buildItinerary()` in `src/data/packageTemplates.ts` |
+| Shakira · Signature (`shakira-live-performance-signature`) | generated — `buildItinerary()` in `src/data/packageTemplates.ts` |
+
+Each itinerary has its own `verified` entry; confirming one tier does not verify
+the others.
+
 ---
 
 ## 9. Performance (PageSpeed Insights)

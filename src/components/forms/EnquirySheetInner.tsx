@@ -17,6 +17,7 @@ import { Check, ChevronLeft, Loader2, X } from "lucide-react";
 import PhoneField, { detectDefaultCountry } from "@/components/forms/PhoneField";
 import { track } from "@/lib/analytics";
 import { trackSiteEvent } from "@/lib/site-events";
+import { getSelectedTours } from "@/lib/tourSelection";
 import { waLink } from "@/config/whatsapp";
 import {
   EXTRA_NIGHTS_CHOICES,
@@ -327,6 +328,12 @@ export default function EnquirySheetInner({
       }
     } catch {
       /* ignore malformed storage */
+    }
+    // Merge tours the guest added from the experiences carousel (the "tick
+    // tours in your enquiry" behaviour) so they appear as checked add-ons.
+    const presetTours = getSelectedTours();
+    if (presetTours.length > 0) {
+      setAddOns((current) => Array.from(new Set([...current, ...presetTours])));
     }
     trackSiteEvent("form_open", page);
     // Focus the panel for keyboard users; on desktop, move into the first field.

@@ -7,15 +7,12 @@ import {
   SITE_URL,
   eventJsonLd,
 } from "@/lib/festivalSeo";
-import { getEventImage, getEventImageUrl, safeTicketUrl } from "@/lib/festivalMeta";
+import { getEventImage, getEventImageUrl } from "@/lib/festivalMeta";
 import {
-  TIER_TEMPLATES,
   deriveEventEndIso,
   getLandingPathForEventSlug,
-  getPackagesByEventSlug,
   isBespokeLandingSlug,
   shortEventName,
-  suggestedStayWindow,
 } from "@/data/festivalPackages";
 import { isEventUpcoming } from "@/lib/eventUtils";
 
@@ -100,13 +97,8 @@ export default async function GeneratedFestivalPage({ params }: Props) {
   const path = `${PATH_PREFIX}/${event.slug}`;
   const name = shortEventName(event.title);
   const when = event.displayDate ?? event.date;
-  const ticketUrl = safeTicketUrl(event.ticketUrl);
-  const packages = getPackagesByEventSlug(event.slug);
-
-  const packageLabels = packages.map((p) => TIER_TEMPLATES[p.tier].label).join(", ");
 
   const endIso = deriveEventEndIso(event);
-  const stay = suggestedStayWindow(event);
 
   return (
     <FestivalLanding
@@ -126,29 +118,6 @@ export default async function GeneratedFestivalPage({ params }: Props) {
         </>
       }
       summary={`${name} at ${event.location} — ${when}.`}
-      keyFacts={[
-        { label: "Dates", value: when },
-        { label: "Venue", value: event.location },
-        { label: "Location", value: event.city },
-        { label: "Packages", value: `${packageLabels} — price on request` },
-        ...(ticketUrl
-          ? [
-              {
-                label: "Official tickets",
-                value: "Tickets on the official platform",
-                href: ticketUrl,
-              },
-            ]
-          : []),
-        ...(stay
-          ? [
-              {
-                label: "Suggested stay (flexible)",
-                value: `${stay.nights} nights — arriving before the event and departing after`,
-              },
-            ]
-          : []),
-      ]}
       packagesEventSlug={event.slug}
       packagesHeading={`${name} travel packages`}
       packagesIntro={`Three ways to do ${name}. Pick yours — everything is confirmed in writing before you pay.`}
@@ -170,26 +139,6 @@ export default async function GeneratedFestivalPage({ params }: Props) {
         </>
       }
       whereToStayHeading={`Where to stay for ${name}`}
-      howToGetThere={
-        <>
-          <p>
-            We arrange private airport transfers on arrival and departure, plus private transfers
-            between your hotel and the venue on event nights, as standard on every package.
-          </p>
-          <p>
-            Send us your flight details and group size and we will match the right vehicle for the
-            group. See{" "}
-            <Link href="/transfers" className="text-accent-gold-ink underline underline-offset-2">
-              private transfers in Egypt
-            </Link>{" "}
-            for what that covers.
-          </p>
-          <p>
-            Always check the organiser&rsquo;s official travel instructions before you travel, as
-            gate times and access routes can change closer to the event.
-          </p>
-        </>
-      }
       bookingSteps={[
         "Tell us which tier you want and how many people are travelling.",
         "We confirm the hotel, room type and inclusions in writing for your dates.",

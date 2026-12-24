@@ -7,7 +7,7 @@ import { features } from "@/config/features";
 import { getPublishableDepartures } from "@/data/groupTravel";
 import { events } from "@/data/events";
 import { getFestivalImageUrl } from "@/lib/festivalMeta";
-import CustomiseBlock from "@/components/sections/group-travel/CustomiseBlock";
+import GroupEnquiryForm from "@/components/sections/group-travel/GroupEnquiryForm";
 import GroupTravelView from "@/components/sections/group-travel/GroupTravelView";
 import GroupTravelHubCard from "@/components/sections/group-travel/GroupTravelHubCard";
 
@@ -117,14 +117,18 @@ export default function GroupTravelHubPage() {
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl text-text-primary">How it works</h2>
           <ol className="mt-4 space-y-3 text-sm text-text-secondary">
-            <li>1. Enquire on WhatsApp with your show night, solo or couple, and transfer choice.</li>
+            <li>1. Tell us your show night, whether you are solo or a couple, and your transfer choice.</li>
             <li>2. Your concierge replies with the hotel, room and inclusions in writing.</li>
             <li>3. You approve the written summary, then pay. Nothing is paid before you approve it.</li>
           </ol>
         </div>
       </section>
 
-      <CustomiseBlock page="/group-travel-experience" />
+      <GroupEnquiryForm
+        eventSlug="group-travel-experience"
+        eventTitle="Group Travel Experience"
+        page="/group-travel-experience"
+      />
 
       {/* Final CTA */}
       <section className="section border-t border-accent-gold/30 bg-[var(--royal-blue-deep)] on-dark">

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import FestivalLanding from "@/components/sections/festival/FestivalLanding";
-import { getOfficialEventUrl } from "@/lib/festivalMeta";
 import { EVENT_IMAGES } from "@/lib/images";
 import { GIZA_VENUE, SITE_URL, eventJsonLd } from "@/lib/festivalSeo";
 import { features } from "@/config/features";
@@ -36,7 +35,6 @@ export const metadata: Metadata = {
 };
 
 const event = events.find((e) => e.slug === "anyma-pyramids");
-const officialEventUrl = getOfficialEventUrl("anyma-pyramids");
 
 export default function AnymaEgypt2027Page() {
   return (
@@ -59,21 +57,6 @@ export default function AnymaEgypt2027Page() {
         </>
       }
       summary="ANYMA's ÆDEN MILLENNIUM meets the Great Pyramids of Giza — 19 & 26 March 2027."
-      keyFacts={[
-        { label: "Shows", value: "19 & 26 March 2027 — two nights (verified)" },
-        { label: "Venue", value: "Great Pyramids of Giza, Giza" },
-        { label: "Lineup", value: "ANYMA, with Jean-Michel Jarre — more acts to be announced" },
-        ...(officialEventUrl
-          ? [
-              {
-                label: "Official event page",
-                value: "anyma.com",
-                href: officialEventUrl,
-              },
-            ]
-          : []),
-        { label: "Syren stay windows", value: "17 or 24 March arrivals — 3 nights with Essentials and Signature" },
-      ]}
       packagesEventSlug="anyma-pyramids"
       showDateHeading="19 or 26 March?"
       showDateBody="Anyma plays two nights at the Pyramids of Giza, 19 and 26 March 2027. Choose the show date you want and we will build your hotel, private transfers and full itinerary around it."
@@ -95,26 +78,6 @@ export default function AnymaEgypt2027Page() {
             at the top of the range, with comfortable options in Giza and central Cairo below them.
             We quote specific hotels once we know your dates and standard, rather than publishing
             names we have not confirmed for these dates.
-          </p>
-        </>
-      }
-      howToGetThere={
-        <>
-          <p>
-            Fly into Cairo International Airport (CAI). From there, a private transfer to your Giza
-            hotel takes roughly 45 to 90 minutes depending on traffic and time of day.
-          </p>
-          <p>
-            We arrange private airport pickups and hotel-to-venue transfers as standard for festival
-            guests. See{" "}
-            <Link href="/transfers" className="text-accent-gold-ink underline underline-offset-2">
-              private transfers in Egypt
-            </Link>{" "}
-            for what that covers.
-          </p>
-          <p>
-            Always check the organiser's official travel instructions and any published gate-opening
-            times before you travel, as these can change closer to the show.
           </p>
         </>
       }

@@ -53,12 +53,6 @@ export default function ShakiraEgypt2027Page() {
         </>
       }
       summary="Shakira live at the Great Pyramids of Giza — 2 April 2027."
-      keyFacts={[
-        { label: "Date", value: "2 April 2027 — as shown on Syren's event card" },
-        { label: "Venue", value: "Great Pyramids of Giza, Giza" },
-        { label: "Lineup", value: "Shakira, with an opening act" },
-        { label: "Packages", value: "Essentials from USD 650, Signature from USD 850 per person" },
-      ]}
       packagesEventSlug="shakira-live-performance"
       packagesHeading="Shakira travel packages"
       packagesIntro="Three ways to do Shakira. Pick yours — everything is confirmed in writing before you pay."
@@ -75,26 +69,6 @@ export default function ShakiraEgypt2027Page() {
           <p>
             We arrange 3 to 5 star hotels, matched to your preference, and quote specific hotels once
             we know your dates and standard rather than publishing names we have not confirmed.
-          </p>
-        </>
-      }
-      howToGetThere={
-        <>
-          <p>
-            Fly into Cairo International Airport (CAI). From there, a private transfer to your Giza
-            hotel takes roughly 45 to 90 minutes depending on traffic and time of day.
-          </p>
-          <p>
-            We arrange private airport pickups and hotel-to-venue transfers as standard for concert
-            guests. See{" "}
-            <Link href="/transfers" className="text-accent-gold-ink underline underline-offset-2">
-              private transfers in Egypt
-            </Link>{" "}
-            for what that covers.
-          </p>
-          <p>
-            Always check the organiser&apos;s official travel instructions before you travel, as gate
-            times and access routes can change closer to the show.
           </p>
         </>
       }

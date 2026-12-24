@@ -19,7 +19,6 @@ import {
   Info,
   Minus,
   Sparkles,
-  Ticket,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -28,7 +27,6 @@ import {
   type PackageTier,
   packageComparison,
 } from "@/data/festivalPackages";
-import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import { buildWhatsAppUrl } from "@/config/whatsapp";
 import { track } from "@/lib/analytics";
 import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
@@ -38,7 +36,6 @@ const GROUP_ICON: Record<string, LucideIcon> = {
   "Getting around": Car,
   Experiences: Sparkles,
   Support: Headphones,
-  Tickets: Ticket,
 };
 
 type Props = {
@@ -75,17 +72,38 @@ export default function PackageInclusionsDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
-  // Grouped inclusion data for this tier, minus the Tickets group (rendered as
-  // the shared concert-tickets line instead of a checklist row).
+  // Grouped inclusion data for this tier, minus the Tickets group (tickets are
+  // stated once per page in the "Concert tickets" block, not per modal).
   const contentGroups = packageComparison(region, nightsLabel).filter(
     (group) => group.group !== "Tickets"
   );
-  const included = contentGroups
-    .map((group) => ({ group: group.group, rows: group.rows.filter((row) => row[tier] !== "no") }))
-    .filter((group) => group.rows.length > 0);
-  const notIncluded = contentGroups.flatMap((group) =>
-    group.rows.filter((row) => row[tier] === "no").map((row) => row.label)
+  const allRows = contentGroups.flatMap((group) =>
+    group.rows.map((row) => ({ group: group.group, row }))
   );
+  const ADD_ON_LABEL = "Optional tour add-ons";
+  // A row that only the bespoke Full Experience includes — never shown as
+  // "Not in this package" for Essentials or Signature (§F.1).
+  const isFullExperienceOnly = (row: (typeof allRows)[number]["row"]) =>
+    (row.full === "yes" || row.full === "optional") &&
+    row.essentials === "no" &&
+    row.signature === "no";
+
+  const included = contentGroups
+    .map((group) => ({
+      group: group.group,
+      rows: group.rows.filter(
+        (row) =>
+          row[tier] !== "no" && row.label !== ADD_ON_LABEL && !isFullExperienceOnly(row)
+      ),
+    }))
+    .filter((group) => group.rows.length > 0);
+
+  const addOnRows = allRows.filter(({ row }) => row.label === ADD_ON_LABEL);
+  const fullExperienceRows =
+    tier === "full" ? [] : allRows.filter(({ row }) => isFullExperienceOnly(row));
+  const notIncluded = allRows
+    .filter(({ row }) => row[tier] === "no" && !isFullExperienceOnly(row))
+    .map(({ row }) => row.label);
 
   const subtitle = eventName === tierLabel ? eventName : `${eventName} · ${tierLabel}`;
   const waHref = buildWhatsAppUrl({
@@ -201,6 +219,39 @@ export default function PackageInclusionsDialog({
               );
             })}
 
+            {addOnRows.length > 0 && (
+              <div className="mt-6 border-t border-border pt-4">
+                <h3 className="font-serif text-lg text-text-primary">Add-ons (quoted separately)</h3>
+                <ul className="mt-2 space-y-2">
+                  {addOnRows.map(({ row }) => (
+                    <li key={row.label} className="flex gap-2 text-sm text-text-primary">
+                      <Sparkles size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
+                      <span>
+                        {row.label}
+                        <span className="text-text-secondary"> — quoted separately</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {fullExperienceRows.length > 0 && (
+              <div className="mt-6 border-t border-border pt-4">
+                <h3 className="font-serif text-lg text-text-primary">
+                  Available in Egypt, the full experience
+                </h3>
+                <ul className="mt-2 space-y-2">
+                  {fullExperienceRows.map(({ row }) => (
+                    <li key={row.label} className="flex gap-2 text-sm text-text-secondary">
+                      <Sparkles size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
+                      <span>{row.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {notIncluded.length > 0 && (
               <div className="mt-6 border-t border-border pt-4">
                 <h3 className="font-serif text-lg text-text-primary">Not in this package</h3>
@@ -221,19 +272,11 @@ export default function PackageInclusionsDialog({
                 </a>
               </div>
             )}
-
-            <p className="mt-6 flex gap-2 border-t border-border pt-4 text-sm text-text-primary">
-              <Ticket size={16} className="mt-0.5 shrink-0 text-accent-gold-ink" aria-hidden />
-              <span>{CONCERT_TICKETS_LINE}</span>
-            </p>
           </div>
 
           {/* Fixed footer */}
           <div className="border-t border-border px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-            <p className="text-xs text-text-secondary">
-              Package inclusions are confirmed in writing before any payment.
-            </p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <EnquiryTrigger
                 className="syren-btn w-full justify-center"
                 experienceTitle={subtitle}

@@ -4,7 +4,6 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
 import FestivalViewTracking from "@/components/analytics/FestivalViewTracking";
 import PackageSections from "./PackageSections";
-import PlanningBlock from "./PlanningBlock";
 import PathChooser from "@/components/sections/events/PathChooser";
 import StickyActionBar from "@/components/sections/events/StickyActionBar";
 import {
@@ -21,8 +20,6 @@ import { getEventRegion, packageFaqs } from "@/data/festivalPackages";
 import { getMergedPackagesByEventSlug } from "@/lib/packageStore";
 import { getFestivalImageUrl, getOfficialEventUrl } from "@/lib/festivalMeta";
 
-export type KeyFact = { label: string; value: string; href?: string };
-
 export type FestivalLandingProps = {
   path: string;
   heroImage: string | StaticImageData;
@@ -32,17 +29,13 @@ export type FestivalLandingProps = {
   heroActions?: React.ReactNode;
   /** Short, exciting lead paragraph under the packages heading. */
   summary: string;
-  keyFacts: KeyFact[];
   packagesEventSlug: string;
   packagesHeading?: string;
   packagesIntro?: string;
   packagesEmptyNotice?: React.ReactNode;
-  /** Optional extra block, e.g. an edition history. Rendered inside Event details. */
-  extraSections?: React.ReactNode;
   whereToStay: React.ReactNode;
   /** Defaults to "Where to stay near the Pyramids". */
   whereToStayHeading?: string;
-  howToGetThere: React.ReactNode;
   bookingSteps: string[];
   cta: {
     heading: string;
@@ -103,15 +96,12 @@ export default function FestivalLanding({
   heroSubtitle,
   heroActions,
   summary,
-  keyFacts,
   packagesEventSlug,
   packagesHeading,
   packagesIntro,
   packagesEmptyNotice,
-  extraSections,
   whereToStay,
   whereToStayHeading,
-  howToGetThere,
   bookingSteps,
   cta,
   related,
@@ -142,15 +132,7 @@ export default function FestivalLanding({
       ? showNights.map((value) => ({ value, label: formatShowNight(value) }))
       : undefined;
 
-  // Distinct stay windows across the tiers, in the order they appear.
-  const stayWindows = Array.from(
-    new Map(
-      packages.flatMap((pkg) =>
-        pkg.stayWindows.map((w) => [`${w.checkIn}|${w.checkOut}`, w] as const)
-      )
-    ).values()
-  );
-
+  // Distinct stay windows across the tiers, used for the show-night options.
   const officialEventUrl = getOfficialEventUrl(packagesEventSlug);
   const officialEventSite = officialEventUrl ? hostnameOf(officialEventUrl) : null;
 
@@ -170,69 +152,6 @@ export default function FestivalLanding({
           offerCount: pricedPackages.length,
         })
       : null;
-
-  // Event details (section 6): key facts, official event link, the coordinator
-  // line and the stay windows. This content used to sit at the top of the page.
-  const eventDetails = (
-    <div className="space-y-6">
-      <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-        {keyFacts.map((fact) => (
-          <div key={fact.label}>
-            <dt className="text-[11px] uppercase tracking-[0.2em] text-text-secondary">
-              {fact.label}
-            </dt>
-            <dd className="mt-1 font-medium text-text-primary">
-              {fact.href ? (
-                <a
-                  href={fact.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent-gold-ink underline underline-offset-2"
-                >
-                  {fact.value}
-                </a>
-              ) : (
-                fact.value
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
-      {officialEventUrl && (
-        <p className="text-sm text-text-secondary">
-          Official event:{" "}
-          <a
-            href={officialEventUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-accent-gold-ink underline underline-offset-2"
-          >
-            {officialEventSite}
-          </a>
-        </p>
-      )}
-
-      <p className="text-sm text-text-secondary">
-        Syren is your local travel coordinator, not the festival organiser.
-      </p>
-
-      {stayWindows.length > 0 && (
-        <div>
-          <h3 className="font-serif text-lg text-text-primary">Stay windows</h3>
-          <ul className="mt-2 space-y-1 text-sm text-text-secondary">
-            {stayWindows.map((w) => (
-              <li key={`${w.checkIn}|${w.checkOut}`}>
-                {w.nights} nights — {formatShowNight(w.checkIn)} to {formatShowNight(w.checkOut)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {extraSections}
-    </div>
-  );
 
   const jsonLd = [
     ...(eventJsonLd ? [eventJsonLd] : []),
@@ -291,8 +210,8 @@ export default function FestivalLanding({
       <PathChooser eventTitle={h1} eventSlug={packagesEventSlug} privateHref="#packages" page={path} />
 
       {/* The shared package body in the fixed §2.1 order: packages, itinerary,
-          testimonials, event details, stay/planning/transfers, add-ons, not
-          included, booking, FAQ, CTA, related, last updated. */}
+          testimonials, where to stay, add-ons, not included, booking, FAQ, CTA,
+          related, last updated. */}
       <PackageSections
         eventSlug={packagesEventSlug}
         page={path}
@@ -303,11 +222,8 @@ export default function FestivalLanding({
         showOptions={showOptions}
         showDateHeading={showDateHeading ?? "Which show night?"}
         showDateBody={showDateBody}
-        eventDetails={eventDetails}
         whereToStay={whereToStay}
         whereToStayHeading={whereToStayHeading}
-        planning={<PlanningBlock />}
-        howToGetThere={howToGetThere}
         bookingSteps={bookingSteps}
         faqs={pageFaqs}
         cta={cta}

@@ -13,7 +13,6 @@ import {
   getInspirationExperiences,
   getLandingPathForPackage,
 } from "@/data/festivalPackages";
-import { CONCERT_TICKETS_LINE } from "@/config/claims";
 import { getFestivalTierImage } from "@/lib/festivalMeta";
 import { waLink } from "@/config/whatsapp";
 import { track } from "@/lib/analytics";
@@ -298,9 +297,7 @@ export default function FestivalPackageCard({
         )}
 
         <div className="mt-auto">
-          <p className="mt-4 text-xs text-text-secondary">{CONCERT_TICKETS_LINE}</p>
-
-          <div className="mt-5 border-t border-border pt-4">
+          <div className="mt-4 border-t border-border pt-4">
             <span className="font-serif text-lg text-accent-gold-ink">{priceLabel}</span>
             {pkg.priceFrom !== null && (
               <p className="mt-1 text-xs text-text-secondary">{PRICE_CONFIRMED_LINE}</p>

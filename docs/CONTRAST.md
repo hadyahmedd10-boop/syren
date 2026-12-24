@@ -106,3 +106,22 @@ New gate pairs (all pass):
 On a fixed dark band (`.on-dark`, e.g. the Full Experience card) the trigger
 falls back to `--accent-gold-ink`, which maps to the brand gold there.
 
+## PASS 5 §B/§C — carousel + group enquiry form controls
+
+The Experiences carousel and the group enquiry form add new controls; every one
+is driven by the existing semantic tokens, so the build gate (`npm run
+check:contrast`) covers them:
+
+| Control | Styling | Notes |
+| --- | --- | --- |
+| Carousel arrows | `border-border text-text-primary`, hover `text-accent-gold-ink` | Same token pairs as the secondary button. |
+| "Special package rate" badge | `bg-accent-gold text-black` | Gold surface with **dark ink in both themes** — matches the package tier badge. |
+| Card "+/-" toggle | `bg-black/40 text-white` over the image | White on a black scrim; icon only, `aria-label` present. |
+| "Add to my trip" / "View tour" | `text-accent-gold-ink` / `text-text-primary` on the card surface | Token-driven in both themes. |
+| Enquiry-form chips | `border-accent-gold bg-accent-gold/15 text-accent-gold-ink` (active) / `border-border text-text-secondary` (idle) | Identical to the retired `CustomiseBlock` chip helper. |
+| Inputs / selects | `border-border bg-background text-text-primary` | Token-driven. |
+
+No new token was added; no hard-coded light foreground remains. The carousel's
+gold badge was changed from `text-accent-gold-ink` (gold-on-gold in dark mode)
+to `text-black` so it clears AA in both themes.
+

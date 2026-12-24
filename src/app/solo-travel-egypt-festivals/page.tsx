@@ -1,25 +1,38 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import {
+  BedDouble,
+  ClipboardList,
+  MapPin,
+  Users,
+} from "lucide-react";
 import HeroShell from "@/components/ui/HeroShell";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/seo/JsonLd";
-import { HERO_IMAGES } from "@/lib/images";
+import Reveal from "@/components/motion/Reveal";
+import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
+import ExperiencesCarousel from "@/components/sections/festival/ExperiencesCarousel";
+import { getPublishableDepartures } from "@/data/groupTravel";
+import { events } from "@/data/events";
+import { getFestivalImageUrl } from "@/lib/festivalMeta";
+import { getLandingPathForEventSlug } from "@/data/festivalPackages";
 import {
   SITE_URL,
-  articleJsonLd,
   breadcrumbJsonLd,
   faqJsonLd,
   type Faq,
 } from "@/lib/festivalSeo";
-import { getPublishableDepartures } from "@/data/groupTravel";
-import { events } from "@/data/events";
-import { buildWhatsAppUrl } from "@/config/whatsapp";
 
 const PATH = "/solo-travel-egypt-festivals";
-const TITLE = "Solo Travel to Egypt's Festivals | Group Travel Experience";
-const H1 = "Solo travel to Egypt's festivals: how Group Travel Experience works";
+const TITLE = "Solo Travel to Egypt Festivals: Trips & Packages | Syren";
+const H1 = "Going to an Egypt festival on your own? You won't be.";
 const DESCRIPTION =
-  "How Group Travel Experience works: a small-group Egypt festival trip for solo travellers and couples, your own room, a ready-made plan and a WhatsApp concierge.";
+  "Solo or couple at an Egypt festival? Own room, hotel and transfers handled by a local team. Private packages from USD 650.";
+
+const DEPARTURES = getPublishableDepartures();
+const HERO_SLUG = DEPARTURES[0]?.eventSlug ?? "anyma-pyramids";
+const HERO_IMAGE = getFestivalImageUrl(HERO_SLUG);
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,114 +43,153 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE_URL}${PATH}`,
     type: "website",
-    images: [{ url: HERO_IMAGES.home.src }],
+    images: [{ url: HERO_IMAGE, width: 1200, height: 630, alt: "Egypt festival travel with Syren" }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: [HERO_IMAGES.home.src],
+    images: [HERO_IMAGE],
   },
 };
 
-const INCLUDED = [
-  "Hotel — 3 to 5 star accommodation, matched to your preference.",
-  "Airport transfer — the group transfer (arrive by 12:00), or a private transfer at an extra charge.",
-  "Concert ticket, subject to tier availability.",
-  "Our team on the ground and a WhatsApp concierge throughout your stay.",
+const TRUST_CHIPS = [
+  "Written confirmation before payment",
+  "Local team on the ground",
+  "24/7 WhatsApp concierge",
 ];
 
-const NOT_INCLUDED = [
-  "International flights — you book your own.",
-  "A single supplement, which may apply.",
-  "Optional excursions and extra experiences — available on request and quoted separately.",
+const WHY: { icon: typeof BedDouble; title: string; body: string }[] = [
+  {
+    icon: BedDouble,
+    title: "Your own room, always",
+    body: "Solo or couple occupancy — you are never paired with a stranger.",
+  },
+  {
+    icon: ClipboardList,
+    title: "A plan you don't have to build",
+    body: "Hotel, transfers and the concert ticket, organised for you.",
+  },
+  {
+    icon: Users,
+    title: "Company when you want it",
+    body: "An optional welcome gathering and shared moments. Join what you like.",
+  },
+  {
+    icon: MapPin,
+    title: "A local team on the ground",
+    body: "Our team in Egypt and a 24/7 WhatsApp concierge throughout your stay.",
+  },
 ];
 
-const faqs: Faq[] = [
+const STEPS = [
+  {
+    title: "Choose your event",
+    body: "Pick one of the departures above and the show night that suits you.",
+  },
+  {
+    title: "Tell us your plans",
+    body: "Message your concierge on WhatsApp with solo or couple and your transfer choice.",
+  },
+  {
+    title: "Get your written plan",
+    body: "Your concierge replies with the hotel, room and inclusions in writing.",
+  },
+  {
+    title: "Approve and travel",
+    body: "Nothing is charged until you approve the written summary.",
+  },
+];
+
+const FAQS: Faq[] = [
   {
     question: "Is it safe for solo travellers?",
     answer:
-      "Large events at the Pyramids run with managed entry and security. Follow the organiser's instructions on the night. You are never navigating Egypt alone: our team on the ground and a WhatsApp concierge are reachable throughout your stay.",
+      "Large events at the Pyramids run with managed entry and security. Follow the organiser's instructions on the night. Our team on the ground and the WhatsApp concierge are reachable throughout your stay.",
     link: { href: "/is-egypt-safe", label: "Is Egypt safe?" },
   },
   {
     question: "Do I get my own room?",
     answer:
-      "Yes. Occupancy is solo (one person, one room) or couple only, and we never pair you with a stranger. Prices are per person based on 2 sharing one room; a single supplement may apply.",
-  },
-  {
-    question: "Will I be the only solo traveller?",
-    answer:
-      "Group Travel Experience is designed for solo travellers and couples, and the group is small. There is no fixed group size to claim here: we confirm who is on your departure when you enquire, so you know before you book.",
+      "Yes. Occupancy is solo (one person, one room) or couple only — we never pair you with a stranger. Prices are quoted per person based on 2 sharing; a single supplement may apply, and we confirm it in writing before you pay.",
   },
   {
     question: "Are flights included?",
-    answer: "No. International flights are not included — you book your own flights.",
+    answer: "No. Flights are not included — you book your own.",
   },
   {
     question: "How do I pay?",
-    answer:
-      "Enquire on WhatsApp with your show night, solo or couple, and your transfer choice. Your concierge replies with the hotel, room and inclusions in writing. Nothing is charged until you approve that written summary.",
-  },
-  {
-    question: "How do refunds work?",
-    answer:
-      "Refunds and cancellation are confirmed in writing before payment, so you know the terms before you pay anything.",
+    answer: "Your concierge sends a written summary first. Nothing is charged until you approve it.",
   },
   {
     question: "Can I customise?",
     answer:
-      "Yes. Tell us how you like to travel and we will shape the departure around you. Optional excursions and extra experiences are available on request and quoted separately.",
+      "Yes. Tell us your dates, hotel, budget, extra nights and occupancy on WhatsApp and we'll shape the departure around you.",
   },
 ];
 
-const BOOKING_STEPS = [
-  "Choose an event and its show night.",
-  "Enquire on WhatsApp with solo or couple, and your transfer choice.",
-  "Your concierge replies with the hotel, room and inclusions in writing.",
-  "You approve the written summary.",
-  "Nothing is charged until you approve it.",
-];
-
 export default function SoloTravelEgyptFestivalsPage() {
-  const departures = getPublishableDepartures();
-  const whatsappHref = buildWhatsAppUrl({
-    intent: "Group Travel Experience",
-    productLine: "group",
-  });
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Egypt festival group trips for solo travellers and couples",
+    itemListElement: DEPARTURES.map((departure, index) => {
+      const event = events.find((item) => item.slug === departure.eventSlug);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: event?.title ?? departure.eventSlug,
+        url: `${SITE_URL}/group-travel-experience/${departure.eventSlug}`,
+      };
+    }),
+  };
 
   const jsonLd = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
       { name: "Group Travel Experience", path: "/group-travel-experience" },
-      { name: "Solo travel to Egypt's festivals", path: PATH },
+      { name: "Solo travel to Egypt festivals", path: PATH },
     ]),
-    faqJsonLd(faqs),
-    articleJsonLd({
-      headline: H1,
-      description: DESCRIPTION,
-      path: PATH,
-      image: HERO_IMAGES.home.src,
-    }),
+    faqJsonLd(FAQS),
+    itemListJsonLd,
   ];
 
   return (
     <main className="min-h-screen bg-background">
+      {/* 1. Hero */}
       <HeroShell
-        backgroundImage={HERO_IMAGES.home.src}
+        backgroundImage={HERO_IMAGE}
         eyebrow="Group Travel Experience"
         title={H1}
-        subtitle="A small-group trip around a festival for solo travellers and couples — your own room, a ready-made plan and people to share the night with."
-        altText="Solo travel to Egypt's festivals — Group Travel Experience by Syren"
-        heightClassName="min-h-[58vh] md:min-h-[68vh]"
+        subtitle="Small-group festival trips for solo travellers and couples — your own room, a plan you don't have to build, and a local team on the ground."
+        altText="Solo travellers and couples on a group festival trip in Egypt with Syren"
+        heightClassName="min-h-[60vh] md:min-h-[70vh]"
       >
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link href={whatsappHref} className="syren-btn">
-            Enquire on WhatsApp
-          </Link>
-          <Link href="/group-travel-experience" className="syren-btn-secondary">
-            See the Group Travel Experience
-          </Link>
+        <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="#upcoming-events" className="syren-btn justify-center">
+              See upcoming trips
+            </Link>
+            <EnquiryTrigger
+              className="syren-btn-secondary justify-center"
+              experienceTitle="Group Travel Experience"
+              experienceSlug={HERO_SLUG}
+              page={PATH}
+              sourceTag="solo-guide-hero"
+            >
+              Plan my trip
+            </EnquiryTrigger>
+          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs md:text-sm">
+            {TRUST_CHIPS.map((chip) => (
+              <li key={chip} className="flex items-center gap-3 text-text-secondary">
+                <span aria-hidden className="text-accent-gold-ink">
+                  ·
+                </span>
+                <span>{chip}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </HeroShell>
 
@@ -145,163 +197,127 @@ export default function SoloTravelEgyptFestivalsPage() {
         items={[
           { name: "Home", path: "/" },
           { name: "Group Travel Experience", path: "/group-travel-experience" },
-          { name: "Solo travel to Egypt's festivals", path: PATH },
+          { name: "Solo travel to Egypt festivals", path: PATH },
         ]}
       />
 
-      {/* Intro */}
-      <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            What Group Travel Experience is
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-text-secondary">
-            Group Travel Experience is a small-group trip built around a festival, made for solo
-            travellers and couples. You get your own room, a ready-made plan and people to share
-            the night with — a way to experience an Egypt festival without doing it entirely alone.
-            Our team handles the hotel, the transfers and the concert ticket, and stays on the
-            ground throughout your stay.
-          </p>
-          <Link
-            href="/group-travel-experience"
-            className="mt-4 inline-block text-accent-gold-ink underline underline-offset-2"
-          >
-            Explore Group Travel Experience
-          </Link>
-        </div>
-      </section>
+      {/* 2. Upcoming events */}
+      <section id="upcoming-events" className="section scroll-mt-24 border-t border-border bg-background">
+        <div className="container-x mx-auto max-w-6xl">
+          <Reveal>
+            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Upcoming events</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-text-secondary">
+              Four departures, each built around a single show, for solo travellers and couples.
+              Hotel, transfers and ticket are handled; your own room is standard.
+            </p>
+          </Reveal>
 
-      {/* Who it is for */}
-      <section className="section border-t border-border bg-surface/30">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Who it is for</h2>
-          <ul className="mt-4 space-y-3 text-text-secondary leading-relaxed">
-            <li>• Solo travellers and couples. Age 18+.</li>
-            <li>• Your own room — you are never paired with a stranger.</li>
-            <li>
-              • No host or group leader travels with the group. Our team is on the ground, looking
-              after you throughout your stay.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">How it works</h2>
-          <p className="mt-3 text-text-secondary leading-relaxed">
-            The whole process runs over WhatsApp, in writing, before you commit.
-          </p>
-          <ol className="mt-6 space-y-3">
-            {BOOKING_STEPS.map((step, index) => (
-              <li key={step} className="flex gap-3 text-text-secondary">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-gold/50 text-xs font-semibold text-accent-gold-ink">
-                  {index + 1}
-                </span>
-                <span className="leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-          <Link href={whatsappHref} className="syren-btn mt-8 inline-flex">
-            Start your enquiry on WhatsApp
-          </Link>
-        </div>
-      </section>
-
-      {/* What is included */}
-      <section className="section border-t border-border bg-surface/30">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">What is included</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-background p-6">
-              <h3 className="font-serif text-lg text-text-primary">Included</h3>
-              <ul className="mt-3 space-y-2 text-sm text-text-secondary">
-                {INCLUDED.map((item) => (
-                  <li key={item}>• {item}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl border border-border bg-background p-6">
-              <h3 className="font-serif text-lg text-text-primary">What is not included</h3>
-              <ul className="mt-3 space-y-2 text-sm text-text-secondary">
-                {NOT_INCLUDED.map((item) => (
-                  <li key={item}>• {item}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {DEPARTURES.map((departure, index) => {
+              const event = events.find((item) => item.slug === departure.eventSlug);
+              const title = event?.title ?? departure.eventSlug;
+              const alt = event
+                ? `${event.title}, ${event.displayDate ?? event.date}, ${event.city}`
+                : title;
+              return (
+                <Reveal key={departure.id} delay={index * 0.05}>
+                  <article className="syren-card flex h-full flex-col overflow-hidden">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={getFestivalImageUrl(departure.eventSlug)}
+                        alt={alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="font-serif text-xl text-text-primary">{title}</h3>
+                      <p className="mt-1 text-sm text-text-secondary">{departure.displayDates}</p>
+                      <div className="mt-5 flex flex-col gap-3">
+                        <Link
+                          href={`/group-travel-experience/${departure.eventSlug}`}
+                          className="syren-btn justify-center"
+                        >
+                          Group trip for solo &amp; couples
+                        </Link>
+                        <Link
+                          href={getLandingPathForEventSlug(departure.eventSlug)}
+                          className="syren-btn-secondary justify-center"
+                        >
+                          Private packages from USD 650
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* How booking works and refunds */}
-      <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            How booking works and refunds
-          </h2>
-          <p className="mt-4 text-text-secondary leading-relaxed">
-            You enquire on WhatsApp, and your concierge replies with the hotel, room and
-            inclusions in writing. Nothing is charged until you approve that written summary.
-            Refunds and cancellation are confirmed in writing before payment, so the terms are
-            always clear before any money changes hands.
-          </p>
-        </div>
-      </section>
-
-      {/* Departures */}
-      <section className="section border-t border-border bg-surface/30">
+      {/* 3. Why solo travellers choose us */}
+      <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-6xl">
-          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            Group travel departures
-          </h2>
-          <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-            Each departure is built around a single event. Details such as your hotel, room and
-            inclusions are confirmed in writing for your dates when you enquire.
-          </p>
-          {departures.length > 0 ? (
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {departures.map((departure) => {
-                const event = events.find((item) => item.slug === departure.eventSlug);
-                return (
-                  <Link
-                    key={departure.id}
-                    href={`/group-travel-experience/${departure.eventSlug}`}
-                    className="syren-card syren-card-hover flex flex-col p-6"
-                  >
-                    {departure.releaseLabel && (
-                      <span className="mb-2 inline-flex w-fit rounded-full border border-accent-gold/40 bg-accent-gold/10 px-3 py-1 text-[10px] uppercase tracking-wider text-accent-gold-ink">
-                        {departure.releaseLabel}
-                      </span>
-                    )}
-                    <h3 className="font-serif text-xl text-text-primary">
-                      {event?.title ?? departure.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-text-secondary">{departure.displayDates}</p>
-                    <span className="mt-4 text-sm font-medium text-accent-gold-ink">
-                      View departure &rarr;
+          <Reveal>
+            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
+              Why solo travellers choose us
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY.map((card, index) => {
+              const Icon = card.icon;
+              return (
+                <Reveal key={card.title} delay={index * 0.05}>
+                  <div className="h-full rounded-2xl border border-border bg-background p-6">
+                    <span className="text-royal-blue" aria-hidden>
+                      <Icon size={22} />
                     </span>
-                  </Link>
-                );
-              })}
-            </div>
-          ) : (
-            <p className="mt-8 text-text-secondary">
-              Departures are being confirmed. Enquire on WhatsApp and we will send you the latest
-              details.
-            </p>
-          )}
+                    <h3 className="mt-4 font-serif text-lg text-text-primary">{card.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">{card.body}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* 4. How it works */}
+      <section className="section border-t border-border bg-background">
+        <div className="container-x mx-auto max-w-5xl">
+          <Reveal>
+            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">How it works</h2>
+            <p className="mt-3 max-w-3xl leading-relaxed text-text-secondary">
+              The whole process runs over WhatsApp, in writing, before you commit.
+            </p>
+          </Reveal>
+          <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((step, index) => (
+              <li key={step.title} className="rounded-2xl border border-border bg-surface/20 p-6">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-accent-gold/50 font-serif text-sm text-accent-gold-ink">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-serif text-lg text-text-primary">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">{step.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Experiences carousel */}
+      <ExperiencesCarousel eventSlug={HERO_SLUG} productLine="group" />
+
+      {/* 6. FAQ */}
       <section className="section border-t border-border bg-background">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-            Solo travel and Group Travel Experience FAQs
+            Solo festival travel FAQs
           </h2>
           <div className="mt-4 border-t border-border">
-            {faqs.map((faq) => (
+            {FAQS.map((faq) => (
               <details key={faq.question} className="group border-b border-border">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
                   <span className="font-serif text-lg text-text-primary transition-colors group-hover:text-accent-gold-ink">
@@ -331,39 +347,30 @@ export default function SoloTravelEgyptFestivalsPage() {
         </div>
       </section>
 
-      {/* Related links */}
-      <section className="section border-t border-border bg-surface/30">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-2xl text-text-primary">Keep planning</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/group-travel-experience" className="syren-btn-secondary">
-              Group Travel Experience
-            </Link>
-            <Link href="/is-egypt-safe" className="syren-btn-secondary">
-              Is Egypt safe?
-            </Link>
-            <Link href="/transfers" className="syren-btn-secondary">
-              Private transfers
-            </Link>
-            <Link href="/events" className="syren-btn-secondary">
-              All events
-            </Link>
-            <Link href="/festival-travel-egypt" className="syren-btn-secondary">
-              Festival travel Egypt
+      {/* 7. Closing CTA */}
+      <section className="section border-t border-accent-gold/30 bg-[var(--royal-blue-deep)] on-dark">
+        <div className="container-x mx-auto max-w-3xl text-center">
+          <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
+            Ready to go, without going alone?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl leading-relaxed text-text-secondary">
+            Tell us your event, whether you are travelling solo or as a couple, and your transfer
+            choice. Your concierge replies in writing — nothing is charged until you approve it.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <EnquiryTrigger
+              className="syren-btn justify-center"
+              experienceTitle="Group Travel Experience"
+              experienceSlug={HERO_SLUG}
+              page={PATH}
+              sourceTag="solo-guide-cta"
+            >
+              Plan my trip
+            </EnquiryTrigger>
+            <Link href="/group-travel-experience" className="syren-btn-secondary justify-center">
+              See every group trip
             </Link>
           </div>
-
-          <h2 className="mt-10 font-serif text-2xl text-text-primary">
-            Ready to join Group Travel Experience?
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary">
-            Tell us which event interests you, whether you are travelling solo or as a couple, and
-            your transfer choice. Your concierge will reply in writing — nothing is charged until
-            you approve the written summary.
-          </p>
-          <Link href={whatsappHref} className="syren-btn mt-6 inline-flex">
-            Enquire on WhatsApp
-          </Link>
         </div>
       </section>
 

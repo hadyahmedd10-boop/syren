@@ -3,13 +3,11 @@ import FestivalPackagesGrid from "./FestivalPackagesGrid";
 import FestivalItinerary from "./FestivalItinerary";
 import FestivalEnquiryCta from "./FestivalEnquiryCta";
 import FestivalTestimonials from "./FestivalTestimonials";
+import ExperiencesCarousel from "./ExperiencesCarousel";
 import WhatsAppPreferences from "@/components/forms/WhatsAppPreferences";
-import EnquiryTrigger from "@/components/forms/EnquiryTrigger";
-import VehicleSelector from "@/components/ui/VehicleSelector";
 import {
   CUSTOMISE_CTA,
   CUSTOMISE_NOTE,
-  PACKAGE_ADDONS,
   PACKAGE_NOT_INCLUDED,
   PACKAGE_NOTES,
 } from "@/data/festivalPackages";
@@ -33,13 +31,8 @@ type Props = {
   showOptions?: ShowOption[];
   showDateHeading?: string;
   showDateBody?: string;
-  /** Event details block — key facts, official link, coordinator line, windows. */
-  eventDetails?: React.ReactNode;
   whereToStay: React.ReactNode;
   whereToStayHeading?: string;
-  /** "Planning from the US or UK" block. */
-  planning?: React.ReactNode;
-  howToGetThere: React.ReactNode;
   bookingSteps: string[];
   faqs: Faq[];
   cta: {
@@ -64,9 +57,8 @@ type Props = {
  *  1. Packages (with the show-night toggle)
  *  2. Itinerary
  *  3. Testimonials
- *  4. Event details
- *  5. Where to stay / planning / transfers / add-ons / not included
- *  6. How booking works, FAQ, final CTA, keep-planning links, last updated
+ *  4. Where to stay / experiences carousel / concert tickets / not included
+ *  5. How booking works, FAQ, final CTA, keep-planning links, last updated
  */
 export default function PackageSections({
   eventSlug,
@@ -78,11 +70,8 @@ export default function PackageSections({
   showOptions,
   showDateHeading,
   showDateBody,
-  eventDetails,
   whereToStay,
   whereToStayHeading = "Where to stay",
-  planning,
-  howToGetThere,
   bookingSteps,
   faqs,
   cta,
@@ -111,11 +100,10 @@ export default function PackageSections({
       <section id="packages" className="section border-t border-border bg-background scroll-mt-24">
         <div className="container-x mx-auto max-w-6xl">
           <h2 className="font-serif text-3xl md:text-4xl text-text-primary">{packagesHeading}</h2>
-          {summary && (
-            <p className="mt-3 max-w-3xl text-lg leading-relaxed text-text-secondary">{summary}</p>
-          )}
-          {packagesIntro && (
-            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">{packagesIntro}</p>
+          {(packagesIntro ?? summary) && (
+            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
+              {packagesIntro ?? summary}
+            </p>
           )}
 
           {hasPackages ? (
@@ -179,16 +167,6 @@ export default function PackageSections({
         productLine="private"
       />
 
-      {/* 5. Event details */}
-      {eventDetails && (
-        <section id="event-details" className="section border-t border-border bg-background scroll-mt-24">
-          <div className="container-x mx-auto max-w-4xl space-y-6">
-            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">Event details</h2>
-            {eventDetails}
-          </div>
-        </section>
-      )}
-
       {/* 6. Where to stay */}
       <section id="where-to-stay" className="section border-t border-border bg-surface/20 scroll-mt-24">
         <div className="container-x mx-auto max-w-4xl">
@@ -197,75 +175,16 @@ export default function PackageSections({
         </div>
       </section>
 
-      {/* 6. Planning from the US or UK */}
-      {planning && (
-        <section className="section border-t border-border bg-background">
-          <div className="container-x mx-auto max-w-4xl">{planning}</div>
-        </section>
+      {/* 9. Experiences carousel — the single add-on list (§B, §F.2) */}
+      {hasPackages && (
+        <ExperiencesCarousel eventSlug={eventSlug} productLine="private" />
       )}
 
-      {/* 7. Getting there and your transfers */}
-      <section className="section border-t border-border bg-surface/20">
-        <div className="container-x mx-auto max-w-4xl">
-          <h2 className="font-serif text-2xl text-text-primary md:text-3xl">
-            Getting there and your transfers
-          </h2>
-          <div className="mt-4 grid gap-2 text-sm text-text-secondary">
-            <p>Arrival — private airport pickup with meet and greet.</p>
-            <p>Event nights — private festival transfers (hotel to venue and back).</p>
-            <p>Departure — private airport drop-off.</p>
-          </div>
-          <div className="mt-5">
-            <VehicleSelector variant="compact" />
-          </div>
-          <div className="mt-5 space-y-3 leading-relaxed text-text-secondary">{howToGetThere}</div>
-        </div>
-      </section>
-
-      {/* 9. Optional add-ons */}
+      {/* Concert tickets — stated once per page, never per card (§F.2) */}
       {hasPackages && (
-        <section id="addons" className="section border-t border-border bg-background scroll-mt-24">
-          <div className="container-x mx-auto max-w-6xl">
-            <h2 className="font-serif text-3xl md:text-4xl text-text-primary">
-              Optional add-ons
-            </h2>
-            <p className="mt-3 max-w-3xl text-text-secondary leading-relaxed">
-              Not included, and quoted together with your package. Tick any you would like in the
-              enquiry and we will include them in your quote.
-            </p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {PACKAGE_ADDONS.map((addon) => (
-                <li
-                  key={addon.id}
-                  className="rounded-xl border border-border bg-surface/30 px-4 py-3 text-sm text-text-primary"
-                >
-                  {addon.href ? (
-                    <Link
-                      href={addon.href}
-                      className="text-accent-gold-ink underline underline-offset-2"
-                    >
-                      {addon.label}
-                    </Link>
-                  ) : (
-                    addon.label
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6">
-              <EnquiryTrigger
-                className="syren-btn"
-                experienceTitle={packages[0].name}
-                experienceSlug={packages[0].id}
-                page={page}
-                sourceTag="add_ons"
-                showDates={showDates.length > 1 ? showDates : undefined}
-              >
-                Add these to my enquiry
-              </EnquiryTrigger>
-            </div>
-
-            <div className="mt-8 rounded-2xl border border-accent-gold/30 bg-surface/40 p-6">
+        <section className="border-t border-border bg-background">
+          <div className="container-x mx-auto max-w-6xl py-8">
+            <div className="rounded-2xl border border-accent-gold/30 bg-surface/40 p-6">
               <h3 className="font-serif text-lg text-text-primary">Concert tickets</h3>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-secondary">
                 {CONCERT_TICKETS_LINE}

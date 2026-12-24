@@ -9,11 +9,10 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import ItineraryTimeline from "@/components/sections/festival/ItineraryTimeline";
-import FestivalTestimonials from "@/components/sections/festival/FestivalTestimonials";
+import ExperiencesCarousel from "@/components/sections/festival/ExperiencesCarousel";
 import JsonLd from "@/components/seo/JsonLd";
-import CustomiseBlock from "@/components/sections/group-travel/CustomiseBlock";
+import GroupEnquiryForm from "@/components/sections/group-travel/GroupEnquiryForm";
 import GroupTravelStickyBar from "@/components/sections/group-travel/GroupTravelStickyBar";
-import { buildWhatsAppUrl } from "@/config/whatsapp";
 import { getFestivalImageUrl } from "@/lib/festivalMeta";
 import { faqJsonLd, type Faq } from "@/lib/festivalSeo";
 import type { GroupTravelDeparture } from "@/schemas/groupTravel";
@@ -54,8 +53,9 @@ const WHY: { icon: typeof BedDouble; title: string; body: string }[] = [
   },
 ];
 
-const ROOM_COPY =
-  "Solo or couple. Your own room. 3 to 5 star hotels, matched to your preference. Prices are quoted per person based on 2 sharing; a single supplement may apply, and we confirm it in writing before you pay.";
+/** The one room and price-basis statement. Lives here only — never repeated. */
+const ROOM_STATEMENT =
+  "Your own room, always — never paired with a stranger. Prices are quoted per person based on 2 sharing; a single supplement may apply, and we confirm it in writing before you pay.";
 
 const HANDLE_COPY =
   "Your hotel. Your airport transfer — join the group transfer (arrive by 12:00) or add a private one for an extra charge. Your concert ticket, subject to tier availability. Our team on the ground, a message away on WhatsApp.";
@@ -69,7 +69,7 @@ const INCLUDED = [
 
 const NOT_INCLUDED = [
   "International flights — you book your own",
-  "A single supplement, if you are travelling solo (it may apply)",
+  "A single supplement, if you are travelling solo",
   "Optional excursions and extra experiences (available on request, quoted separately)",
 ];
 
@@ -88,12 +88,11 @@ function buildFaq(departure: GroupTravelDeparture): Faq[] {
   return [
     {
       question: "Who is it for?",
-      answer: "The Group Travel Experience is designed for solo travellers and couples. Age 18+.",
+      answer: "The Group Travel Experience is for solo travellers and couples. Age 18+.",
     },
     {
       question: "Do I get my own room?",
-      answer:
-        "Yes. Occupancy is solo (one person, one room) or couple only — we never pair you with a stranger. Prices are quoted per person based on 2 sharing; a single supplement may apply, and we confirm it in writing before you pay.",
+      answer: "Yes. Occupancy is solo (one person, one room) or couple only.",
     },
     {
       question: "Will I be the only solo traveller?",
@@ -108,7 +107,7 @@ function buildFaq(departure: GroupTravelDeparture): Faq[] {
     },
     {
       question: "Are flights included?",
-      answer: "No. Flights are not included — you book your own.",
+      answer: "No. You book your own flights — we handle the hotel, transfers and the show.",
     },
     {
       question: "What is the group transfer?",
@@ -120,12 +119,12 @@ function buildFaq(departure: GroupTravelDeparture): Faq[] {
     },
     {
       question: "How do refunds work?",
-      answer: "Refunds and cancellation are confirmed in writing before payment.",
+      answer: "Cancellation and refunds are agreed in writing before you pay.",
     },
     {
       question: "Can I customise?",
       answer:
-        "Yes. Tell us your dates, hotel, budget, extra nights and occupancy on WhatsApp and we'll shape the departure around you.",
+        "Yes. Tell us your dates, hotel, budget, extra nights and occupancy in the form below and we'll shape the departure around you.",
     },
     {
       question: "Which show night?",
@@ -137,21 +136,17 @@ function buildFaq(departure: GroupTravelDeparture): Faq[] {
 /**
  * Group Travel Experience departure page body.
  *
- * A server component: it carries only presentation and links. The interactive
- * customise block, the scroll reveal and the sticky mobile bar are client
- * components. All copy is owner-supplied; the only substitutions are the event
- * name and its dates. No host, group size, price or availability is ever claimed.
+ * The eight sections, in order: hero (with the trust strip), why travel this
+ * way, what your trip looks like, meet people your way, what is included — and
+ * what is not, before you book, frequently asked questions, and the customise
+ * enquiry form. Every call to action opens the enquiry form. All copy is
+ * owner-supplied; the only substitutions are the event name and its dates. No
+ * host, group size, price or availability is ever claimed.
  */
 export default function GroupTravelDeparture({ departure, event, page }: Props) {
   const heroImage = getFestivalImageUrl(event.slug);
   const eventTitle = event.title;
   const subhead = `A small-group trip around ${eventTitle} for solo travellers and couples. Your own room, a ready-made plan and people to share the night with — whenever you want them.`;
-  const enquireHref = buildWhatsAppUrl({
-    intent: "Group Travel Experience",
-    event: eventTitle,
-    dates: departure.displayDates,
-    productLine: "group",
-  });
   const faq = buildFaq(departure);
 
   return (
@@ -184,16 +179,8 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
             {subhead}
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={enquireHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="syren-btn justify-center"
-            >
-              Enquire on WhatsApp
-            </a>
-            <a href="#customise" className="syren-btn-secondary justify-center">
-              Customise Your Experience
+            <a href="#customise" className="syren-btn justify-center">
+              Plan my trip
             </a>
           </div>
         </div>
@@ -223,15 +210,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Customise — after hero */}
-      <CustomiseBlock
-        id="customise"
-        page={page}
-        eventTitle={eventTitle}
-        dates={departure.displayDates}
-      />
-
-      {/* Why travel this way */}
+      {/* 1. Why travel this way */}
       <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-5xl">
           <Reveal>
@@ -262,7 +241,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* What your trip looks like */}
+      {/* 2. What your trip looks like */}
       <section id="itinerary" className="section border-t border-border bg-background">
         <div className="container-x mx-auto max-w-4xl">
           <Reveal>
@@ -286,10 +265,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Customise — after itinerary */}
-      <CustomiseBlock page={page} eventTitle={eventTitle} dates={departure.displayDates} />
-
-      {/* Meet people, your way */}
+      {/* 3. Meet people, your way */}
       <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
           <Reveal>
@@ -313,28 +289,8 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Your room, your rules */}
+      {/* 4. What is included — and what is not */}
       <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl text-text-primary">Your room, your rules</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">{ROOM_COPY}</p>
-            <div className="mt-6 rounded-2xl border border-royal-blue/25 bg-royal-blue/5 p-6">
-              <h3 className="font-serif text-lg text-text-primary">Arrival and departure</h3>
-              <p className="mt-2 text-sm text-text-secondary">
-                Arrival and departure dates are confirmed when you enquire, and we send them in
-                writing before any payment.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Customise — after rooms */}
-      <CustomiseBlock page={page} eventTitle={eventTitle} dates={departure.displayDates} />
-
-      {/* What is included / what is not */}
-      <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
           <Reveal>
             <h2 className="font-serif text-3xl text-text-primary">
@@ -343,8 +299,11 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
             <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
               {HANDLE_COPY}
             </p>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
+              {ROOM_STATEMENT}
+            </p>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <div className="rounded-2xl border border-border bg-background p-5">
+              <div className="rounded-2xl border border-border bg-surface/40 p-5">
                 <h3 className="font-serif text-lg text-text-primary">Included</h3>
                 <ul className="mt-3 space-y-2 text-sm text-text-secondary">
                   {INCLUDED.map((item) => (
@@ -355,7 +314,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-border bg-background p-5">
+              <div className="rounded-2xl border border-border bg-surface/40 p-5">
                 <h3 className="font-serif text-lg text-text-primary">Not included</h3>
                 <ul className="mt-3 space-y-2 text-sm text-text-secondary">
                   {NOT_INCLUDED.map((item) => (
@@ -371,21 +330,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Who it is for */}
-      <section className="section border-t border-border bg-background">
-        <div className="container-x mx-auto max-w-4xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl text-text-primary">Who it is for</h2>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-text-secondary">
-              Solo travellers, couples, or anyone who would like company around the show. Age 18+.
-              A small-group trip, with our team on the ground — no host or group leader travels with
-              the group.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Before you book */}
+      {/* 5. Before you book */}
       <section className="section border-t border-accent-gold/30 bg-[var(--royal-blue-deep)] on-dark">
         <div className="container-x mx-auto max-w-4xl">
           <Reveal>
@@ -397,14 +342,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Real traveller reviews — same component and data as the package pages (§3). */}
-      <FestivalTestimonials
-        eventSlug={event.slug}
-        eventName={eventTitle}
-        productLine="group"
-      />
-
-      {/* FAQ */}
+      {/* 6. FAQ */}
       <section className="section border-t border-border bg-surface/20">
         <div className="container-x mx-auto max-w-4xl">
           <h2 className="font-serif text-3xl text-text-primary">Frequently asked questions</h2>
@@ -439,35 +377,16 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="section border-t border-accent-gold/30 bg-[var(--royal-blue-deep)] on-dark">
-        <div className="container-x mx-auto max-w-3xl text-center">
-          <h2 className="font-serif text-3xl text-text-primary">Travel alone. Arrive together.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-secondary">
-            Enquire on WhatsApp and your concierge confirms the hotel, room and inclusions in
-            writing. Nothing is paid until you approve the written summary.
-          </p>
-          <p className="mt-4 text-sm text-text-secondary">
-            Price on request. Solo or couple occupancy, 18+.
-          </p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-            <a
-              href={enquireHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="syren-btn justify-center"
-            >
-              Enquire on WhatsApp
-            </a>
-            <Link href="/group-travel-experience" className="syren-btn-secondary justify-center">
-              See all departures
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Customise — final CTA */}
-      <CustomiseBlock page={page} eventTitle={eventTitle} dates={departure.displayDates} />
+      {/* 7. Customise Your Experience — carousel + the enquiry form */}
+      <div className="border-t border-border bg-background">
+        <ExperiencesCarousel eventSlug={event.slug} productLine="group" />
+        <GroupEnquiryForm
+          eventSlug={event.slug}
+          eventTitle={eventTitle}
+          showNight={departure.displayDates}
+          page={page}
+        />
+      </div>
 
       <div className="container-x mx-auto max-w-4xl py-6">
         <Link href="/group-travel-experience" className="text-sm text-accent-gold-ink hover:underline">
@@ -475,7 +394,7 @@ export default function GroupTravelDeparture({ departure, event, page }: Props) 
         </Link>
       </div>
 
-      <GroupTravelStickyBar eventTitle={eventTitle} dates={departure.displayDates} page={page} />
+      <GroupTravelStickyBar page={page} />
 
       <JsonLd data={faqJsonLd(faq)} />
     </div>

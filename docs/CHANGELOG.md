@@ -4,6 +4,42 @@ Notable changes, grouped by delivery phase. Newest first.
 
 ---
 
+## PASS 5 — section clean-up, Experiences carousel, group-page form, SEO guide, Pyramids events
+
+### Added
+- `src/components/sections/festival/ExperiencesCarousel.tsx` — horizontal
+  card rail (arrows on desktop, swipe/snap on mobile, keyboard accessible,
+  hover/tap reveal) fed by `src/data/carouselTours.ts` from the real excursion
+  catalogue. "Make it more than a show." + the discount sub-line; gold "Special
+  package rate" badge. GA4 `carousel_view`, `tour_card_open`, `tour_added`.
+- `src/components/sections/group-travel/GroupEnquiryForm.tsx` — 3-step,
+  mobile-first group enquiry form on the shared `/api/notify/booking` route
+  (`source_tag: "group_enquiry"`), with a "Continue on WhatsApp" handoff.
+- Rebuilt `/solo-travel-egypt-festivals` (hero, upcoming events, why-solo,
+  how-it-works, carousel, FAQ, closing form; FAQPage/Breadcrumb/ItemList JSON-LD).
+- Itinerary `verified` override support: `StoredPackage.verified` →
+  `itineraryVerified` in `src/lib/packageStore.ts`.
+
+### Changed
+- Package pages: removed the "Event details", "Getting there and your transfers"
+  (with the transfer calculator) and "Planning from the US or UK?" sections from
+  all five pages and the shared template.
+- Group Travel Experience pages trimmed to the 8 required sections; every
+  "Enquire on WhatsApp" CTA replaced by "Plan my trip"; the two-field Customise
+  block retired (`CustomiseBlock.tsx` deleted) in favour of the enquiry form.
+- `/pyramids-events`: shortened hero copy + 3-icon strip; poster image cards
+  ("Essentials from USD 650 · Signature from USD 850"), date-ordered; carousel,
+  how-it-works strip and closing enquiry form added; stale price copy replaced.
+- Package pages de-duplicated; "What's included" pop-up regrouped; testimonials
+  relabelled "Traveller feedback"; stale hotel/price lines replaced.
+
+### Fixed
+- Dead anchors, broken links and JSON-LD pointing at removed sections removed.
+- Carousel "Special package rate" badge given dark ink so it passes contrast in
+  both themes.
+
+---
+
 ## PASS 4 fix — owner-supplied festival photos + short package intros
 
 ### Added

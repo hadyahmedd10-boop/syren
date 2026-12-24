@@ -146,6 +146,22 @@ slimming, and removal of the comparison table and "past editions" sections.
 | §7 | Testimonials | COMPLETE | Flag NO → testimonial sections unchanged; the three reviews recorded as pending in `docs/HANDOVER.md` §11. |
 | §8 | Verify & report | COMPLETE | Deployed to production `main` — `/api/version` = commit `15c5e9a`. Live HTML fetched + light/dark screenshots (390/1440) of the seven URL classes (artifacts in `docs/audit/pass4/`); 10-check table in the final reply. |
 
+## PASS 5 — COMPLETE
+
+Section clean-up, Experiences carousel, group-page enquiry form, SEO-guide
+rebuild and Pyramids-events enhancement.
+
+| # | Item | Status | Notes |
+|---|---|---|---|
+| §A | Remove 3 sections from the 5 package pages | COMPLETE | "Event details", "Getting there and your transfers" (with the transfer calculator) and "Planning from the US or UK?" removed from `/anyma-egypt-2027`, `/shakira-egypt-2027`, `/starlight-festival-egypt`, `/zamna-egypt-travel`, `/festival-travel-egypt/recap-festival` and the shared template, with their data wiring, anchors, links and JSON-LD. The one-line hero coordinator statement (with the official ticket link) stays. |
+| §B | Experiences carousel | COMPLETE | `ExperiencesCarousel` — real tours from the excursion catalogue (data tags, no hard-coded list, no invented rating), 16:10 cards, arrows on desktop, swipe/snap + keyboard, hover/tap reveal, "Add to my trip" / "View tour", gold "Special package rate" badge. Heading "Make it more than a show." + the discount sub-line; no percentage. Placed on every package page, the group pages (top of Customise) and the solo guide. GA4 `carousel_view`, `tour_card_open`, `tour_added`. |
+| §C | Group Travel Experience pages | COMPLETE | Trimmed to the 8 required sections in order on all four pages; duplicate Customise blocks, "Your room, your rules", "Arrival and departure", "Who it is for", "What travellers say", the closing CTA and "See all departures" removed. Room/price statement moved once into "What is included — and what is not". Every "Enquire on WhatsApp" CTA → **"Plan my trip"** opening the inline 3-step `GroupEnquiryForm` (same `/api/notify/booking` route, `source_tag: "group_enquiry"`); submit button "Customise my trip"; success copy "Thank you. Your concierge will reply in writing." with a "Continue on WhatsApp" handoff. GA4 `enquiry_start`, `enquiry_step_complete`, `enquiry_submit`. |
+| §D | Rebuild `/solo-travel-egypt-festivals` | COMPLETE | New under-700-word page: cinematic hero (real event image in `og:image`/`twitter:image`), "Upcoming events" cards for all four events, "Why solo travellers choose us", 4-step "How it works", the carousel, 5-question FAQ, closing enquiry form. FAQPage + BreadcrumbList + ItemList JSON-LD, internal links to every group/package page and `/is-egypt-safe`. |
+| §E | Enhance `/pyramids-events` | COMPLETE | Hero image renamed (no double extension), alt fixed; two long paragraphs → two short lines + 3-icon strip; "Upcoming events at the Pyramids" image cards (poster crops, gold price line, group badge, View packages / Group trip), date-ordered, past events auto-hidden; carousel, "How it works" strip and the closing enquiry form added. Stale "price on request" copy replaced. Event/ItemList JSON-LD. |
+| §F | Audit fixes | COMPLETE | "What's included" pop-up split into Included / Add-ons (quoted separately) / Available in Egypt, the full experience; Full-Experience features no longer listed as "Not in this package" for Essentials/Signature; package pages de-duplicated; testimonials → "Traveller feedback" (badge + per-card links removed unless `sourceUrl`); Zamna price/nights line; stale hotel/price copy replaced; floating WhatsApp + footer icons verified (aria-label, no visible URL). |
+| §H | Addendum audit gaps | COMPLETE | F.1/F.2/F.4 applied to **all** package pages; per-page removals logged in `docs/SCRUB.md`; dead-anchor/broken-link sweep clean; itinerary `verified` override added (`src/data/itineraryOverrides.json`) and documented per itinerary in `docs/HANDOVER.md` §8.1 (illustrative banner unchanged). |
+| §G | Verify & report | COMPLETE | Deployed to `main`; live HTML fetched + light/dark screenshots (390/1440) of the 5 package pages, 4 group pages, `/solo-travel-egypt-festivals` and `/pyramids-events`; report table in the final reply; commit from `/api/version`. |
+
 ## Pre-existing issues (not regressions)
 
 - `npx eslint` reports ~46 errors / 43 warnings across the project (unused vars,

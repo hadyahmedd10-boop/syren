@@ -52,12 +52,6 @@ export default function StarlightFestivalEgyptPage() {
         </>
       }
       summary="Two nights of electronic music beneath the Great Pyramids of Giza — 5 & 6 November 2027."
-      keyFacts={[
-        { label: "Dates", value: "5–6 November 2027 — two nights" },
-        { label: "Venue", value: "Great Pyramids of Giza, Giza" },
-        { label: "Lineup", value: "To be announced by the organisers" },
-        { label: "Syren packages", value: "Four nights — 4 to 8 November 2027" },
-      ]}
       packagesEventSlug="starlight-festival-2027"
       packagesHeading="Starlight Festival travel packages"
       packagesIntro="Three ways to do Starlight. Pick yours — everything is confirmed in writing before you pay."
@@ -77,25 +71,6 @@ export default function StarlightFestivalEgyptPage() {
             November is a popular time in Cairo, so the best-value rooms near Giza go early. We quote
             specific hotels once we know your dates and standard rather than publishing names we have
             not confirmed for the festival period.
-          </p>
-        </>
-      }
-      howToGetThere={
-        <>
-          <p>
-            Cairo International Airport (CAI) is the arrival point. Expect roughly 45 to 90 minutes
-            by private transfer to Giza, depending on traffic and time of day.
-          </p>
-          <p>
-            We arrange private airport pickups and hotel-to-venue transfers for festival guests. See{" "}
-            <Link href="/transfers" className="text-accent-gold-ink underline underline-offset-2">
-              private transfers in Egypt
-            </Link>{" "}
-            for what that covers.
-          </p>
-          <p>
-            Always check the organiser's official travel instructions and gate times before you
-            travel, as festival logistics can change closer to the date.
           </p>
         </>
       }

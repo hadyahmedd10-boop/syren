@@ -1,73 +1,93 @@
-# SCRUB — strange-symbol, placeholder and link-text audit
+# SCRUB — removed and de-duplicated copy (PASS 5)
 
-Evidence for **FIX PASS 2, Section 2**: every odd symbol, word, placeholder and
-raw-URL link text on the audited pages was found by rendering the pages headless
-(Playwright, 390 px and 1440 px) and dumping visible text, link text and
-accessible names — not by guessing.
+This log records every sentence, block or repeated line that was **removed**,
+**relocated** or **de-duplicated** during PASS 5 (§A–§H). Nothing was rewritten
+to change meaning, and no claim was added.
 
-Audited routes: `/events`, `/pyramids-events`, `/events?past=1`,
-`/anyma-egypt-2027`, `/social-escape`, `/social-escape/anyma-pyramids`.
-
-Automated checks (all passed, `flags: []` at both widths):
-
-- placeholders — `Loading events…`, `undefined`, `null`, `NaN`, `[object Object]`,
-  `TODO`, `lorem`, `Photo coming soon`
-- mojibake — `Ã`, `â€`, `�`
-- doubled / stray bullets — `- •`, `• •`
-- raw-URL link text — `https://wa.me/…`, social URLs
-- alt text appending `Egypt Event` or repeating the title
+Legend: **Removed** = deleted entirely · **Relocated** = moved to appear once ·
+**Relabelled** = wording corrected to match the data.
 
 ---
 
-## Before → after
+## 1. Package pages — sections removed (§A)
 
-| # | Page / element | Before | After | Status |
-|---|---|---|---|---|
-| 1 | `/events` — every event card (incl. "Events by the Pyramids" rail) | Card carried a **"Book travel package"** button | Button removed; the card is a single link to the event page | DONE |
-| 2 | `/events` — "Book travel package" text anywhere on the hub | Present on cards | **Absent** on `/events` and `/pyramids-events` | DONE |
-| 3 | Event pages — "Book travel package" / "View travel packages" | — | **Kept** on `/events/[slug]`, `/anyma-egypt-2027`, `/starlight-festival-egypt`, `/zamna-egypt-travel`, `/festival-travel-egypt/[slug]` and the sticky bottom bar | DONE |
-| 4 | Event card link text + `alt` | `"<title>Egypt Event"` / repeated title fragments | `"<Event name>, <Month d–d, yyyy>, <City>"` (single `cardLabel()`) | DONE |
-| 5 | Floating WhatsApp button — accessible name + tooltip | `"Chat with us on WhatsApp"` | `"Chat with Syren on WhatsApp"` | DONE |
-| 6 | Homepage + `FeaturedEvent` images — `alt` | bare title | `[title, displayDate, city].filter(Boolean).join(", ")` | DONE |
-| 7 | `/social-escape` `<title>` | `"The Social Escape \| Syren Egypt \| Syren Egypt"` (root template applied twice) | `"The Social Escape \| Syren Egypt"` (absolute title) | DONE |
-| 8 | Package comparison — "Optional tour add-ons" (all tiers) | `"Included"` (contradicted "Optional add-ons … Not included") | `"Available on request, quoted separately"` | DONE |
-| 9 | Package comparison — "Concert tickets" | duplicated group heading **and** row | single row kept | DONE |
-| 10 | Itinerary — "Illustrative itinerary. Final plan confirmed in writing." | shown regardless of verification | shown **only** when `verified: false` (`itineraryVerified` in data) | DONE |
+Removed on `/anyma-egypt-2027`, `/shakira-egypt-2027`, `/starlight-festival-egypt`,
+`/zamna-egypt-travel`, `/festival-travel-egypt/recap-festival` and the shared
+`FestivalLanding` / `PackageSections` template:
 
----
-
-## Allowed exceptions that MUST stay (verified present, not flagged)
-
-| Symbol | Where | Why it stays |
+| Removed block | Was | Now |
 |---|---|---|
-| `Æ` | "ÆDEN MILLENNIUM" (Anyma) | part of the official show name |
-| `\|` | "Zamna Giza \| 10th Anniversary World Tour" | part of the official event name |
-| `→` | Path Chooser links ("See the packages →", "Explore The Social Escape →", "Design it on WhatsApp →") | renders as a real arrow glyph on the Path Chooser links |
-| `•` | list-item markers inside Social Escape lists | intended bullet glyph, single — never doubled |
+| **Event details** | A section listing stay windows and the official-event block | Removed. The one-line hero statement ("Official event: <link> · Syren is your local travel coordinator, not the organiser") remains and carries the official ticket link. |
+| **Getting there and your transfers** | A section with the transfer calculator | Removed. |
+| **Planning from the US or UK?** | A section for US/UK travellers | Removed. |
+| **Optional Cairo and Giza days** | A plain-text add-on block | Removed — replaced by the Experiences carousel (§B). |
+| Short show-date overview under the hero | Repeated the show dates already in the hero and the package cards (titled e.g. "Zamna Giza: 21–23 May 2027") | Removed where the dates and CTA already exist in the hero and package cards. |
+
+Dead data wiring, anchors, in-page links and JSON-LD that pointed at the removed
+sections were removed with them. **"Where to stay"** was kept.
 
 ---
 
-## Link-text notes (reviewed, no change required)
+## 2. Package pages — repeated copy de-duplicated (§F.2, §H.1)
 
-- `FloatingWhatsAppFab`, Footer and Contact links expose descriptive accessible
-  names ("Chat with Syren on WhatsApp", "Follow Syren on Instagram",
-  "Connect with Syren on LinkedIn", "Contact Syren via WhatsApp",
-  "Email Syren") — no raw `https://wa.me/…` or social URL is used as link text.
-- `/anyma-egypt-2027` key facts link to the **official event page** and the
-  **official visa site**; their link text is the domain ("anyma.com",
-  "visa2egypt.gov.eg") under a descriptive label ("Official event page",
-  "Official visa portal"). These are legitimate official external links, not
-  social/WhatsApp links, and are outside the Section 2 rule.
-- "Read the full Essentials guide →" / "Read the full Signature guide →" now
-  point to a real in-page anchor (`#itinerary`) — kept.
+Applied to **every** package page (not only Zamna):
+
+| Repeated line | Where it appeared | Disposition |
+|---|---|---|
+| Concert-tickets sentence | Per package card and in the inclusions pop-up | **Relocated** — rendered **once** per page in the "Concert tickets" block (`PackageSections.tsx`); the pop-up's "Tickets" group is filtered out. |
+| "Optional tour add-ons" | Inside the pop-up's **Included** list | **Relocated** — moved to its own **"Add-ons (quoted separately)"** group; removed from Included. |
+| Full Experience features | Listed as **"Not in this package"** for Essentials and Signature | **Removed** from that list; now shown under **"Available in Egypt, the full experience"**. |
+| "…inclusions are confirmed in writing…" | Twice near the package cards | **Relocated** — stated **once**, under the cards. |
+| Package lead paragraph | `summary` **and** `packagesIntro` rendered as two paragraphs | **Relocated** — one intro paragraph under the packages heading. |
+| Add-on list | Plain-text list **and** the pop-up | **Relocated** — one add-on list (the Experiences carousel). |
+| Show dates | Repeated across the page | **Relocated** — dates appear once, in the hero and the package-card chips. |
 
 ---
 
-## Method
+## 3. Package pages — stale copy corrected (§F.5, §H.1)
 
-The audit script rendered each route at both widths, extracted
-`document.title`, the meta description, the canonical URL, the robots meta, every
-`<a>` accessible name and every `<img alt>`, then regex-matched the placeholder,
-mojibake, doubled-bullet, raw-URL and "Egypt Event" patterns. Result: **zero
-flags on every route at both widths.** The script and its JSON output were
-temporary and were removed after the run.
+| Old | New | File |
+|---|---|---|
+| "Hotel details and prices are shared when you enquire." | "Hotel confirmed in writing when you enquire." | `src/data/packageTemplates.ts` (`PACKAGE_NOTES`) |
+| "Final price confirmed in writing before payment." | "Stay length and final price confirmed in writing." | `src/data/packageTemplates.ts` (`PRICE_CONFIRMED_LINE`) |
+
+---
+
+## 4. Group Travel Experience pages (§C)
+
+Removed on `/group-travel-experience/starlight-festival-2027`,
+`/group-travel-experience/anyma-pyramids`,
+`/group-travel-experience/zamna-giza-10th-anniversary`,
+`/group-travel-experience/shakira-live-performance`:
+
+| Removed block | Reason |
+|---|---|
+| Two **duplicate** "Customise Your Experience" blocks | Exactly one kept, at the end. |
+| **"Your room, your rules"** and **"Arrival and departure"** | Facts moved into "What is included — and what is not" / "Before you book". |
+| **"Who it is for"** | Content already covered by the hero and "Why travel this way". |
+| **"What travellers say"** | No real, permitted reviews to show. |
+| Closing **"Travel alone. Arrive together."** CTA block and **"See all departures"** | Duplicated the hero and the hub. |
+
+The room/price sentence — "your own room, never paired with a stranger; prices are
+per person based on 2 sharing; a single supplement may apply and is confirmed in
+writing" — was **relocated** into **"What is included — and what is not"** and now
+appears **once** on the page.
+
+---
+
+## 5. Audit fixes (§F)
+
+| Item | Disposition |
+|---|---|
+| "What's included" pop-up | Split into **Included**, **Add-ons (quoted separately)** and **Available in Egypt, the full experience**. |
+| Testimonials heading | **Relabelled** to "Traveller feedback"; Trustpilot badge and per-card "Read on Trustpilot" links removed unless `sourceUrl` exists; one "Read our reviews on Trustpilot" link kept. |
+| Zamna price/nights | Nights stay in the **chips**; the price block shows the price and **"Stay length and final price confirmed in writing"** — no night count beside the price. |
+
+---
+
+## 6. Dead anchors and links (§H.3)
+
+Checked `#event-details`, `#transfers`, `#us-uk`, `#compare`, `#optional-days`,
+`#getting-there`, `#planning`, `#addons` and similar across `src/`. None remain:
+every in-page `href="#…"` targets a section that still exists (`#packages`,
+`#upcoming-events`, `#customise`, `#map-of-syren`, `#not-included`).

@@ -161,14 +161,14 @@ export const PACKAGE_NOT_INCLUDED: string[] = [
 /** Notes shown on every package page. */
 export const PACKAGE_NOTES: string[] = [
   "Extending your stay is available. Ask us for a quote.",
-  "Hotel details and prices are shared when you enquire.",
+  "Hotel confirmed in writing when you enquire.",
 ];
 
 /**
  * The one line shown beneath every published price (§2 OWNER INPUT). It does
  * not state a sharing basis — the owner has not confirmed that yet.
  */
-export const PRICE_CONFIRMED_LINE = "Final price confirmed in writing before payment";
+export const PRICE_CONFIRMED_LINE = "Stay length and final price confirmed in writing";
 
 /** Gold-bordered customise note, shown under the itinerary above the FAQ. */
 export const CUSTOMISE_NOTE =
@@ -454,12 +454,10 @@ const ITINERARY_COPY = {
     "Optional lunch with a Pyramids view is available and not included.",
   ],
   showBody:
-    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel. " +
-    CONCERT_TICKETS_LINE,
+    "The night you came for. Enjoy a slow morning and breakfast, then head to {event} at {venue}. Your private transfer takes you to the show and brings you back to your hotel.",
   showItems: [
     "Slow morning and breakfast at your hotel.",
     "Private transfer to {event} at {venue}, and back to your hotel after the show.",
-    CONCERT_TICKETS_LINE,
   ],
   restTitle: "Rest and recover",
   restBody: "Sleep in and take it easy after the show. Recover, enjoy the hotel or add an optional experience.",

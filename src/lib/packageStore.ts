@@ -62,6 +62,8 @@ export interface StoredPackage {
   nights?: number;
   tier?: PackageTier;
   itinerary?: StoredDay[];
+  /** Owner confirmation that the day-by-day plan is final (§H.4). */
+  verified?: boolean;
   updatedAt?: string;
 }
 
@@ -112,6 +114,9 @@ function applyOverride(pkg: FestivalPackage, override: StoredPackage): FestivalP
   }
   if (Array.isArray(override.itinerary) && override.itinerary.length > 0) {
     next.itinerary = override.itinerary.map(toItineraryDay);
+  }
+  if (typeof override.verified === "boolean") {
+    next.itineraryVerified = override.verified;
   }
   return next;
 }
